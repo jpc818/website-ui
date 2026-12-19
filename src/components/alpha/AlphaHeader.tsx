@@ -7,6 +7,7 @@ import { betaPath, betaLabel } from "@/app/site";
 
 const links = [
   { href: "/research", label: "Research" },
+  { href: "/scoreboard", label: "Scoreboard" },
   { href: "/#how", label: "How it works" },
   { href: "/case-studies", label: "Case studies" },
   { href: "/about", label: "About" },

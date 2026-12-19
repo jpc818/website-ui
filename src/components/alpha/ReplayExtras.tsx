@@ -80,8 +80,8 @@ export function StoryChart({ story, showOpen }: { story: Story; showOpen: boolea
   return (
     <figure className="pencil-box-alt bg-white/70 p-3">
       <figcaption className="flex items-baseline justify-between gap-2">
-        <span className="text-[11px] font-semibold uppercase tracking-wider text-stone-700">The story so far</span>
-        <span className="text-[11px] text-stone-700">last 20 trading days</span>
+        <span className="text-xs font-semibold uppercase tracking-wider text-stone-700">The story so far</span>
+        <span className="text-xs text-stone-700">last 20 trading days</span>
       </figcaption>
       <svg
         viewBox={`0 0 ${W} 128`}
@@ -124,11 +124,11 @@ export function StoryChart({ story, showOpen }: { story: Story; showOpen: boolea
         })}
         <line x1="8" x2={W - 8} y1="122" y2="122" stroke="#78716c" strokeWidth="1.5" />
       </svg>
-      <p className="mt-1 flex flex-wrap gap-x-4 gap-y-1 text-[11px] text-stone-600">
+      <p className="mt-1 flex flex-wrap gap-x-4 gap-y-1 text-xs text-stone-600">
         <span>line: price, shape only</span>
         <span>bars: posts per day{quiet ? " (none at all)" : ""}</span>
         <span>
-          <span className="font-semibold text-amber-600">amber</span>: today
+          <span className="font-bold text-amber-800">amber</span>: today
         </span>
         {!showOpen && <span>? today&apos;s open: buy the gap to see it</span>}
       </p>
@@ -156,7 +156,7 @@ export function HistorySays({ context, withRunUp }: { context: Context; withRunU
 
   return (
     <div className="pencil-box bg-cyan-50/80 p-3">
-      <p className="text-[11px] font-semibold uppercase tracking-wider text-cyan-800">History says</p>
+      <p className="text-xs font-semibold uppercase tracking-wider text-cyan-800">History says</p>
       <div className="mt-1 flex items-center gap-3">
         <p className="font-pencil text-5xl font-bold leading-none text-cyan-800">{odds.beat}%</p>
         <p className="text-sm leading-snug text-stone-700">
@@ -228,13 +228,13 @@ export function GuessStrip({
     <div className="pencil-box-alt bg-violet-50/80 p-3">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <p className="text-[11px] font-semibold uppercase tracking-wider text-violet-800">Name the stock</p>
+          <p className="text-xs font-semibold uppercase tracking-wider text-violet-800">Name the stock</p>
           <ol className="mt-1 flex gap-1.5" aria-label={`Ticker, ${shown.size} of ${ticker.length} letters showing`}>
             {[...ticker].map((letter, i) => (
               <li
                 key={i}
                 className={`${i % 2 ? "pencil-box" : "pencil-box-alt"} flex h-10 w-9 items-center justify-center font-pencil text-3xl font-bold ${
-                  shown.has(i) ? "fade-up bg-white text-violet-800" : "bg-violet-100 text-violet-300"
+                  shown.has(i) ? "fade-up bg-white text-violet-800" : "bg-violet-100 text-violet-600"
                 }`}
               >
                 {shown.has(i) ? letter : "?"}
@@ -311,13 +311,13 @@ export function PlayersSplit({ split, mine }: { split: Split | null; mine: Posit
 
   return (
     <div className="mt-4">
-      <p className="text-[11px] font-semibold uppercase tracking-wider text-stone-700">
+      <p className="text-xs font-semibold uppercase tracking-wider text-stone-700">
         What today&apos;s other players did here · {total.toLocaleString("en-US")}
       </p>
       <div aria-hidden="true" className="pencil-box mt-1 flex h-6 overflow-hidden">
         {parts.map((p) =>
           p.n ? (
-            <span key={p.key} className={`${p.fill} flex items-center justify-center text-[11px] font-bold`} style={{ width: `${share(p.n)}%` }}>
+            <span key={p.key} className={`${p.fill} flex items-center justify-center text-xs font-bold`} style={{ width: `${share(p.n)}%` }}>
               {share(p.n) >= 12 ? `${share(p.n)}%` : ""}
             </span>
           ) : null,

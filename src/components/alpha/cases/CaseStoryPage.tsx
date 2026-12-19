@@ -76,9 +76,9 @@ export function CaseStoryPage({ id }: { id: keyof typeof stories }) {
 
         <section aria-labelledby="moral-title" className="border-t border-ink/8 py-16 md:py-20">
           <div className="mx-auto max-w-6xl px-5 sm:px-6">
-            <h2 id="moral-title" className="text-sm font-semibold uppercase tracking-wider" style={{ color: theme.tone }}>
+            <p id="moral-title" className="text-sm font-semibold uppercase tracking-wider" style={{ color: theme.tone }}>
               The moral
-            </h2>
+            </p>
             <p className="mt-4 max-w-4xl text-balance font-[family-name:var(--font-heading)] text-[clamp(1.5rem,3.6vw,2.5rem)] font-bold leading-snug">
               {story.moral}
             </p>

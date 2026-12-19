@@ -87,7 +87,7 @@ export function ForwardLog() {
               >
                 <div>
                   <p className="text-base font-semibold">{row.status}</p>
-                  <p className="mt-1 text-sm leading-relaxed text-muted">{row.detail}</p>
+                  <p className="mt-1 max-w-[70ch] text-base leading-relaxed text-muted">{row.detail}</p>
                 </div>
                 <p className="font-mono text-2xl font-bold tabular-nums sm:text-right">{row.value}</p>
               </li>

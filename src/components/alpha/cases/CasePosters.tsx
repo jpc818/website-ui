@@ -20,8 +20,8 @@ export function CasePosters({ id, accent = "var(--cyan)" }: { id: CaseId; accent
           </li>
         ))}
       </ul>
-      <p className="mt-5 text-pretty text-sm leading-relaxed text-foreground">{c.crowd}</p>
-      <p className="mt-4 text-sm leading-relaxed text-muted">
+      <p className="mt-5 max-w-[70ch] text-pretty text-base leading-relaxed text-foreground">{c.crowd}</p>
+      <p className="mt-4 max-w-[70ch] text-base leading-relaxed text-muted">
         We describe posters by type, never by account name. &ldquo;Attention&rdquo; compares the likes and replies a
         poster&apos;s earlier posts got with a typical post. A call &ldquo;beat the market&rdquo; when the stock did
         better than the S&amp;P 500 over the next three trading days. A proven picker has 8 or more earlier calls, at

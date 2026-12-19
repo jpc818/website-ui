@@ -34,7 +34,7 @@ function StreakChart({ item }: { item: StreakCase }) {
             <text x={cx} y={H - h - 5} textAnchor="middle" fontSize="11" fontWeight="600" fill="var(--flare)" fontFamily="var(--font-mono)" className="tabular-nums">
               {s.people}
             </text>
-            <text x={cx} y={H + 13} textAnchor="middle" fontSize="8.5" fill="var(--muted)" fontFamily="var(--font-mono)" className="tabular-nums">
+            <text x={cx} y={H + 14} textAnchor="middle" fontSize="10" letterSpacing="-0.3" fill="var(--muted)" fontFamily="var(--font-mono)" className="tabular-nums">
               {s.rank}
             </text>
             <path
@@ -197,11 +197,11 @@ function GroupStats({ item }: { item: MoreCase }) {
         </ul>
       </div>
 
-      <p className="mt-4 text-sm leading-relaxed text-foreground">{item.caveat}</p>
-      <p className="mt-3 text-sm leading-relaxed text-muted">
+      <p className="mt-4 text-base leading-relaxed text-foreground">{item.caveat}</p>
+      <p className="mt-3 text-base leading-relaxed text-muted">
         <span className="font-semibold">How we picked it:</span> {item.rule}
       </p>
-      <p className="mt-3 text-sm leading-relaxed text-muted">
+      <p className="mt-3 text-base leading-relaxed text-muted">
         Does any of this make money? We tested that with practice portfolios over the same period. Buying the
         model&apos;s favorites didn&apos;t clearly beat owning the market, even before trading costs.{" "}
         <a
@@ -215,91 +215,112 @@ function GroupStats({ item }: { item: MoreCase }) {
   );
 }
 
-export function DropDeciles() {
-  const W = 640;
-  const H = 260;
-  const PAD = { left: 44, right: 16, top: 28, bottom: 40 };
+// The phone version is drawn in a narrow viewBox so its labels are about 12px on a 375px screen. Scaling the wide
+// chart down instead leaves them near 5px.
+function DecileBars({ compact }: { compact: boolean }) {
+  const W = compact ? 288 : 640;
+  const H = compact ? 300 : 260;
+  const PAD = compact ? { left: 36, right: 2, top: 26, bottom: 46 } : { left: 44, right: 16, top: 28, bottom: 40 };
+  // 11 in the wide drawing keeps labels at 11px on a 768px tablet, where it is drawn at about 1:1.
+  const font = compact ? 12 : 11;
   const plotW = W - PAD.left - PAD.right;
   const plotH = H - PAD.top - PAD.bottom;
   const TOP = 0.6;
   const y = (rate: number) => PAD.top + (1 - rate / TOP) * plotH;
   const slot = plotW / dropDeciles.length;
-  const barW = slot * 0.68;
+  const barW = slot * (compact ? 0.76 : 0.68);
   const rates = dropDeciles.map((d) => d.drops / d.n);
+  return (
+    <svg
+      viewBox={`0 0 ${W} ${H}`}
+      role="img"
+      aria-label={`Share of cases followed by a hard drop, in ten groups from least to most worrying: ${rates
+        .map((r) => `${Math.round(r * 100)}%`)
+        .join(", ")}. The average across everything is ${Math.round(dropBaseRate * 100)}%.`}
+      className={compact ? "mx-auto mt-6 block h-auto w-full max-w-[26rem] md:hidden" : "mt-6 hidden h-auto w-full md:block"}
+    >
+      {[0, 0.2, 0.4, 0.6].map((tick) => (
+        <g key={tick}>
+          <line x1={PAD.left} x2={W - PAD.right} y1={y(tick)} y2={y(tick)} stroke="var(--ink)" strokeOpacity="0.08" />
+          <text x={PAD.left - (compact ? 5 : 8)} y={y(tick) + (compact ? 4 : 3)} textAnchor="end" fontSize={font} fill="var(--muted)" fontFamily="var(--font-mono)" className="tabular-nums">
+            {tick * 100}%
+          </text>
+        </g>
+      ))}
+      {rates.map((rate, i) => {
+        const x = PAD.left + i * slot + (slot - barW) / 2;
+        const last = i === rates.length - 1;
+        return (
+          <g key={i}>
+            <rect
+              x={x}
+              y={y(rate)}
+              width={barW}
+              height={PAD.top + plotH - y(rate)}
+              rx="3"
+              fill={last ? "var(--flare-fill)" : "var(--cyan)"}
+              fillOpacity={last ? 1 : 0.35 + 0.5 * (i / rates.length)}
+            />
+            <text
+              x={x + barW / 2}
+              y={y(rate) - 6}
+              textAnchor="middle"
+              fontSize={compact ? 11.5 : 11}
+              fontWeight="600"
+              letterSpacing={compact ? "-0.6" : undefined}
+              fill={last ? "var(--flare)" : "var(--foreground)"}
+              fontFamily="var(--font-mono)"
+              className="tabular-nums"
+            >
+              {Math.round(rate * 100)}%
+            </text>
+            <text x={x + barW / 2} y={H - (compact ? 28 : 22)} textAnchor="middle" fontSize={font} fill="var(--muted)" fontFamily="var(--font-mono)" className="tabular-nums">
+              {i + 1}
+            </text>
+          </g>
+        );
+      })}
+      <line
+        x1={PAD.left}
+        x2={W - PAD.right}
+        y1={y(dropBaseRate)}
+        y2={y(dropBaseRate)}
+        stroke="var(--foreground)"
+        strokeOpacity="0.6"
+        strokeDasharray="5 4"
+      />
+      <text x={PAD.left + 6} y={y(dropBaseRate) - (compact ? 22 : 6)} fontSize={font} fontWeight="600" fill="var(--foreground)" fillOpacity="0.8" fontFamily="var(--font-mono)" className="tabular-nums">
+        average: {Math.round(dropBaseRate * 100)}%
+      </text>
+      <text x={compact ? 0 : PAD.left} y={H - 6} fontSize={compact ? 11.5 : 11} fill="var(--muted)">
+        Lowest warning score
+      </text>
+      <text x={W - PAD.right} y={H - 6} textAnchor="end" fontSize={compact ? 11.5 : 11} fill="var(--muted)">
+        Highest warning score
+      </text>
+    </svg>
+  );
+}
+
+export function DropDeciles() {
   const top = dropDeciles[dropDeciles.length - 1];
   const bottom = dropDeciles[0];
   return (
     <div className="mt-12 rounded-3xl border border-ink/8 bg-surface p-6 md:p-9">
       <p className="text-sm font-semibold uppercase tracking-wider text-cyan">Every warning, not just these four</p>
-      <h3 className="mt-3 max-w-3xl text-balance font-[family-name:var(--font-heading)] text-2xl font-bold leading-tight md:text-3xl">
+      <h2 className="mt-3 max-w-3xl text-balance font-[family-name:var(--font-heading)] text-2xl font-bold leading-tight md:text-3xl">
         When the model was most worried, half the stocks dropped hard. When it was least worried, about one in a hundred did.
-      </h3>
+      </h2>
       <p className="mt-3 max-w-3xl text-base leading-relaxed text-muted">
         We took all <span className="font-mono tabular-nums">8,333</span> cases from 2025–2026, lined them up from least to most worrying, and split them into ten equal groups. In the most worrying group of{" "}
         <span className="font-mono tabular-nums">{top.n}</span>, <span className="font-mono tabular-nums">{top.drops}</span> dropped hard. In the least worrying group of <span className="font-mono tabular-nums">{bottom.n}</span>,{" "}
         only <span className="font-mono tabular-nums">{bottom.drops}</span> did.
       </p>
 
-      <svg
-        viewBox={`0 0 ${W} ${H}`}
-        role="img"
-        aria-label={`Share of cases followed by a hard drop, in ten groups from least to most worrying: ${rates
-          .map((r) => `${Math.round(r * 100)}%`)
-          .join(", ")}. The average across everything is ${Math.round(dropBaseRate * 100)}%.`}
-        className="mt-6 block h-auto w-full"
-      >
-        {[0, 0.2, 0.4, 0.6].map((tick) => (
-          <g key={tick}>
-            <line x1={PAD.left} x2={W - PAD.right} y1={y(tick)} y2={y(tick)} stroke="var(--ink)" strokeOpacity="0.08" />
-            <text x={PAD.left - 8} y={y(tick) + 3} textAnchor="end" fontSize="10" fill="var(--muted)" fontFamily="var(--font-mono)" className="tabular-nums">
-              {tick * 100}%
-            </text>
-          </g>
-        ))}
-        {rates.map((rate, i) => {
-          const x = PAD.left + i * slot + (slot - barW) / 2;
-          const last = i === rates.length - 1;
-          return (
-            <g key={i}>
-              <rect
-                x={x}
-                y={y(rate)}
-                width={barW}
-                height={PAD.top + plotH - y(rate)}
-                rx="3"
-                fill={last ? "var(--flare-fill)" : "var(--cyan)"}
-                fillOpacity={last ? 1 : 0.35 + 0.5 * (i / rates.length)}
-              />
-              <text x={x + barW / 2} y={y(rate) - 6} textAnchor="middle" fontSize="10.5" fontWeight="600" fill={last ? "var(--flare)" : "var(--foreground)"} fontFamily="var(--font-mono)" className="tabular-nums">
-                {Math.round(rate * 100)}%
-              </text>
-              <text x={x + barW / 2} y={H - 22} textAnchor="middle" fontSize="10" fill="var(--muted)" fontFamily="var(--font-mono)" className="tabular-nums">
-                {i + 1}
-              </text>
-            </g>
-          );
-        })}
-        <line
-          x1={PAD.left}
-          x2={W - PAD.right}
-          y1={y(dropBaseRate)}
-          y2={y(dropBaseRate)}
-          stroke="var(--foreground)"
-          strokeOpacity="0.6"
-          strokeDasharray="5 4"
-        />
-        <text x={PAD.left + 6} y={y(dropBaseRate) - 6} fontSize="10" fontWeight="600" fill="var(--foreground)" fillOpacity="0.8" fontFamily="var(--font-mono)" className="tabular-nums">
-          average: {Math.round(dropBaseRate * 100)}%
-        </text>
-        <text x={PAD.left} y={H - 6} fontSize="10" fill="var(--muted)">
-          Lowest warning score
-        </text>
-        <text x={W - PAD.right} y={H - 6} textAnchor="end" fontSize="10" fill="var(--muted)">
-          Highest warning score
-        </text>
-      </svg>
+      <DecileBars compact />
+      <DecileBars compact={false} />
 
-      <p className="mt-4 max-w-3xl text-sm leading-relaxed text-muted">
+      <p className="mt-4 max-w-[70ch] text-base leading-relaxed text-muted">
         Most of this comes from the stock price, not the crowd. A model that only looks at price does nearly as
         well. Online chatter adds a small extra boost.{" "}
         <a href="/research" className="font-semibold text-accent underline decoration-accent/40 underline-offset-4 hover:decoration-accent">

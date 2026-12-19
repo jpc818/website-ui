@@ -78,7 +78,7 @@ export function GoldRushArt({ step, steps }: { step: number; steps: StoryStep[] 
 
       <g className={fade} opacity={assay ? 1 : 0}>
         <rect x="128" y="96" width="144" height="60" rx="10" fill={INK} fillOpacity="0.8" stroke={GOLD} strokeWidth="1.5" />
-        <text x="200" y="118" textAnchor="middle" fontSize="11" fontWeight="700" fill={SAND} letterSpacing="2">
+        <text x="200" y="118" textAnchor="middle" fontSize="12" fontWeight="700" fill={SAND} letterSpacing="2">
           ASSAY OFFICE
         </text>
         <text x="200" y="146" textAnchor="middle" fontSize="24" fontWeight="800" fill={GOLD}>
@@ -94,7 +94,7 @@ export function GoldRushArt({ step, steps }: { step: number; steps: StoryStep[] 
         {ledger.map((n, i) => (
           <circle key={i} cx={n.x} cy={n.y} r="8.5" fill={n.gold ? GOLD : "#57534e"} stroke={n.gold ? "#fde68a" : "#44403c"} />
         ))}
-        <text x="200" y="320" textAnchor="middle" fontSize="11" fill={SAND}>
+        <text x="200" y="320" textAnchor="middle" fontSize="12" fill={SAND}>
           gold: 64 · pyrite: 186
         </text>
       </g>

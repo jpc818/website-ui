@@ -71,7 +71,7 @@ function Cascade() {
           )}
         </g>
       ))}
-      <text x="24" y="114" textAnchor="middle" fontSize="10" fill="var(--accent)" fontWeight="600">
+      <text x="24" y="116" textAnchor="middle" fontSize="12.5" fill="var(--accent)" fontWeight="600">
         first
       </text>
     </svg>
@@ -123,7 +123,7 @@ function LeadLag() {
                 <circle cx={x1} cy={leaderPeak} r="4" fill="var(--accent)" />
                 <circle cx={x2} cy={followerPeak} r="4" fill="var(--cyan)" />
                 <line x1={x1} y1={leaderPeak} x2={x2} y2={followerPeak} stroke="var(--foreground)" strokeWidth="1" strokeDasharray="3 3" />
-                <text x={(x1 + x2) / 2 + 8} y={(leaderPeak + followerPeak) / 2} fontSize="12" fill="var(--foreground)" fontWeight="600">
+                <text x={(x1 + x2) / 2 + 8} y={(leaderPeak + followerPeak) / 2} fontSize="13.5" fill="var(--foreground)" fontWeight="600">
                   Δt
                 </text>
               </g>
@@ -131,12 +131,12 @@ function LeadLag() {
           })}
         </g>
       </g>
-      <rect x="4" y="4" width="56" height="18" rx="9" fill="var(--surface)" />
-      <text x="32" y="17" textAnchor="middle" fontSize="11" fill="var(--accent)" fontWeight="600">
+      <rect x="4" y="3" width="64" height="21" rx="10.5" fill="var(--surface)" />
+      <text x="36" y="18" textAnchor="middle" fontSize="13" fill="var(--accent)" fontWeight="600">
         leader
       </text>
-      <rect x="4" y="128" width="64" height="18" rx="9" fill="var(--surface)" />
-      <text x="36" y="141" textAnchor="middle" fontSize="11" fill="var(--cyan)" fontWeight="600">
+      <rect x="4" y="126" width="76" height="21" rx="10.5" fill="var(--surface)" />
+      <text x="42" y="141" textAnchor="middle" fontSize="13" fill="var(--cyan)" fontWeight="600">
         follower
       </text>
     </svg>
@@ -166,7 +166,7 @@ function Habits() {
           {days.map((day) => (
             <span
               key={day}
-              className="self-center pr-1 text-[11px] font-medium leading-none text-muted"
+              className="self-center pr-1 text-xs font-medium leading-none text-muted"
             >
               {day}
             </span>
@@ -191,7 +191,7 @@ function Habits() {
         <div className="w-9 shrink-0" />
         <div className="grid flex-1 grid-cols-24 gap-[2px]">
           {Array.from({ length: 24 }, (_, h) => (
-            <span key={h} className="text-center text-[10px] leading-none text-muted">
+            <span key={h} className="text-center text-xs leading-none text-muted">
               {h % 6 === 0 ? h : ""}
             </span>
           ))}
@@ -232,7 +232,7 @@ export function CrowdMath() {
     <section
       id="math"
       aria-labelledby="math-title"
-      className="border-t border-ink/8 py-20 md:py-28"
+      className="scroll-mt-16 border-t border-ink/8 py-20 md:py-28"
     >
       <div className="mx-auto max-w-6xl px-5 sm:px-6">
         <SectionHeading

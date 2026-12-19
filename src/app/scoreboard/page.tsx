@@ -29,15 +29,19 @@ export default function ScoreboardPage() {
             </h1>
             <div className="mt-5 max-w-2xl space-y-4 text-pretty text-lg leading-relaxed text-muted">
               <p>
-                This is every top-tier drop call from our{" "}
+                Each morning the model flags the stocks it thinks are most likely to drop hard. This page lists every
+                one of those calls and what happened next.
+              </p>
+              <p>
+                The calls are part of our{" "}
                 <Link
                   href="/research/publication-test"
                   className="font-semibold text-accent underline decoration-accent/40 underline-offset-4 hover:decoration-accent"
                 >
                   publication test
                 </Link>
-                . A coin flip decides when each one appears: about half show up here the same morning they&apos;re
-                made, and the rest only after their three trading days have closed.
+                . A coin flip decides when each one appears. About half show up here the same morning they&apos;re
+                made. The rest show up only after their three trading days have closed.
               </p>
               <p>
                 A drop call says a stock is likely to fall at least 10% behind the S&amp;P 500 over the next three
@@ -45,8 +49,8 @@ export default function ScoreboardPage() {
                 day&apos;s open to the close three trading days later.
               </p>
               <p className="text-base">
-                We don&apos;t show how same-morning calls compare with after-outcome calls, because the pre-registration
-                rules out looking at that comparison until 900 calls have finished.
+                We don&apos;t show how same-morning calls compare with after-outcome calls. The rules we fixed before
+                the test started say not to look at that comparison until 900 calls have finished.
               </p>
             </div>
 
@@ -54,7 +58,7 @@ export default function ScoreboardPage() {
               <Scoreboard />
             </div>
 
-            <p className="mt-6 max-w-3xl text-sm leading-relaxed text-muted">
+            <p className="mt-6 max-w-[70ch] text-base leading-relaxed text-muted">
               This is research, not investment advice or an offer to buy or sell anything. None of these calls is a
               recommendation.
             </p>

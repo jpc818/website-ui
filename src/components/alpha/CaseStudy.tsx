@@ -156,7 +156,10 @@ function MiniCampfire() {
 }
 
 export function CaseStudy({ standalone = false }: { standalone?: boolean }) {
-  const Title = standalone ? "h1" : "h2";
+  // On its own page the case title is the h1 and the slogan above it is display text, not a heading.
+  const Slogan = standalone ? "p" : "h2";
+  const CaseTitle = standalone ? "h1" : "h3";
+  const StepTitle = standalone ? "h2" : "h3";
   const [active, setActive] = useState(0);
   const desktop = useSyncExternalStore(
     subscribeDesktop,
@@ -312,7 +315,7 @@ export function CaseStudy({ standalone = false }: { standalone?: boolean }) {
     <section
       ref={sectionRef}
       id="case"
-      aria-labelledby="smoke-title"
+      aria-labelledby={standalone ? "case-title" : "smoke-title"}
       className={standalone ? "pt-28 md:pt-36" : "border-t border-ink/8 pt-20 md:pt-28"}
     >
       <div className="mx-auto max-w-6xl px-5 sm:px-6">
@@ -328,13 +331,13 @@ export function CaseStudy({ standalone = false }: { standalone?: boolean }) {
         <div className="relative overflow-hidden rounded-3xl border border-ink/8 bg-surface p-7 pb-44 md:p-12 md:pr-64">
           <MiniCampfire />
           <p className="relative text-sm font-semibold uppercase tracking-wider text-cyan">The drop warning</p>
-          <Title
+          <Slogan
             id="smoke-title"
             className="relative mt-3 max-w-3xl text-balance font-[family-name:var(--font-heading)] text-[clamp(2rem,6vw,3.75rem)] font-bold leading-[1.1] tracking-tight"
           >
             Where there&apos;s smoke,{" "}
             <span className="bg-gradient-to-t from-orange-600 via-flare-fill to-flame-tip bg-clip-text text-transparent">there&apos;s fire.</span>
-          </Title>
+          </Slogan>
           <p className="relative mt-5 max-w-2xl text-pretty text-lg leading-relaxed text-muted md:text-xl">
             Everyone watches the fire. We watch the smoke. When a crowd gets more excited than the facts can support,
             a rush for the exits can follow. Our drop warning tries to spot that moment early.
@@ -344,9 +347,12 @@ export function CaseStudy({ standalone = false }: { standalone?: boolean }) {
         <p className="mt-16 text-sm font-semibold uppercase tracking-wider text-cyan md:mt-20">
           Case study 1 of 4 · Drop warning · Wildfire
         </p>
-        <h3 className="mt-3 max-w-3xl text-balance font-[family-name:var(--font-heading)] text-[clamp(1.875rem,5vw,3.25rem)] font-bold leading-[1.1] tracking-tight">
+        <CaseTitle
+          id="case-title"
+          className="mt-3 max-w-3xl text-balance font-[family-name:var(--font-heading)] text-[clamp(1.875rem,5vw,3.25rem)] font-bold leading-[1.1] tracking-tight"
+        >
           The campfire that became a wildfire.
-        </h3>
+        </CaseTitle>
         <p className="mt-5 max-w-2xl text-pretty text-lg leading-relaxed text-muted md:text-xl">
           A real story, replayed day by day: Opendoor (OPEN) in July 2025. The model learned only from earlier years
           and had never seen this period. We describe the people posting by type, never by account name.
@@ -547,12 +553,12 @@ export function CaseStudy({ standalone = false }: { standalone?: boolean }) {
                   </g>
                 </svg>
 
-                <p className="absolute left-0 top-0 max-w-[calc(100%-5rem)] rounded-full border border-black/20 bg-black px-3.5 py-1.5 text-xs font-semibold text-white shadow-lg sm:text-sm">
+                <p className="absolute left-0 top-0 max-w-[calc(100%-6.25rem)] rounded-full border border-black/20 bg-black px-3.5 py-1.5 text-xs font-semibold text-white shadow-lg sm:text-sm">
                   {steps[active].caption}
                 </p>
-                <div className="absolute right-0 top-0 flex h-36 w-16 flex-col items-center rounded-2xl bg-white/80 px-2 py-2 lg:h-48">
-                  <p className="text-[10px] font-semibold uppercase tracking-wider text-black/70">Warning</p>
-                  <div className="relative mt-1.5 w-3 flex-1">
+                <div className="absolute right-0 top-0 flex h-36 w-[5.5rem] flex-col items-center rounded-2xl bg-white/80 px-2 py-2 lg:h-48">
+                  <p className="text-[11px] font-semibold uppercase tracking-wide text-black/70">Warning</p>
+                  <div className="relative mt-1.5 mr-1.5 w-3 flex-1 self-end">
                     <div className="absolute inset-0 overflow-hidden rounded-full border border-black/40 bg-white">
                       <div
                         className="absolute inset-x-0 bottom-0 bg-black transition-[height] duration-700 ease-out"
@@ -560,7 +566,7 @@ export function CaseStudy({ standalone = false }: { standalone?: boolean }) {
                       />
                     </div>
                     <div className="pointer-events-none absolute -left-1 -right-1 top-[6%] border-t border-dashed border-orange-600" />
-                    <span className="pointer-events-none absolute right-full top-[6%] mr-1.5 -translate-y-1/2 whitespace-nowrap text-[9px] font-semibold text-orange-700">
+                    <span className="pointer-events-none absolute right-full top-[6%] mr-1.5 -translate-y-1/2 whitespace-nowrap text-[11px] font-semibold text-orange-800">
                       top 3%
                     </span>
                   </div>
@@ -585,13 +591,13 @@ export function CaseStudy({ standalone = false }: { standalone?: boolean }) {
                   }}
                   data-step={i}
                   className={`rounded-3xl border p-6 shadow-[0_20px_60px_var(--shadow-strong)] transition-colors duration-500 md:p-7 lg:shadow-none ${
-                    i === active ? "border-accent/40 bg-surface/95" : "border-ink/8 bg-surface/90 lg:bg-surface/60"
+                    i === active ? "border-accent/40 bg-surface lg:bg-surface/95" : "border-ink/8 bg-surface lg:bg-surface/60"
                   }`}
                 >
                   <p className="font-mono text-sm text-accent">{String(i + 1).padStart(2, "0")} · {step.label}</p>
-                  <h3 className="mt-2 font-[family-name:var(--font-heading)] text-2xl font-bold leading-tight md:text-3xl">
+                  <StepTitle className="mt-2 font-[family-name:var(--font-heading)] text-2xl font-bold leading-tight md:text-3xl">
                     {step.title}
-                  </h3>
+                  </StepTitle>
                   <p className="mt-3 text-base leading-relaxed text-muted md:text-lg">{step.body}</p>
                   {i === steps.length - 1 && (
                     <a href="/research#rigor" className="mt-4 inline-block text-sm font-semibold text-accent underline decoration-accent/40 underline-offset-4 hover:decoration-accent">

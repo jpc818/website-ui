@@ -2,9 +2,11 @@ import type { Metadata } from "next";
 import { siteUrl } from "@/app/site";
 import { AlphaFooter } from "@/components/alpha/AlphaFooter";
 import { AlphaHeader } from "@/components/alpha/AlphaHeader";
+import { CrowdMath } from "@/components/alpha/CrowdMath";
 import { MarketWeb } from "@/components/alpha/MarketWeb";
 import { Oracle } from "@/components/alpha/Oracle";
 import { Replay } from "@/components/alpha/Replay";
+import { TheGame } from "@/components/alpha/TheGame";
 import { JsonLd, pageJsonLd, pageMetadata } from "@/lib/seo";
 
 const path = "/lab";
@@ -51,9 +53,17 @@ const demos = [
     browserRequirements: "Requires JavaScript",
     isAccessibleForFree: true,
     description:
-      "An illustration of a discrete-time Hawkes fit across crowd posts, price shocks, and filings, estimated on sessions through 2024 and checked on sessions after. Select a node to see its strings and a reading of what goes in, the context, and what comes out. Not a track record, not a trading signal, and not advice.",
+      "A picture of what tends to follow what: when posts, price jumps or company filings show up one day, what usually shows up the next. Built from data through 2024 and checked on later dates. Select a dot to see what usually follows it, with a reading of what goes in, the context, and what comes out. Not a track record, not a trading signal, and not advice.",
     provider: { "@id": `${siteUrl}/#organization` },
   },
+];
+
+const contents = [
+  { href: "#oracle", label: "Try to be unpredictable" },
+  { href: "#replay", label: "The replay" },
+  { href: "#web", label: "The web" },
+  { href: "#math", label: "The math" },
+  { href: "#game", label: "The game" },
 ];
 
 const base = pageJsonLd({ path, name: title, description, type: "CollectionPage" });
@@ -83,13 +93,26 @@ export default function Lab() {
               >
                 research page
               </a>
-              .
+              . Below the three: the math and the game behind the idea.
             </p>
+            <nav aria-label="On this page" className="mt-8 flex flex-wrap gap-2 sm:gap-3">
+              {contents.map((item) => (
+                <a
+                  key={item.href}
+                  href={item.href}
+                  className="rounded-full border border-ink/15 bg-surface px-4 py-1.5 text-sm font-medium text-muted transition-colors hover:text-foreground"
+                >
+                  {item.label}
+                </a>
+              ))}
+            </nav>
           </div>
         </section>
         <Oracle />
         <Replay />
         <MarketWeb />
+        <CrowdMath />
+        <TheGame />
       </main>
       <AlphaFooter />
     </>

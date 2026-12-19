@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useReducer, useRef, useState, type KeyboardEvent } from "react";
 import { AccuracyChart } from "@/components/alpha/AccuracyChart";
 import { drawShareCard } from "@/components/alpha/shareCard";
@@ -38,7 +39,7 @@ const spots = [
   "top middle",
   "top right",
   "middle left",
-  "centre",
+  "center",
   "middle right",
   "bottom left",
   "bottom middle",
@@ -157,14 +158,14 @@ function readHabits(rounds: Round[]): string[] {
   const centre = rate(rounds.filter((r) => r.cell === 4).length, rounds.length);
   const corners = rate(rounds.filter((r) => [0, 2, 6, 8].includes(r.cell)).length, rounds.length);
   const zones = [
-    { name: "the centre", share: centre, expected: 1 / 9 },
+    { name: "the center", share: centre, expected: 1 / 9 },
     { name: "the corners", share: corners, expected: 4 / 9 },
     { name: "the edge squares", share: 1 - centre - corners, expected: 4 / 9 },
   ];
   const zone = zones.sort((a, b) => Math.abs(b.share - b.expected) - Math.abs(a.share - a.expected))[0];
   if (Math.abs(zone.share - zone.expected) >= 0.08) {
     habits.push(
-      `You ${zone.share > zone.expected ? "lean towards" : "steer clear of"} ${zone.name}: ${pct(zone.share)} of your taps, against ${pct(zone.expected)} by chance.`,
+      `You ${zone.share > zone.expected ? "lean toward" : "steer clear of"} ${zone.name}: ${pct(zone.share)} of your taps, against ${pct(zone.expected)} by chance.`,
     );
   }
 
@@ -174,7 +175,7 @@ function readHabits(rounds: Round[]): string[] {
   const favouriteShare = rate(hopCounts[favourite], hops.length);
   if (favouriteShare >= 0.2) {
     habits.push(
-      `Your go-to move is one square ${hopName(favourite)} (wrapping round the edges): ${pct(favouriteShare)} of your moves, against ${pct(CHANCE)} by chance.`,
+      `Your go-to move is one square ${hopName(favourite)} (wrapping around the edges): ${pct(favouriteShare)} of your moves, against ${pct(CHANCE)} by chance.`,
     );
   }
 
@@ -249,16 +250,16 @@ function sealColour(rounds: Round[], nextGuess: number): ColourRound {
 const signals: { key: Signal; label: string }[] = [
   { key: "crowd", label: "How popular it is" },
   { key: "contrarian", label: "Your contrarian streak" },
-  { key: "habit", label: "Your favourite squares" },
+  { key: "habit", label: "Your favorite squares" },
 ];
 
 function signalStory({ guess, why }: ColourRound) {
   const { name, popularity } = colours[guess];
   const top = signals.reduce((a, b) => (why[b.key] > why[a.key] ? b : a)).key;
-  if (top === "crowd") return `Mostly the crowd: about ${pct(popularity)} of people name ${name} as their favourite colour in large surveys.`;
+  if (top === "crowd") return `Mostly the crowd: about ${pct(popularity)} of people name ${name} as their favorite color in large surveys.`;
   if (top === "contrarian")
-    return `You spent the grid game avoiding the obvious, barely repeating a square or touching the centre, so it expected you to dodge the popular colours too. Only about ${pct(popularity)} of people pick ${name}.`;
-  return `Mostly your habits: it never guessed a colour, it guessed the square your taps kept pointing to, the ${spots[guess]}, and ${name} happened to be sitting there.`;
+    return `You spent the grid game avoiding the obvious, barely repeating a square or touching the center, so it expected you to dodge the popular colors too. Only about ${pct(popularity)} of people pick ${name}.`;
+  return `Mostly your habits: it never guessed a color, it guessed the square your taps kept pointing to, the ${spots[guess]}, and ${name} happened to be sitting there.`;
 }
 
 type State = {
@@ -403,14 +404,14 @@ export function GhostGame() {
   const tapsLeft = (n: number) => `${n} more ${n === 1 ? "tap" : "taps"}`;
   const progressLabel =
     colour && !colourPicked
-      ? "Final round: pick your favourite colour"
+      ? "Final round: pick your favorite color"
       : total < MIN_FOR_METER
         ? `${tapsLeft(MIN_FOR_METER - total)} until your score appears`
         : total < VERDICT_AT
           ? `${tapsLeft(VERDICT_AT - total)} until the final round`
           : !state.colourOffered
             ? "Final round coming up…"
-            : "All rounds done. Keep tapping to sharpen the Ghost's read, or replay the colour test.";
+            : "All rounds done. Keep tapping to sharpen the Ghost's read, or replay the color test.";
 
   let verdict = "";
   if (total >= VERDICT_AT) {
@@ -462,7 +463,7 @@ export function GhostGame() {
         </div>
         <div
           role="progressbar"
-          aria-label="Taps until the final colour round"
+          aria-label="Taps until the final color round"
           aria-valuemin={0}
           aria-valuemax={VERDICT_AT}
           aria-valuenow={Math.min(total, VERDICT_AT)}
@@ -482,7 +483,7 @@ export function GhostGame() {
           <span className="absolute -translate-x-1/2" style={{ left: `${(MIN_FOR_METER / VERDICT_AT) * 100}%` }}>
             Score
           </span>
-          <span className="absolute right-0">Final round: colours</span>
+          <span className="absolute right-0">Final round: colors</span>
         </div>
       </div>
 
@@ -490,7 +491,7 @@ export function GhostGame() {
         <div ref={boardRef} className="mx-auto w-full max-w-sm">
           <div
             role="group"
-            aria-label={colour ? "Colour board" : "Ghost board"}
+            aria-label={colour ? "Color board" : "Ghost board"}
             onKeyDown={onBoardKey}
             className="grid grid-cols-3 gap-2.5 sm:gap-3"
           >
@@ -560,8 +561,8 @@ export function GhostGame() {
           <span>
             {colour
               ? colourPicked
-                ? "Colour test done."
-                : "The Ghost has sealed a colour. Pick the one you like most."
+                ? "Color test done."
+                : "The Ghost has sealed a color. Pick the one you like most."
               : revealing
                 ? "Sealing its next guess…"
                 : "The Ghost has sealed its guess. It stays hidden until you tap."}
@@ -574,14 +575,14 @@ export function GhostGame() {
         <div aria-live="polite" className="mt-5 min-h-16 rounded-2xl bg-ink/[0.04] px-5 py-4 text-base">
           {colour ? (
             colour.pick === null ? (
-              <p className="text-muted">Final round: forget the game and just pick your favourite colour. Its guess is already sealed.</p>
+              <p className="text-muted">Final round: forget the game and just pick your favorite color. Its guess is already sealed.</p>
             ) : (
               <>
                 <p>
                   {colour.pick === colour.guess ? (
                     <>
                       <span className="font-semibold text-cyan">The Ghost called it.</span> It sealed {colours[colour.guess].name} before
-                      you saw the colours.
+                      you saw the colors.
                     </>
                   ) : (
                     <>
@@ -591,7 +592,7 @@ export function GhostGame() {
                   )}
                 </p>
                 <p className="mt-2 text-sm text-muted">{signalStory(colour)}</p>
-                <div className="mt-3 space-y-1.5" role="list" aria-label="What went into the Ghost's colour guess">
+                <div className="mt-3 space-y-1.5" role="list" aria-label="What went into the Ghost's color guess">
                   {signals.map(({ key, label }) => (
                     <div key={key} role="listitem" className="grid grid-cols-[9rem_1fr_2.5rem] items-center gap-2 text-xs text-muted">
                       <span>{label}</span>
@@ -671,12 +672,12 @@ export function GhostGame() {
         {total >= VERDICT_AT && (
           <p className="mt-2 text-base leading-relaxed text-foreground">
             If one person is this predictable, imagine a crowd.{" "}
-            <a
-              href="#approach"
+            <Link
+              href="/#approach"
               className="font-semibold text-accent underline decoration-accent/40 underline-offset-4 hover:decoration-accent"
             >
               That&apos;s what we model →
-            </a>
+            </Link>
           </p>
         )}
         {habits.length > 0 && (
@@ -696,7 +697,7 @@ export function GhostGame() {
                 onClick={() => dispatch({ type: "colourRound" })}
                 className="mt-4 rounded-full border border-cyan/50 px-4 py-2 text-sm font-semibold text-cyan hover:bg-cyan-wash/10"
               >
-                {state.colourOffered ? "Replay the colour test" : "Final round: the colour test"}
+                {state.colourOffered ? "Replay the color test" : "Final round: the color test"}
               </button>
             )}
           </div>
@@ -736,8 +737,8 @@ export function GhostGame() {
           </div>
         </div>
 
-        <p className="mt-4 text-sm leading-relaxed text-muted">
-          Before every tap the Ghost locks in a guess from your earlier taps: your favourite squares, the hops you
+        <p className="mt-4 max-w-[70ch] text-base leading-relaxed text-muted">
+          Before every tap the Ghost locks in a guess from your earlier taps: your favorite squares, the hops you
           tend to make, how you react after it hits or misses, and whichever habit has been working lately. Pure luck
           would call one tap in nine.
         </p>

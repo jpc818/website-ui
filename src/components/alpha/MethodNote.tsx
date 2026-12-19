@@ -57,8 +57,43 @@ export function MethodNote() {
           <h3 className="mt-2 font-[family-name:var(--font-heading)] text-xl font-bold md:text-2xl">
             Hard drops: how many cases and drops in each round, and the score each version got
           </h3>
-          <div className="mt-4 overflow-x-auto">
-            <table className="w-full min-w-[44rem] border-separate border-spacing-0 text-left">
+          <ul className="mt-4 grid gap-4 sm:grid-cols-2 lg:hidden">
+            {bigDrop.folds.map((fold) => (
+              <li key={fold.fold} className="rounded-2xl border border-ink/8 p-4">
+                <p className="text-base font-semibold">
+                  Round <span className="font-mono tabular-nums">{fold.fold}</span>
+                </p>
+                <dl className="mt-3 space-y-2 text-sm">
+                  <div className="flex items-baseline justify-between gap-4">
+                    <dt className="text-muted">Dates tested</dt>
+                    <dd className="text-right">{fold.window}</dd>
+                  </div>
+                  <div className="flex items-baseline justify-between gap-4">
+                    <dt className="text-muted">Cases</dt>
+                    <dd className="text-right font-mono tabular-nums">{fold.n.toLocaleString("en-US")}</dd>
+                  </div>
+                  <div className="flex items-baseline justify-between gap-4">
+                    <dt className="text-muted">Hard drops</dt>
+                    <dd className="text-right font-mono tabular-nums">
+                      {fold.positives.toLocaleString("en-US")}
+                      <span className="text-muted"> ({pct(fold.baseRate)})</span>
+                    </dd>
+                  </div>
+                </dl>
+                <p className="mt-3 border-t border-ink/8 pt-3 text-sm font-semibold">Score</p>
+                <dl className="mt-2 space-y-2 text-sm">
+                  {modelOrder.map((key) => (
+                    <div key={key} className="flex items-baseline justify-between gap-4">
+                      <dt className="text-muted">{modelLabels[key].name}</dt>
+                      <dd className="text-right font-mono tabular-nums">{fold.auc[key].toFixed(3)}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </li>
+            ))}
+          </ul>
+          <div className="mt-4 hidden overflow-x-auto lg:block">
+            <table className="w-full border-separate border-spacing-0 text-left">
               <caption className="sr-only">
                 Dates tested, number of cases, number of hard drops and score for each test round
               </caption>
@@ -102,7 +137,7 @@ export function MethodNote() {
               </tbody>
             </table>
           </div>
-          <p className="mt-4 max-w-3xl text-sm leading-relaxed text-muted">
+          <p className="mt-4 max-w-[70ch] text-base leading-relaxed text-muted">
             The score is lowest in the first round, when the model had the least to learn from (about 4,000 cases),
             and rises as it gets more. The three versions stay within about 0.015 of each other every time.
           </p>

@@ -6,6 +6,8 @@ import { useEffect } from "react";
 const moved: Record<string, string> = {
   "#oracle": "/lab#oracle",
   "#replay": "/lab#replay",
+  "#math": "/lab#math",
+  "#game": "/lab#game",
   "#about": "/about",
 };
 

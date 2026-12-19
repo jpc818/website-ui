@@ -49,7 +49,7 @@ export function TheGame() {
     <section
       id="game"
       aria-labelledby="game-title"
-      className="border-t border-ink/8 py-20 md:py-28"
+      className="scroll-mt-16 border-t border-ink/8 py-20 md:py-28"
     >
       <div className="mx-auto max-w-6xl px-5 sm:px-6">
         <SectionHeading
@@ -93,7 +93,7 @@ export function TheGame() {
               We don&apos;t take part in, or encourage, hyping stocks. We study
               fake hype so people can spot it.
             </p>
-            <p className="mt-3 text-sm leading-relaxed text-muted">
+            <p className="mt-3 text-base leading-relaxed text-muted">
               Tap a box to see why. This grid shows the idea. We haven&apos;t
               published measured results for it.
             </p>

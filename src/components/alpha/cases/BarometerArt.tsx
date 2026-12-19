@@ -2,7 +2,10 @@ import type { StoryStep } from "@/components/alpha/cases/stories";
 
 const BRASS = "#d4a65a";
 const BRASS_DEEP = "#8a6a32";
+// BRASS_DEEP is 4.4:1 on the dial face, just under the 4.5:1 target for text.
+const BRASS_TEXT = "#6b4f1f";
 const FACE = "#efe6d2";
+const FACE_LIGHT = "#f8f1e1";
 const INK = "#1f2937";
 const STORM = "#5eead4";
 
@@ -100,7 +103,7 @@ export function BarometerArt({ step, steps }: { step: number; steps: StoryStep[]
           <path d="M24 -16 L34 -10 L24 -4Z" fill={BRASS} />
           <path d="M-34 -18 L-24 -10 L-34 -2Z" fill={BRASS} />
         </g>
-        <text x="0" y="56" textAnchor="middle" fontSize="9" fontWeight="700" fill="#94a3b8" letterSpacing="1.5">
+        <text x="0" y="58" textAnchor="middle" fontSize="12" fontWeight="700" fill="#94a3b8" letterSpacing="1.5">
           WIND
         </text>
       </g>
@@ -114,20 +117,6 @@ export function BarometerArt({ step, steps }: { step: number; steps: StoryStep[]
           const b = polar(cx, cy, t % 24 === 0 ? 84 : 90, t);
           return <line key={t} x1={a.x} y1={a.y} x2={b.x} y2={b.y} stroke={INK} strokeWidth={t % 24 === 0 ? 2 : 1} />;
         })}
-        {[
-          { t: "STORMY", d: -72 },
-          { t: "RAIN", d: -36 },
-          { t: "CHANGE", d: 0 },
-          { t: "FAIR", d: 40 },
-          { t: "DRY", d: 76 },
-        ].map((l) => {
-          const p = polar(cx, cy, 66, l.d);
-          return (
-            <text key={l.t} x={p.x} y={p.y + 3} textAnchor="middle" fontSize="9.5" fontWeight="700" fill={INK} letterSpacing="1">
-              {l.t}
-            </text>
-          );
-        })}
         <line
           x1={tail.x}
           y1={tail.y}
@@ -138,17 +127,34 @@ export function BarometerArt({ step, steps }: { step: number; steps: StoryStep[]
           strokeLinecap="round"
           style={{ transition: "all 900ms cubic-bezier(.3,1.4,.5,1)" }}
         />
+        {[
+          { t: "STORMY", d: -64 },
+          { t: "RAIN", d: -36 },
+          { t: "CHANGE", d: 0 },
+          { t: "FAIR", d: 40 },
+          { t: "DRY", d: 76 },
+        ].map((l) => {
+          // The two outer words sit a little closer in so they clear the tick marks at this size. STORMY is
+          // raised so the needle, which rests just under it for the last three steps, doesn't cross it. The words
+          // are drawn over the needle with a dial-coloured outline, so they stay readable when it sweeps past.
+          const p = polar(cx, cy, Math.abs(l.d) > 60 ? 60 : 66, l.d);
+          return (
+            <text key={l.t} x={p.x} y={p.y + 4} textAnchor="middle" fontSize="12" fontWeight="700" fill={INK} stroke={FACE_LIGHT} strokeWidth="3" strokeLinejoin="round" paintOrder="stroke" letterSpacing="0.2">
+              {l.t}
+            </text>
+          );
+        })}
         <circle cx={cx} cy={cy} r="7" fill={BRASS_DEEP} stroke={INK} strokeWidth="1.5" />
-        <text x={cx} y={cy + 42} textAnchor="middle" fontSize="9" fontWeight="700" fill={BRASS_DEEP} letterSpacing="2">
+        <text x={cx} y={cy + 42} textAnchor="middle" fontSize="12" fontWeight="700" fill={BRASS_TEXT} letterSpacing="2">
           PRESSURE
         </text>
-        <text x={cx} y={cy + 56} textAnchor="middle" fontSize="8.5" fill={INK} opacity="0.7">
+        <text x={cx} y={cy + 58} textAnchor="middle" fontSize="12" fill={INK} opacity="0.7">
           no arrow for direction
         </text>
       </g>
 
       <g className={fade} opacity={steps[step].people > 0 && !ledger ? 1 : 0} transform="translate(24 342)">
-        <text fontSize="10" fontWeight="700" fill="#94a3b8" letterSpacing="1.5">
+        <text fontSize="12" fontWeight="700" fill="#94a3b8" letterSpacing="1.5">
           PEOPLE
         </text>
         <text y="24" fontSize="22" fontWeight="800" fill={STORM}>
@@ -164,7 +170,7 @@ export function BarometerArt({ step, steps }: { step: number; steps: StoryStep[]
         {record.map((r, i) => (
           <circle key={i} cx={r.x} cy={r.y} r="8.5" fill={r.kind === "down" ? "#f87171" : r.kind === "up" ? STORM : "#475569"} />
         ))}
-        <text x="200" y="318" textAnchor="middle" fontSize="11" fill="#cbd5e1">
+        <text x="200" y="318" textAnchor="middle" fontSize="12" fill="#cbd5e1">
           fell 10+: 32 · rose 10+: 12 · fizzled: 9
         </text>
       </g>

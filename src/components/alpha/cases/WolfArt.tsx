@@ -98,24 +98,24 @@ export function WolfArt({ step, steps }: { step: number; steps: StoryStep[] }) {
       {crowdSpots.map((p, i) => (
         <circle key={i} className={fade} cx={p.x} cy={p.y} r="4.5" fill="#cbd5e1" opacity={i < dots ? 0.9 : 0} />
       ))}
-      <text x="110" y="374" fontSize="9" fontWeight="700" fill="#94a3b8" letterSpacing="1.2">
+      <text x="110" y="376" fontSize="12" fontWeight="700" fill="#94a3b8" letterSpacing="1">
         {people} PEOPLE TALKING
       </text>
 
       <g transform="translate(18 74)">
-        <rect width="152" height={moral ? 108 : 26 + shown * 20} rx="8" fill="#050814" fillOpacity="0.85" stroke="#334155" style={{ transition: "height 500ms ease" }} />
-        <text x="12" y="17" fontSize="9" fontWeight="700" fill="#94a3b8" letterSpacing="1.3">
+        <rect width="190" height={moral ? 108 : 26 + shown * 20} rx="8" fill="#050814" fillOpacity="0.85" stroke="#334155" style={{ transition: "height 500ms ease" }} />
+        <text x="12" y="18" fontSize="12" fontWeight="700" fill="#94a3b8" letterSpacing="0.4">
           ALARM · NEXT 3 SESSIONS
         </text>
         {alarms.map((a, i) => (
           <g key={a.n} className={fade} opacity={moral || i < shown ? 1 : 0} transform={`translate(12 ${36 + i * 20})`}>
-            <text fontSize="11" fontWeight="600" fill="#cbd5e1">
+            <text fontSize="12" fontWeight="600" fill="#cbd5e1">
               #{a.n}
             </text>
             <text x="34" fontSize="12" fontWeight="800" fill={a.hit ? HIT : MISS}>
               {a.move}
             </text>
-            <text x="80" fontSize="9.5" fill={a.hit ? HIT : MISS}>
+            <text x="92" fontSize="12" fill={a.hit ? HIT : MISS}>
               {a.hit ? "wolf" : "no wolf"}
             </text>
           </g>

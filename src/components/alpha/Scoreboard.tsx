@@ -58,11 +58,60 @@ function Totals({ calls }: { calls: Call[] }) {
   );
 }
 
+function Outcome({ call }: { call: Call }) {
+  if (call.excess_return === null) return <span className="text-muted">Open</span>;
+  return (
+    <>
+      <span className="font-mono font-semibold tabular-nums">{signedPct(call.excess_return)}</span>
+      {call.big_drop ? (
+        <span className="ml-2 rounded-full bg-accent-wash/15 px-2 py-0.5 text-xs font-semibold text-accent">Big drop</span>
+      ) : null}
+    </>
+  );
+}
+
 function CallsTable({ calls }: { calls: Call[] }) {
   return (
     <div className="mt-8 rounded-3xl border border-ink/8 bg-surface p-6 md:p-8">
-      <div className="overflow-x-auto">
-        <table className="w-full min-w-[44rem] border-separate border-spacing-0 text-left">
+      <h2 className="font-[family-name:var(--font-heading)] text-xl font-bold md:text-2xl">Every call so far</h2>
+
+      <ul className="mt-2 md:hidden">
+        {calls.map((call) => {
+          const details = [
+            { label: "Entry day", value: day(call.entry_day), mono: true },
+            { label: "Drop-risk percentile", value: percentile(call.crash_pct), mono: true },
+            { label: "Price at call", value: price(call.price), mono: true },
+            { label: "Published", value: published(call.published_before_outcome), mono: false },
+          ];
+          return (
+            <li key={`${call.entry_day}|${call.ticker}`} className="border-t border-ink/8 py-4 first:border-t-0 last:pb-0">
+              <div className="flex items-start justify-between gap-4">
+                <p>
+                  <span className="block text-sm text-muted">Stock</span>
+                  <span className="font-mono text-lg font-semibold">{call.ticker}</span>
+                </p>
+                <p className="text-right">
+                  <span className="block text-sm text-muted">Outcome vs S&amp;P 500</span>
+                  <span className="text-lg whitespace-nowrap">
+                    <Outcome call={call} />
+                  </span>
+                </p>
+              </div>
+              <dl className="mt-3 space-y-1.5 text-sm">
+                {details.map((detail) => (
+                  <div key={detail.label} className="flex items-baseline justify-between gap-4">
+                    <dt className="text-muted">{detail.label}</dt>
+                    <dd className={detail.mono ? "text-right font-mono tabular-nums" : "text-right"}>{detail.value}</dd>
+                  </div>
+                ))}
+              </dl>
+            </li>
+          );
+        })}
+      </ul>
+
+      <div className="mt-4 hidden overflow-x-auto md:block">
+        <table className="w-full border-separate border-spacing-0 text-left">
           <caption className="sr-only">
             Every released call: entry day, stock, drop-risk percentile, price at the call, when it was published, and
             its outcome against the S&amp;P 500
@@ -96,18 +145,7 @@ function CallsTable({ calls }: { calls: Call[] }) {
                   {published(call.published_before_outcome)}
                 </td>
                 <td className="border-t border-ink/8 py-3 text-right text-sm whitespace-nowrap">
-                  {call.excess_return === null ? (
-                    <span className="text-muted">Open</span>
-                  ) : (
-                    <>
-                      <span className="font-mono font-semibold tabular-nums">{signedPct(call.excess_return)}</span>
-                      {call.big_drop ? (
-                        <span className="ml-2 rounded-full bg-accent-wash/15 px-2 py-0.5 text-xs font-semibold text-accent">
-                          Big drop
-                        </span>
-                      ) : null}
-                    </>
-                  )}
+                  <Outcome call={call} />
                 </td>
               </tr>
             ))}

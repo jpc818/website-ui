@@ -401,7 +401,7 @@ function CrowdMeter({ session, context }: { session: ReplaySession; context: Con
           style={{ left: `${position}%` }}
         />
       </div>
-      <div aria-hidden="true" className="mt-1 grid grid-cols-4 text-center text-[11px] text-stone-700">
+      <div aria-hidden="true" className="mt-1 grid grid-cols-4 text-center text-xs text-stone-700">
         {zones.map((z) => (
           <span key={z.label}>{z.label}</span>
         ))}
@@ -491,10 +491,10 @@ function ClueCards({
             const face = clueFace(clue, session, context, mood);
             return (
               <li key={clue} className={`${box} fade-up flex min-h-24 flex-col bg-white/80 p-3`}>
-                <span className="text-[11px] font-semibold uppercase tracking-wider text-stone-700">{clueNames[clue]}</span>
+                <span className="text-xs font-semibold uppercase tracking-wider text-stone-700">{clueNames[clue]}</span>
                 <span className={`font-pencil text-3xl font-bold leading-tight ${face.tone}`}>{face.value}</span>
-                <span className="text-[11px] leading-snug text-stone-600">{face.detail}</span>
-                {!own && <span className="mt-auto pt-1 text-[10px] italic text-stone-700">skipped</span>}
+                <span className="text-xs leading-snug text-stone-600">{face.detail}</span>
+                {!own && <span className="mt-auto pt-1 text-xs italic text-stone-700">skipped</span>}
               </li>
             );
           }
@@ -507,11 +507,11 @@ function ClueCards({
                 aria-label={`Buy the ${clueNames[clue].toLowerCase()} clue for ${money(CLUE_COST)}`}
                 className={`${box} sticker flex min-h-24 w-full flex-col items-center justify-center gap-0.5 bg-[repeating-linear-gradient(135deg,#e7e5e4_0_6px,#f5f5f4_6px_12px)] p-3 disabled:cursor-not-allowed disabled:opacity-50`}
               >
-                <span aria-hidden="true" className="font-pencil text-3xl font-bold leading-none text-stone-400">
+                <span aria-hidden="true" className="font-pencil text-3xl font-bold leading-none text-stone-600">
                   ?
                 </span>
                 <span className="text-sm font-bold">{clueNames[clue]}</span>
-                <span className="font-pencil text-lg font-bold leading-none text-amber-700">{money(CLUE_COST)}</span>
+                <span className="font-pencil text-lg font-bold leading-none text-amber-800">{money(CLUE_COST)}</span>
               </button>
             </li>
           );
@@ -1416,8 +1416,8 @@ export function Replay() {
                           className="pencil-box sticker flex min-h-16 flex-col items-center justify-center bg-rose-200 px-2 py-3"
                         >
                           <span className="whitespace-nowrap font-pencil text-[1.7rem] font-bold leading-none sm:text-3xl">▼ Drop</span>
-                          <span className="mt-1 text-[11px] leading-tight text-stone-700 sm:text-xs">falls behind the market</span>
-                          <span className="mt-0.5 text-[11px] font-semibold leading-tight text-rose-800 sm:text-xs">can end the run</span>
+                          <span className="mt-1 text-xs leading-tight text-stone-700">falls behind the market</span>
+                          <span className="mt-0.5 text-xs font-semibold leading-tight text-rose-800">can end the run</span>
                         </button>
                         <button
                           type="button"
@@ -1425,7 +1425,7 @@ export function Replay() {
                           className="pencil-box-alt sticker flex min-h-16 flex-col items-center justify-center bg-white/80 px-2 py-3"
                         >
                           <span className="whitespace-nowrap font-pencil text-[1.7rem] font-bold leading-none sm:text-3xl">Sit out</span>
-                          <span className="mt-1 text-[11px] leading-tight text-stone-700 sm:text-xs">no bet</span>
+                          <span className="mt-1 text-xs leading-tight text-stone-700">no bet</span>
                         </button>
                         <button
                           type="button"
@@ -1433,7 +1433,7 @@ export function Replay() {
                           className="pencil-box sticker flex min-h-16 flex-col items-center justify-center bg-emerald-200 px-2 py-3"
                         >
                           <span className="whitespace-nowrap font-pencil text-[1.7rem] font-bold leading-none sm:text-3xl">▲ Rise</span>
-                          <span className="mt-1 text-[11px] leading-tight text-stone-700 sm:text-xs">beats the market</span>
+                          <span className="mt-1 text-xs leading-tight text-stone-700">beats the market</span>
                         </button>
                       </div>
                       <p className="mt-3 text-sm leading-relaxed text-stone-700">
@@ -1477,24 +1477,30 @@ export function Replay() {
                   <span aria-hidden="true" className="h-0 w-5 border-t-2 border-dashed border-stone-500" /> {money(START)} start
                 </span>
               </div>
-              <p className="mt-4 text-sm leading-relaxed text-stone-700">
+              <p className="mt-4 text-base leading-relaxed text-stone-700">
                 The model bets {Math.round(MODEL_STAKE * 100)}% of what it has every time it flags a direction and sits
                 out everything else. Its results show up as each day plays out.
               </p>
             </aside>
           </div>
 
-          <p className="mt-8 border-t-2 border-dashed border-stone-400/60 pt-4 text-sm leading-relaxed text-stone-700">
-            Every number comes from one scoring run on data the model never trained on. A move is the
-            stock&apos;s % change minus the S&amp;P 500&apos;s over the 3 trading days after the open, so the 3-day
-            windows overlap and back-to-back days are not independent calls. Posts, people and communities count public
-            posts that named the stock that day. The crowd meter and the clues use only what was known at the open:
-            price, run-up and volume figures come from the close before each day, and the gap compares that day&apos;s
-            open with that close. The story chart ends at that close. History says counts every stock-day the research
-            scored, these included. Mood is the share of the day&apos;s posts the research read as bullish or bearish,
-            and news counts the stories it tied to that day. A replay of real
-            runs is an illustration, not a track record, and nothing here is advice.
-          </p>
+          <ul className="mt-8 max-w-[70ch] list-disc space-y-2 border-t-2 border-dashed border-stone-400/60 pt-4 pl-5 text-base leading-relaxed text-stone-700">
+            <li>
+              Every number comes from one scoring run on data the model never trained on. A move is the stock&apos;s %
+              change minus the S&amp;P 500&apos;s over the 3 trading days after the open, so the 3-day windows overlap
+              and back-to-back days are not independent calls.
+            </li>
+            <li>
+              Posts, people and communities count public posts that named the stock that day. The crowd meter and the
+              clues use only what was known at the open: price, run-up and volume figures come from the close before
+              each day, and the gap compares that day&apos;s open with that close. The story chart ends at that close.
+            </li>
+            <li>
+              History says counts every stock-day the research scored, these included. Mood is the share of the
+              day&apos;s posts the research read as bullish or bearish, and news counts the stories it tied to that day.
+            </li>
+            <li>A replay of real runs is an illustration, not a track record, and nothing here is advice.</li>
+          </ul>
         </div>
       </div>
     </section>

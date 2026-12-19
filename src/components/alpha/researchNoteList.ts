@@ -14,7 +14,7 @@ export const researchNotes = [
     eyebrow: "Null results",
     title: "What didn't work: four ways of measuring the crowd that added nothing",
     summary:
-      "We tried four better measures of the crowd on top of price, news and insider trades. None of them helped, and an early herding result turned out to be an artefact.",
+      "We tried four better measures of the crowd on top of price, news and insider trades. None of them helped, and an early herding result turned out to be a false alarm.",
     published: "24 November 2026",
     isoDate: "2026-11-24",
   },

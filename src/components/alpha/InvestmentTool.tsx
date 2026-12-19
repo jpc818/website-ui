@@ -8,6 +8,7 @@ import {
   scenarioOrder,
   scenarios,
   type BookKey,
+  type BookStats,
   type ScenarioKey,
 } from "@/components/alpha/simulation";
 
@@ -72,6 +73,56 @@ const CI = 12;
 const at = (n: number) => `${((n / CI + 1) / 2) * 100}%`;
 const signedPct = (n: number, digits = 2) => `${n < 0 ? "−" : "+"}${Math.abs(n).toFixed(digits)}%`;
 const rate = (n: number) => `${(n * 100).toFixed(1)}%`;
+
+function BookName({ book }: { book: BookKey }) {
+  return (
+    <>
+      <span className="flex items-center gap-2 text-base font-semibold">
+        <span aria-hidden="true" className="h-2.5 w-2.5 shrink-0 rounded-full" style={{ background: colors[book] }} />
+        {books[book].name}
+      </span>
+      <span className="mt-1 block max-w-xs text-sm font-normal text-muted">{books[book].detail}</span>
+    </>
+  );
+}
+
+function Edge({ book, result }: { book: BookKey; result: BookStats }) {
+  return (
+    <>
+      <span className="relative mt-1 block h-2.5 w-full min-w-[9rem]" aria-hidden="true">
+        <span className="absolute inset-0 rounded-full bg-ink/8" />
+        <span className="absolute -top-1 bottom-[-4px] w-px bg-ink/40" style={{ left: "50%" }} />
+        <span
+          className="absolute inset-y-0 rounded-full"
+          style={{
+            left: at(result.ciPct[0]),
+            width: `${((result.ciPct[1] - result.ciPct[0]) / (CI * 2)) * 100}%`,
+            background: `color-mix(in srgb, ${colors[book]} 50%, transparent)`,
+          }}
+        />
+        <span
+          className="absolute top-1/2 h-3 w-3 -translate-x-1/2 -translate-y-1/2 rounded-full"
+          style={{ left: at(result.meanExcessPct), background: colors[book] }}
+        />
+      </span>
+      <span className="mt-2 block text-sm text-muted">
+        <span className="font-mono font-semibold tabular-nums text-foreground">
+          {signedPct(result.meanExcessPct)}
+        </span>{" "}
+        <span className="font-mono tabular-nums">
+          ({signedPct(result.ciPct[0])} to {signedPct(result.ciPct[1])})
+        </span>
+        <span className="block">
+          {result.straddlesZero
+            ? "Could be zero. No proven edge."
+            : result.robust === false
+              ? `Held up in only ${result.seedsExcludingZero} of ${result.seeds} rechecks. Unproven.`
+              : "Above zero, before costs."}
+        </span>
+      </span>
+    </>
+  );
+}
 
 export function InvestmentTool() {
   const [active, setActive] = useState<ScenarioKey>("tested");
@@ -183,15 +234,60 @@ export function InvestmentTool() {
                 </span>
               ))}
             </div>
-            <p className="mt-1 text-xs text-muted">
+            <p className="mt-3 max-w-[70ch] text-base leading-relaxed text-muted">
               Total gain since the start. The chart is the same size for both settings, from {gridlines[0]}% to{" "}
               {gridlines[gridlines.length - 1]}%, so you can compare them fairly. &ldquo;Bet against the warnings&rdquo;
               gains so much it would squash the chart, so it&apos;s only in the table.
             </p>
           </figure>
 
-          <div className="mt-8 overflow-x-auto">
-            <table className="w-full min-w-[46rem] border-separate border-spacing-0 text-left">
+          <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:hidden">
+            {bookOrder.map((book) => {
+              const s = scenario.books[book];
+              return (
+                <li key={book} className="rounded-2xl border border-ink/8 p-4">
+                  <p>
+                    <BookName book={book} />
+                  </p>
+                  <dl className="mt-4 space-y-3 text-sm">
+                    <div className="flex items-baseline justify-between gap-4">
+                      <dt>Trades</dt>
+                      <dd className="text-right font-mono text-base tabular-nums">{s.trades}</dd>
+                    </div>
+                    <div className="flex items-start justify-between gap-4">
+                      <dt>
+                        Total gain
+                        <span className="block font-mono text-xs tabular-nums text-muted">
+                          Market: {signedPct(scenario.spyReturnPct)}
+                        </span>
+                      </dt>
+                      <dd className="text-right font-mono text-lg font-semibold tabular-nums">
+                        {signedPct(s.totalReturnPct, 1)}
+                      </dd>
+                    </div>
+                    <div className="flex items-start justify-between gap-4">
+                      <dt>
+                        Beat the market
+                        <span className="block text-xs text-muted">share of trades</span>
+                      </dt>
+                      <dd className="text-right font-mono text-base tabular-nums">{rate(s.beatSpyRate)}</dd>
+                    </div>
+                    <div>
+                      <dt>
+                        Average edge over the market, per trade
+                        <span className="block text-xs text-muted">likely range</span>
+                      </dt>
+                      <dd className="mt-3">
+                        <Edge book={book} result={s} />
+                      </dd>
+                    </div>
+                  </dl>
+                </li>
+              );
+            })}
+          </ul>
+          <div className="mt-8 hidden overflow-x-auto lg:block">
+            <table className="w-full border-separate border-spacing-0 text-left">
               <caption className="sr-only">
                 Results for each practice portfolio in the {settings[active].label.toLowerCase()} setting, with the
                 likely range of the average gain over the S&amp;P 500 per trade
@@ -220,17 +316,7 @@ export function InvestmentTool() {
                   return (
                     <tr key={book}>
                       <th scope="row" className="border-t border-ink/8 py-4 pr-4 align-top">
-                        <span className="flex items-center gap-2 text-base font-semibold">
-                          <span
-                            aria-hidden="true"
-                            className="h-2.5 w-2.5 shrink-0 rounded-full"
-                            style={{ background: colors[book] }}
-                          />
-                          {books[book].name}
-                        </span>
-                        <span className="mt-1 block max-w-xs text-sm font-normal text-muted">
-                          {books[book].detail}
-                        </span>
+                        <BookName book={book} />
                       </th>
                       <td className="border-t border-ink/8 py-4 pr-4 text-right align-top font-mono tabular-nums">
                         {s.trades}
@@ -244,37 +330,7 @@ export function InvestmentTool() {
                         {rate(s.beatSpyRate)}
                       </td>
                       <td className="border-t border-ink/8 py-4 align-top">
-                        <span className="relative mt-1 block h-2.5 w-full min-w-[9rem]" aria-hidden="true">
-                          <span className="absolute inset-0 rounded-full bg-ink/8" />
-                          <span className="absolute -top-1 bottom-[-4px] w-px bg-ink/40" style={{ left: "50%" }} />
-                          <span
-                            className="absolute inset-y-0 rounded-full"
-                            style={{
-                              left: at(s.ciPct[0]),
-                              width: `${((s.ciPct[1] - s.ciPct[0]) / (CI * 2)) * 100}%`,
-                              background: `color-mix(in srgb, ${colors[book]} 50%, transparent)`,
-                            }}
-                          />
-                          <span
-                            className="absolute top-1/2 h-3 w-3 -translate-x-1/2 -translate-y-1/2 rounded-full"
-                            style={{ left: at(s.meanExcessPct), background: colors[book] }}
-                          />
-                        </span>
-                        <span className="mt-2 block text-sm text-muted">
-                          <span className="font-mono font-semibold tabular-nums text-foreground">
-                            {signedPct(s.meanExcessPct)}
-                          </span>{" "}
-                          <span className="font-mono tabular-nums">
-                            ({signedPct(s.ciPct[0])} to {signedPct(s.ciPct[1])})
-                          </span>
-                          <span className="block">
-                            {s.straddlesZero
-                              ? "Could be zero. No proven edge."
-                              : s.robust === false
-                                ? `Held up in only ${s.seedsExcludingZero} of ${s.seeds} rechecks. Unproven.`
-                                : "Above zero, before costs."}
-                          </span>
-                        </span>
+                        <Edge book={book} result={s} />
                       </td>
                     </tr>
                   );

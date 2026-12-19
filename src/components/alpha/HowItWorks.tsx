@@ -17,7 +17,10 @@ const CYAN_WELL = "color-mix(in srgb, var(--cyan) 7.5%, var(--background))";
 const VIEW_WIDTH = 400;
 const VIEW_HEIGHT = 300;
 
-type SceneProps = { on: boolean };
+// `big` is the phone and tablet drawing. Each step has its own picture there, drawn at roughly three quarters
+// scale on a 375px screen, so every label is set at 14.5 units or more to land at 11px or larger.
+type SceneProps = { on: boolean; big?: boolean };
+const BIG_LABEL = 14.5;
 
 const delay = (seconds: number): CSSProperties => ({ transitionDelay: `${seconds}s` });
 
@@ -36,13 +39,15 @@ function Scene({ on, children }: { on: boolean; children: ReactNode }) {
   );
 }
 
-function Chip({ x, y, text, color = MUTED, anchor = "middle" }: { x: number; y: number; text: string; color?: string; anchor?: "start" | "middle" | "end" }) {
-  const width = text.length * 6.4 + 18;
-  const left = anchor === "middle" ? x - width / 2 : anchor === "end" ? x - width : x;
+function Chip({ x, y, text, color = MUTED, anchor = "middle", big = false }: { x: number; y: number; text: string; color?: string; anchor?: "start" | "middle" | "end"; big?: boolean }) {
+  const width = big ? text.length * 8.3 + 22 : text.length * 6.4 + 18;
+  const height = big ? 26 : 20;
+  const wanted = anchor === "middle" ? x - width / 2 : anchor === "end" ? x - width : x;
+  const left = Math.max(2, Math.min(VIEW_WIDTH - 2 - width, wanted));
   return (
     <g>
-      <rect x={left} y={y - 11} width={width} height={20} rx={10} fill={SURFACE} stroke={color} strokeOpacity={0.5} />
-      <text x={left + width / 2} y={y + 3} textAnchor="middle" fontSize="11" fontWeight="600" fill={color}>
+      <rect x={left} y={y - height / 2 - 1} width={width} height={height} rx={height / 2} fill={SURFACE} stroke={color} strokeOpacity={0.5} />
+      <text x={left + width / 2} y={y + (big ? 4 : 3)} textAnchor="middle" fontSize={big ? BIG_LABEL : 11} fontWeight="600" fill={color}>
         {text}
       </text>
     </g>
@@ -51,17 +56,21 @@ function Chip({ x, y, text, color = MUTED, anchor = "middle" }: { x: number; y: 
 
 const sources = ["Forums", "Social", "Video", "News", "Reviews"];
 
-function CollectScene({ on }: SceneProps) {
-  const hubY = 150;
+function CollectScene({ on, big }: SceneProps) {
+  const hubY = big ? 138 : 150;
+  const hubX = big ? 318 : 306;
+  const hubR = big ? 50 : 42;
+  const box = big ? { x: 6, width: 112, height: 38 } : { x: 16, width: 88, height: 32 };
+  const boxRight = box.x + box.width;
   return (
     <Scene on={on}>
       {sources.map((name, s) => {
         const cy = 46 + s * 52;
-        const path = `M104,${cy} C200,${cy} 205,${hubY} 262,${hubY}`;
+        const path = `M${boxRight},${cy} C200,${cy} 205,${hubY} ${hubX - hubR - 2},${hubY}`;
         return (
           <g key={name}>
-            <rect x="16" y={cy - 16} width="88" height="32" rx="9" fill={SURFACE} stroke={LINE} strokeOpacity="0.18" />
-            <text x="60" y={cy + 4} textAnchor="middle" fontSize="12" fontWeight="600" fill={INK}>
+            <rect x={box.x} y={cy - box.height / 2} width={box.width} height={box.height} rx="9" fill={SURFACE} stroke={LINE} strokeOpacity="0.18" />
+            <text x={box.x + box.width / 2} y={cy + (big ? 5 : 4)} textAnchor="middle" fontSize={big ? 15.5 : 12} fontWeight="600" fill={INK}>
               {name}
             </text>
             <path d={path} fill="none" stroke={LINE} strokeOpacity="0.12" strokeDasharray="3 5" />
@@ -73,15 +82,15 @@ function CollectScene({ on }: SceneProps) {
           </g>
         );
       })}
-      <circle cx="306" cy={hubY} r="42" fill="none" stroke={CYAN} strokeOpacity="0.5">
-        <animate attributeName="r" values="42;60" dur="2s" repeatCount="indefinite" />
+      <circle cx={hubX} cy={hubY} r={hubR} fill="none" stroke={CYAN} strokeOpacity="0.5">
+        <animate attributeName="r" values={`${hubR};${hubR + 18}`} dur="2s" repeatCount="indefinite" />
         <animate attributeName="stroke-opacity" values="0.5;0" dur="2s" repeatCount="indefinite" />
       </circle>
-      <circle cx="306" cy={hubY} r="42" fill={CYAN_WELL} stroke={CYAN} strokeWidth="1.5" />
-      <text x="306" y={hubY - 4} textAnchor="middle" fontSize="12" fontWeight="700" fill={CYAN}>
+      <circle cx={hubX} cy={hubY} r={hubR} fill={CYAN_WELL} stroke={CYAN} strokeWidth="1.5" />
+      <text x={hubX} y={big ? hubY + 5 : hubY - 4} textAnchor="middle" fontSize={big ? 15.5 : 12} fontWeight="700" fill={CYAN}>
         Collectors
       </text>
-      <text x="306" y={hubY + 12} textAnchor="middle" fontSize="10" fill={MUTED}>
+      <text x={hubX} y={big ? hubY + hubR + 36 : hubY + 12} textAnchor="middle" fontSize={big ? BIG_LABEL : 10} fill={MUTED}>
         APIs + methods
       </text>
     </Scene>
@@ -94,7 +103,7 @@ const lanes = [
   { y: 240, color: RED, label: "Bad bot", count: 3, end: 330 },
 ];
 
-function FilterScene({ on }: SceneProps) {
+function FilterScene({ on, big }: SceneProps) {
   const mid = 150;
   const gateTop = 108;
   const gateBottom = 192;
@@ -123,7 +132,7 @@ function FilterScene({ on }: SceneProps) {
                 </g>
               );
             })}
-            <Chip x={316} y={ly - 20} text={lane.label} color={lane.color} anchor="start" />
+            <Chip x={316} y={ly - (big ? 25 : 20)} text={lane.label} color={lane.color} anchor="start" big={big} />
           </g>
         );
       })}
@@ -136,12 +145,12 @@ function FilterScene({ on }: SceneProps) {
         <animate attributeName="y1" values={scan} dur="1.6s" repeatCount="indefinite" />
         <animate attributeName="y2" values={scan} dur="1.6s" repeatCount="indefinite" />
       </line>
-      <Chip x={188} y={gateTop - 16} text="Bot check" color={CYAN} />
+      <Chip x={188} y={gateTop - (big ? 20 : 16)} text="Bot check" color={CYAN} big={big} />
     </Scene>
   );
 }
 
-function Warehouse() {
+function Warehouse({ big }: { big?: boolean }) {
   const top = 140;
   const bottom = 250;
   const rowGap = (bottom - top - 30) / 5;
@@ -157,7 +166,7 @@ function Warehouse() {
           </line>
         );
       })}
-      <text x="200" y={bottom + 40} textAnchor="middle" fontSize="12" fontWeight="700" fill={INK}>
+      <text x="200" y={bottom + 40} textAnchor="middle" fontSize={big ? 15.5 : 12} fontWeight="700" fill={INK}>
         Data warehouse
       </text>
     </g>
@@ -179,13 +188,13 @@ const tags = [
   { x: 330, y: 46, text: "human?" },
 ];
 
-function StoreScene({ on }: SceneProps) {
+function StoreScene({ on, big }: SceneProps) {
   const fall = "M0,50 L0,138";
   return (
     <Scene on={on}>
       {tags.map((tag, i) => (
         <g key={tag.text} className="story-pop" style={delay(0.15 + i * 0.12)}>
-          <Chip x={tag.x} y={tag.y} text={tag.text} color={AMBER} />
+          <Chip x={tag.x} y={tag.y} text={tag.text} color={AMBER} big={big} />
         </g>
       ))}
       {drops.map((drop, i) => (
@@ -194,7 +203,7 @@ function StoreScene({ on }: SceneProps) {
           <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.15;0.8;1" dur="1.8s" begin={`${-i * 0.3}s`} repeatCount="indefinite" />
         </circle>
       ))}
-      <Warehouse />
+      <Warehouse big={big} />
     </Scene>
   );
 }
@@ -205,7 +214,7 @@ const streams = [
   { from: [340, 52], c1: [300, 80], c2: [310, 170], to: [288, 180], color: CYAN, label: "Other sources", x: 340, y: 40 },
 ];
 
-function EnrichScene({ on }: SceneProps) {
+function EnrichScene({ on, big }: SceneProps) {
   return (
     <Scene on={on}>
       {streams.map((stream, i) => {
@@ -216,12 +225,12 @@ function EnrichScene({ on }: SceneProps) {
               <animate attributeName="stroke-dashoffset" from="30" to="0" dur="0.9s" repeatCount="indefinite" />
             </path>
             <g className="story-pop" style={delay(0.1 + i * 0.15)}>
-              <Chip x={stream.x} y={stream.y} text={stream.label} color={stream.color} />
+              <Chip x={stream.x} y={big && stream.y > 150 ? stream.y - 8 : stream.y} text={stream.label} color={stream.color} big={big} />
             </g>
           </g>
         );
       })}
-      <Warehouse />
+      <Warehouse big={big} />
     </Scene>
   );
 }
@@ -238,7 +247,7 @@ const regressionPoints = Array.from({ length: 30 }, (_, i) => {
   return { x, y: Math.round((acted ? 50 : 246) + (noise(i + 99) - 0.5) * 18), acted };
 });
 
-function ModelScene({ on }: SceneProps) {
+function ModelScene({ on, big }: SceneProps) {
   const curve = Array.from({ length: 68 }, (_, i) => {
     const x = 40 + i * 5;
     return `${i === 0 ? "M" : "L"}${x},${curveY(x).toFixed(1)}`;
@@ -247,14 +256,23 @@ function ModelScene({ on }: SceneProps) {
     <Scene on={on}>
       <line x1="40" y1="262" x2="376" y2="262" stroke={LINE} strokeOpacity="0.25" />
       <line x1="40" y1="30" x2="40" y2="262" stroke={LINE} strokeOpacity="0.25" />
-      <text x="34" y="54" textAnchor="end" fontSize="10" fill={AMBER}>acted</text>
-      <text x="34" y="250" textAnchor="end" fontSize="10" fill={MUTED}>didn&apos;t</text>
-      <text x="376" y="280" textAnchor="end" fontSize="10" fill={MUTED}>pattern strength →</text>
+      {big ? (
+        <>
+          <text x="60" y="55" fontSize={BIG_LABEL} fontWeight="600" fill={AMBER}>acted</text>
+          <text x="372" y="250" textAnchor="end" fontSize={BIG_LABEL} fontWeight="600" fill={MUTED}>didn&apos;t</text>
+        </>
+      ) : (
+        <>
+          <text x="34" y="54" textAnchor="end" fontSize="10" fill={AMBER}>acted</text>
+          <text x="34" y="250" textAnchor="end" fontSize="10" fill={MUTED}>didn&apos;t</text>
+        </>
+      )}
+      <text x="376" y={big ? 282 : 280} textAnchor="end" fontSize={big ? BIG_LABEL : 10} fill={MUTED}>pattern strength →</text>
       {regressionPoints.map((p, i) => (
         <circle key={i} cx={p.x} cy={p.y} r="4.5" fill={p.acted ? AMBER : MUTED} fillOpacity={p.acted ? 0.95 : 0.55} className="story-pop" style={delay(i * 0.03)} />
       ))}
       <path d={curve} pathLength={1} fill="none" stroke={CYAN} strokeWidth="3" strokeLinecap="round" className="story-draw" style={{ ...delay(0.7), transitionDuration: "1.6s" }} />
-      <text x="374" y="24" textAnchor="end" fontSize="13" fontWeight="700" fill={CYAN} fontFamily="ui-monospace, monospace" className="story-pop" style={delay(1.6)}>
+      <text x="374" y="24" textAnchor="end" fontSize={big ? 15.5 : 13} fontWeight="700" fill={CYAN} fontFamily="ui-monospace, monospace" className="story-pop" style={delay(1.6)}>
         P(act) = σ(β₀ + β·x)
       </text>
     </Scene>
@@ -265,7 +283,7 @@ const ranking = [0.92, 0.86, 0.79, 0.61, 0.48, 0.33, 0.21];
 const CUTOFF = 0.75;
 const scoreLayout = { barTop: 34, barGap: 30, barScale: 160, cutoffBottom: 250, roc: { x: 236, y: 68, size: 140 } };
 
-function ScoreScene({ on }: SceneProps) {
+function ScoreScene({ on, big }: SceneProps) {
   const { barTop, barGap, barScale, cutoffBottom, roc } = scoreLayout;
   const cutoffX = 34 + CUTOFF * barScale;
   const rocPath = Array.from({ length: 41 }, (_, i) => {
@@ -278,23 +296,25 @@ function ScoreScene({ on }: SceneProps) {
   const bottom = roc.y + roc.size;
   return (
     <Scene on={on}>
-      <text x="34" y={barTop - 20} fontSize="10" fontWeight="600" fill={MUTED} letterSpacing="0.06em">
-        ILLUSTRATIVE EXAMPLE, NOT REAL RESULTS
-      </text>
+      {!big && (
+        <text x="34" y={barTop - 20} fontSize="10" fontWeight="600" fill={MUTED} letterSpacing="0.06em">
+          {sceneNotices.score.toUpperCase()}
+        </text>
+      )}
+      <line x1={cutoffX} x2={cutoffX} y1={barTop - 8} y2={cutoffBottom} stroke={AMBER} strokeDasharray="4 4" />
       {ranking.map((p, i) => {
         const flagged = p >= CUTOFF;
         const y = barTop + i * barGap;
         return (
           <g key={i}>
             <rect x="34" y={y} width={p * barScale} height="18" rx="4" fill={flagged ? AMBER : MUTED} fillOpacity={flagged ? 1 : 0.35} className="story-grow" style={delay(0.1 + i * 0.08)} />
-            <text x={40 + p * barScale} y={y + 13} fontSize="11" fontWeight="600" fill={flagged ? AMBER : MUTED} className="story-pop" style={delay(0.5 + i * 0.08)}>
+            <text x={40 + p * barScale} y={y + (big ? 14 : 13)} fontSize={big ? BIG_LABEL : 11} fontWeight="600" fill={flagged ? AMBER : MUTED} stroke={SURFACE} strokeWidth="4" strokeLinejoin="round" paintOrder="stroke" className="story-pop" style={delay(0.5 + i * 0.08)}>
               {p.toFixed(2)}
             </text>
           </g>
         );
       })}
-      <line x1={cutoffX} x2={cutoffX} y1={barTop - 8} y2={cutoffBottom} stroke={AMBER} strokeDasharray="4 4" />
-      <text x={cutoffX} y={cutoffBottom + 18} textAnchor="middle" fontSize="10" fontWeight="600" fill={AMBER}>
+      <text x={cutoffX} y={cutoffBottom + (big ? 20 : 18)} textAnchor="middle" fontSize={big ? BIG_LABEL : 10} fontWeight="600" fill={AMBER}>
         flag cutoff
       </text>
 
@@ -305,12 +325,12 @@ function ScoreScene({ on }: SceneProps) {
       <text x={roc.x + roc.size * 0.67} y={roc.y + roc.size * 0.87} textAnchor="middle" fontSize="15" fontWeight="800" fill={CYAN} className="story-pop" style={delay(1.6)}>
         AUC
       </text>
-      <text x={roc.x + roc.size / 2} y={roc.y - 12} textAnchor="middle" fontSize="10" fill={MUTED}>how often it&apos;s right</text>
+      <text x={roc.x + roc.size / 2} y={roc.y - 12} textAnchor="middle" fontSize={big ? BIG_LABEL : 10} fill={MUTED}>how often it&apos;s right</text>
       {(() => {
-        const lx = roc.x + roc.size * 0.81;
-        const ly = roc.y + roc.size * 0.39;
+        const lx = roc.x + roc.size * (big ? 0.5 : 0.81);
+        const ly = roc.y + roc.size * (big ? 0.62 : 0.39);
         return (
-          <text x={lx} y={ly} fontSize="9" fill={MUTED} transform={`rotate(-45 ${lx} ${ly})`}>coin flip</text>
+          <text x={lx} y={ly} fontSize={big ? BIG_LABEL : 9} fill={MUTED} transform={`rotate(-45 ${lx} ${ly})`}>coin flip</text>
         );
       })()}
     </Scene>
@@ -324,7 +344,7 @@ const crossX = (() => {
   return 360;
 })();
 
-function ActScene({ on }: SceneProps) {
+function ActScene({ on, big }: SceneProps) {
   const painY = PAIN_Y;
   const decayPath = Array.from({ length: Math.floor((crossX - 40) / 3) + 2 }, (_, i) => {
     const x = Math.min(crossX, 40 + i * 3);
@@ -338,17 +358,19 @@ function ActScene({ on }: SceneProps) {
     <Scene on={on}>
       <line x1="40" y1="262" x2="376" y2="262" stroke={LINE} strokeOpacity="0.25" />
       <line x1="40" y1="30" x2="40" y2="262" stroke={LINE} strokeOpacity="0.25" />
-      <text x="44" y="24" fontSize="10" fill={MUTED}>signal strength</text>
-      <text x="376" y="24" textAnchor="end" fontSize="9" fontWeight="600" fill={MUTED} letterSpacing="0.06em">
-        ILLUSTRATIVE, NOT REAL
-      </text>
-      <text x="376" y="280" textAnchor="end" fontSize="10" fill={MUTED}>time →</text>
+      <text x="44" y="24" fontSize={big ? BIG_LABEL : 10} fill={MUTED}>signal strength</text>
+      {!big && (
+        <text x="376" y="24" textAnchor="end" fontSize="9" fontWeight="600" fill={MUTED} letterSpacing="0.06em">
+          {sceneNotices.act.toUpperCase()}
+        </text>
+      )}
+      <text x="376" y={big ? 282 : 280} textAnchor="end" fontSize={big ? BIG_LABEL : 10} fill={MUTED}>time →</text>
       <line x1="40" x2="376" y1={painY} y2={painY} stroke={RED} strokeWidth="1.5" strokeDasharray="6 5" />
-      <text x="374" y={painY + 16} textAnchor="end" fontSize="11" fontWeight="700" fill={RED}>
+      <text x={big ? 48 : 374} y={big ? painY - 9 : painY + 16} textAnchor={big ? "start" : "end"} fontSize={big ? BIG_LABEL : 11} fontWeight="700" fill={RED}>
         pain threshold
       </text>
       <path d={livePath} pathLength={1} fill="none" stroke={CYAN} strokeWidth="2.5" className="story-draw" style={{ ...delay(0.2), transitionDuration: "2s" }} />
-      <text x="374" y="100" textAnchor="end" fontSize="11" fontWeight="600" fill={CYAN} className="story-pop" style={delay(2)}>
+      <text x="374" y={big ? 98 : 100} textAnchor="end" fontSize={big ? BIG_LABEL : 11} fontWeight="600" fill={CYAN} className="story-pop" style={delay(2)}>
         still live
       </text>
       <path d={decayPath} pathLength={1} fill="none" stroke={AMBER} strokeWidth="3" strokeLinecap="round" className="story-draw" style={{ ...delay(0.4), transitionDuration: "2s" }} />
@@ -358,13 +380,18 @@ function ActScene({ on }: SceneProps) {
           <animate attributeName="stroke-opacity" values="1;0" dur="1.2s" repeatCount="indefinite" />
         </circle>
         <circle cx={crossX} cy={painY} r="6" fill={RED} />
-        <Chip x={crossX - 12} y={painY + 40} text="time to check" color={RED} anchor="end" />
+        <Chip x={crossX - 12} y={painY + (big ? 44 : 40)} text="time to check" color={RED} anchor="end" big={big} />
       </g>
     </Scene>
   );
 }
 
 const scenes = [CollectScene, FilterScene, StoreScene, EnrichScene, ModelScene, ScoreScene, ActScene];
+// Shown inside the wide drawing, and as a caption under the phone drawing where it would be too small to read.
+const sceneNotices = { score: "Illustrative example, not real results", act: "Illustrative, not real" };
+const sceneCaptions: (string | undefined)[] = [];
+sceneCaptions[5] = sceneNotices.score;
+sceneCaptions[6] = sceneNotices.act;
 
 function StepCounter({ active, className = "" }: { active: number; className?: string }) {
   return (
@@ -490,8 +517,8 @@ export function HowItWorks() {
           <span className="text-muted">Then:</span>
           {[
             { href: "/case-studies", label: "Case studies" },
-            { href: "#math", label: "The math" },
-            { href: "#game", label: "The game" },
+            { href: "/lab#math", label: "The math" },
+            { href: "/lab#game", label: "The game" },
           ].map((link) => (
             <a
               key={link.href}
@@ -537,13 +564,18 @@ export function HowItWorks() {
                 >
                   <div
                     className={`overflow-hidden rounded-3xl border transition-colors duration-500 ${
-                      i === active ? "border-accent/40 bg-surface/95" : "border-ink/8 bg-surface/90 lg:bg-surface/60"
+                      i === active ? "border-accent/40 bg-surface lg:bg-surface/95" : "border-ink/8 bg-surface lg:bg-surface/60"
                     }`}
                   >
                     <div aria-hidden="true" className="border-b border-ink/8 p-3 lg:hidden" style={panelBackdrop}>
-                      <svg width={VIEW_WIDTH} height={VIEW_HEIGHT} viewBox={`0 0 ${VIEW_WIDTH} ${VIEW_HEIGHT}`} className="block h-auto w-full">
-                        <SceneComponent on={i <= reached} />
+                      <svg width={VIEW_WIDTH} height={VIEW_HEIGHT} viewBox={`0 0 ${VIEW_WIDTH} ${VIEW_HEIGHT}`} className="mx-auto block h-auto w-full max-w-[30rem]">
+                        <SceneComponent on={i <= reached} big />
                       </svg>
+                      {sceneCaptions[i] && (
+                        <p className="mt-1 text-center text-xs font-semibold uppercase tracking-wider text-muted">
+                          {sceneCaptions[i]}
+                        </p>
+                      )}
                     </div>
                     <div className="p-6 md:p-7">
                       <p className="font-mono text-sm text-accent">

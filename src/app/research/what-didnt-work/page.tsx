@@ -8,7 +8,7 @@ const note = researchNotes[1];
 const path = note.path;
 const title = "What didn't work";
 const description =
-  "Four ways of measuring the online crowd that added nothing to jargAI's drop predictions on top of price, market, news and insider-filing data, including a herding result that turned out to be an artefact.";
+  "Four ways of measuring the online crowd that added nothing to jargAI's drop predictions on top of price, market, news and insider-filing data, including a herding result that turned out to be a false alarm.";
 
 export const metadata: Metadata = pageMetadata({ title, description, path });
 
@@ -62,6 +62,37 @@ export default function WhatDidntWork() {
           </>
         }
       >
+        <aside
+          aria-labelledby="words-title"
+          className="rounded-3xl border border-ink/8 bg-surface p-6 text-base md:p-8"
+        >
+          <p id="words-title" className="text-sm font-semibold uppercase tracking-wider text-cyan">
+            Words used on this page
+          </p>
+          <dl className="mt-3 space-y-3">
+            <div>
+              <dt className="inline font-semibold text-foreground">AUC (the score): </dt>
+              <dd className="inline">
+                the chance a real drop is ranked above a non-drop. A coin flip scores 0.5.
+              </dd>
+            </div>
+            <div>
+              <dt className="inline font-semibold text-foreground">Walk-forward and holdout: </dt>
+              <dd className="inline">
+                our two tests. Walk-forward is five practice rounds, each on dates after the ones the model learned
+                from. The holdout is one final test on January 2025 to October 2026.
+              </dd>
+            </div>
+            <div>
+              <dt className="inline font-semibold text-foreground">Self-excitation and branching ratio: </dt>
+              <dd className="inline">
+                self-excitation means each post triggers more posts. The branching ratio is the share of posts set off
+                by earlier posts.
+              </dd>
+            </div>
+          </dl>
+        </aside>
+
         <h2>How we tested</h2>
         <ul>
           <li>
@@ -69,8 +100,8 @@ export default function WhatDidntWork() {
             <span className="font-mono tabular-nums">444</span> US stocks, January 2021 to October 2026.
           </li>
           <li>
-            Every idea was added to the same model and tested two ways: five walk-forward folds, and a holdout where we
-            trained through 2024 and tested on January 2025 to October 2026.
+            Every idea was added to the same model and tested two ways: five practice rounds (walk-forward), and one
+            final test (the holdout) where we trained through 2024 and tested on January 2025 to October 2026.
           </li>
           <li>
             Uncertainty ranges come from resampling whole trading days, since stocks on the same day move together.
@@ -83,8 +114,29 @@ export default function WhatDidntWork() {
         </ul>
 
         <div className="rounded-3xl border border-ink/8 bg-surface p-6 md:p-8">
-          <div className="overflow-x-auto">
-            <table className="w-full min-w-[40rem] border-separate border-spacing-0 text-left">
+          <div role="list" className="md:hidden">
+            {rows.map((row) => (
+              <div
+                role="listitem"
+                key={row.idea}
+                className="border-t border-ink/8 py-4 first:border-t-0 first:pt-0 last:pb-0"
+              >
+                <p className="text-base font-semibold leading-relaxed text-foreground">{row.idea}</p>
+                <dl className="mt-3 space-y-2 text-sm">
+                  <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-0.5">
+                    <dt>Walk-forward change in AUC</dt>
+                    <dd className="ml-auto font-mono whitespace-nowrap tabular-nums text-foreground">{row.walkForward}</dd>
+                  </div>
+                  <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-0.5">
+                    <dt>Holdout change in AUC</dt>
+                    <dd className="ml-auto font-mono whitespace-nowrap tabular-nums text-foreground">{row.holdout}</dd>
+                  </div>
+                </dl>
+              </div>
+            ))}
+          </div>
+          <div className="hidden overflow-x-auto md:block">
+            <table className="w-full border-separate border-spacing-0 text-left">
               <caption className="sr-only">
                 Change in AUC from each crowd measure, in walk-forward testing and on the holdout, with ranges
               </caption>
@@ -121,7 +173,7 @@ export default function WhatDidntWork() {
           <span className="font-mono tabular-nums">+0.012</span> in walk-forward testing.
         </p>
 
-        <h2>The herding result was an artefact</h2>
+        <h2>The herding result was a false alarm</h2>
         <p>
           A popular idea is that attention on a stock &ldquo;feeds itself&rdquo;: each post triggers more. A Hawkes
           process measures this with a branching ratio, the share of posts set off by earlier posts. Our first version

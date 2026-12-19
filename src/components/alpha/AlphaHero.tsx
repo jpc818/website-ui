@@ -45,7 +45,7 @@ export function AlphaHero() {
 
         <div className="mt-10 grid max-w-3xl gap-3 sm:grid-cols-2">
           <article className="flex flex-col rounded-3xl border border-ink/15 bg-surface/80 p-5">
-            <h2 className="text-sm font-semibold uppercase tracking-wider text-cyan">Public research</h2>
+            <p className="text-sm font-semibold uppercase tracking-wider text-cyan">Public research</p>
             <p className="mt-2 flex-1 text-sm leading-relaxed text-muted md:text-base">
               The results, how we got them, and a live diary of predictions written down before we knew the
               answer. It&apos;s only a few weeks old, with {forwardLog.bigDrops} hard drops so far, so it&apos;s
@@ -65,7 +65,7 @@ export function AlphaHero() {
             </Link>
           </article>
           <article className="flex flex-col rounded-3xl border border-ink/15 bg-surface/80 p-5">
-            <h2 className="text-sm font-semibold uppercase tracking-wider text-foreground">A private look</h2>
+            <p className="text-sm font-semibold uppercase tracking-wider text-foreground">A private look</p>
             <p className="mt-2 flex-1 text-sm leading-relaxed text-muted md:text-base">
               Some Charles Schwab customers have been invited to try an early version of the same research. If
               that&apos;s you, sign in with the Google account the invite went to.

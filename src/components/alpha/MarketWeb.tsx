@@ -500,9 +500,9 @@ export function MarketWeb() {
     >
       <div className="mx-auto max-w-6xl px-5 sm:px-6">
         <SectionHeading id="web-title" eyebrow="The web" title="A lead-lag web.">
-          An illustration of a discrete-time Hawkes fit across crowd posts, price shocks, and filings, estimated on
-          sessions through 2024 and checked on sessions after. An event known before the 9:30 ET open changes what the
-          next session includes.
+          A picture of what tends to follow what. When posts, price jumps or company filings show up one day, what
+          usually shows up the next? Built from data through 2024 and checked on later dates. Anything known before
+          the 9:30 a.m. ET open counts toward the trading day that starts then.
         </SectionHeading>
 
         <div
@@ -545,14 +545,14 @@ export function MarketWeb() {
                   const d = depth[n.id];
                   const activated = lit && d !== undefined && d > 0;
                   const tone = !lit
-                    ? "text-faint"
+                    ? "text-muted"
                     : isSelected
                       ? "text-accent"
                       : activated
                         ? "text-foreground"
                         : "text-muted";
                   const reach = lit && d !== undefined && !isSelected ? round(PHI ** -d) : 0;
-                  const label = `pointer-events-none absolute max-w-[42vw] truncate rounded-md bg-background/90 px-1.5 py-0.5 text-[11px] font-semibold leading-tight backdrop-blur-sm sm:max-w-none sm:whitespace-nowrap sm:text-sm ${tone}`;
+                  const label = `pointer-events-none absolute max-w-[42vw] truncate rounded-md bg-background/90 px-1.5 py-0.5 text-xs font-semibold leading-tight backdrop-blur-sm sm:max-w-none sm:whitespace-nowrap sm:text-sm ${tone}`;
                   return (
                     <button
                       key={n.id}
@@ -582,7 +582,7 @@ export function MarketWeb() {
                         }
                         className={`relative flex h-[21px] w-[21px] items-center justify-center ${
                           activated ? "web-echo" : ""
-                        } ${!lit ? "opacity-40" : ""}`}
+                        }`}
                       >
                         {isSelected && (
                           <span
@@ -596,7 +596,9 @@ export function MarketWeb() {
                               ? "h-[21px] w-[21px] bg-accent shadow-[0_0_14px_5px_color-mix(in_srgb,var(--accent)_85%,transparent)]"
                               : activated
                                 ? "h-[13px] w-[13px] bg-cyan shadow-[0_0_10px_3px_color-mix(in_srgb,var(--cyan)_55%,transparent)]"
-                                : "h-[13px] w-[13px] bg-ink/18"
+                                : lit
+                                  ? "h-[13px] w-[13px] bg-ink/18"
+                                  : "h-[13px] w-[13px] bg-ink/60"
                           }`}
                         />
                       </span>
@@ -610,13 +612,13 @@ export function MarketWeb() {
           <p className="relative mt-[21px] text-sm text-muted">
             <span className="sm:hidden">
               {lit
-                ? "Many strings can light at once—each fade is a possible path, not a forecast."
-                : "Tap a neuron—the net wakes up and many possible strings light together."}
+                ? "Several lines can light at once. Each one is a possible path, not a forecast."
+                : "Tap a dot. The lines that light up show what tends to follow it."}
             </span>
             <span className="hidden sm:inline">
               {lit
-                ? "Many strings can light at once—each fade is a possible path through the web, not a forecast."
-                : "Pick a neuron—the net is dark until one lights up; then many possible strings run together."}
+                ? "Several lines can light at once. Each one is a possible path through the web, not a forecast."
+                : "Pick a dot. The lines that light up show what tends to follow it."}
             </span>
           </p>
         </div>
@@ -654,13 +656,12 @@ export function MarketWeb() {
             </>
           ) : (
             <p className="relative mt-[21px] max-w-3xl text-pretty text-base leading-relaxed text-muted md:text-lg">
-              Context engine waits in the dark. Choose a neuron above to read its strings—not a forecast, just the
-              fitted lead-lags from that node.
+              Pick a dot above to see what usually follows it. This shows past patterns, not a forecast.
             </p>
           )}
         </div>
 
-        <p className="mt-[21px] max-w-3xl text-sm leading-relaxed text-muted">
+        <p className="mt-[21px] max-w-[70ch] text-base leading-relaxed text-muted">
           Not a track record, not a trading signal, and not advice. The context engine is a reading of the selected
           node, not a trained neural network. The evidence is on the{" "}
           <a

@@ -62,7 +62,8 @@ export function CookieBanner() {
               </>
             ) : (
               <>
-                <span className="sm:hidden">Analytics cookies?</span>
+                <span className="min-[360px]:hidden">Cookies?</span>
+                <span className="hidden min-[360px]:inline sm:hidden">Analytics cookies?</span>
                 <span className="hidden sm:inline">Analytics cookies stay off unless you accept.</span>
                 <span className="hidden lg:inline"> Pages are still counted without cookies.</span>
                 <span className="hidden xl:inline"> We keep your choice for six months.</span>
@@ -83,12 +84,12 @@ export function CookieBanner() {
     </div>
   );
 }
-export function CookieSettings() {
+export function CookieSettings({ className }: { className: string }) {
   if (!activeGoogleAnalyticsId()) return null;
   return (
     <button
       type="button"
-      className="underline underline-offset-2 hover:text-foreground"
+      className={className}
       onClick={() => window.dispatchEvent(new Event(OPEN_CONSENT_EVENT))}
     >
       Cookies

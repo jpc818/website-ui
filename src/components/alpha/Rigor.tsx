@@ -66,7 +66,7 @@ function PublishedCard({ result }: { result: PublishedResult }) {
         ))}
       </ul>
 
-      <p className="mt-2 max-w-3xl text-sm leading-relaxed text-muted">{result.footnote}</p>
+      <p className="mt-2 max-w-[70ch] text-base leading-relaxed text-muted">{result.footnote}</p>
     </div>
   );
 }

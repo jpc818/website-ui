@@ -1,11 +1,9 @@
 import { AlphaFooter } from "@/components/alpha/AlphaFooter";
 import { AlphaHeader } from "@/components/alpha/AlphaHeader";
 import { AlphaHero } from "@/components/alpha/AlphaHero";
-import { Approach } from "@/components/alpha/Approach";
 import { CaseStudiesTeaser } from "@/components/alpha/CaseStudiesTeaser";
 import { Contact } from "@/components/alpha/Contact";
 import { CrowdFlag } from "@/components/alpha/CrowdFlag";
-import { CrowdMath } from "@/components/alpha/CrowdMath";
 import { Faq, faqs } from "@/components/alpha/Faq";
 import { HowItWorks } from "@/components/alpha/HowItWorks";
 import { howSteps } from "@/components/alpha/howSteps";
@@ -14,7 +12,6 @@ import { LeadFinding } from "@/components/alpha/LeadFinding";
 import { MovedAnchors } from "@/components/alpha/MovedAnchors";
 import { Newsletter } from "@/components/alpha/Newsletter";
 import { ResearchProcess } from "@/components/alpha/ResearchProcess";
-import { TheGame } from "@/components/alpha/TheGame";
 import { WhatWeDo } from "@/components/alpha/WhatWeDo";
 import { siteDescription, siteTitle, siteUrl } from "@/app/site";
 
@@ -159,14 +156,11 @@ export default function Home() {
       <main id="main">
         <AlphaHero />
         <LeadFinding />
-        <CrowdFlag linkToResearch />
+        <CrowdFlag summary />
         <WhatWeDo />
-        <Approach />
         <HowItWorks />
         <CaseStudiesTeaser />
-        <CrowdMath />
         <LabTeaser />
-        <TheGame />
         <Faq />
         <ResearchProcess />
         <Newsletter />

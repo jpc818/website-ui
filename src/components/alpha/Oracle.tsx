@@ -89,7 +89,7 @@ export function Oracle() {
     <section
       id="oracle"
       aria-labelledby="oracle-title"
-      className="border-t border-ink/8 py-20 md:py-28"
+      className="scroll-mt-16 border-t border-ink/8 py-20 md:py-28"
     >
       <div className="mx-auto max-w-6xl px-5 sm:px-6">
         <SectionHeading id="oracle-title" eyebrow="Try it" title="Try to be unpredictable.">

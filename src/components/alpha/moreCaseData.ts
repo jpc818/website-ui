@@ -6,7 +6,7 @@
 // "Top 3%" means the highest-scoring 3% of that stretch (250 stock-days): crash score >= 0.492, rise score >= 0.253.
 // "Points" are the stock's return minus the S&P 500's, from the entry open to the close three sessions later.
 //
-// Call and Exotic were picked by rule, not by eye, and the rule is shown on each card:
+// Call and Exotic were picked by rule, not by eye, and the rule is shown on each card after a "How we picked it:" label:
 //   Call:   highest-scoring upside flag that rose 10+ points, with at least 3 people talking.
 //   Exotic: highest-scoring flag that was top 3% on BOTH crash and rise, moved 10+ points either way, 3+ people.
 // Failed is hand-picked, and says so: six consecutive sessions of one stock, starting with the first session its
@@ -84,7 +84,7 @@ export const moreCases: MoreCase[] = [
     moveLabel: "+17%",
     outcome: "landed",
     verdict: "It rose.",
-    rule: "How we picked it: the highest rise score that was followed by a 10%+ gain, with at least 3 people talking.",
+    rule: "The highest rise score that was followed by a 10%+ gain, with at least 3 people talking.",
     groupTitle: "How the rise flag does overall",
     group: [
       { label: "26%", value: "beat the market by 10% or more", detail: "64 of the 250 highest rise scores. Normally: 11%." },
@@ -106,7 +106,7 @@ export const moreCases: MoreCase[] = [
     moveLabel: "−30%",
     outcome: "landed",
     verdict: "A big move, down.",
-    rule: "How we picked it: the highest-scoring case where both scores were in the top 3% and the stock moved 10%+ either way, with at least 3 people talking.",
+    rule: "The highest-scoring case where both scores were in the top 3% and the stock moved 10%+ either way, with at least 3 people talking.",
     groupTitle: "How the two-sided flag does overall",
     group: [
       { label: "83%", value: "moved 10% or more, up or down", detail: "44 of the 53 cases with both scores in the top 3%. Normally: 28%." },

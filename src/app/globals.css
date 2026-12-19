@@ -44,7 +44,7 @@
   --violet: #a78bfa;
 
   /* How strongly .hero-veil hides the flock behind hero text: 0 leaves it alone, 1 hides it. */
-  --hero-veil: 0;
+  --hero-veil: 0.8;
   --shadow-soft: rgba(0, 0, 0, 0.35);
   --shadow-strong: rgba(0, 0, 0, 0.55);
 }
@@ -658,9 +658,14 @@ html[data-consent="open"] body {
   }
 }
 
+/* Resting state: drawn at about 60% so the web reads as a picture to tap, not a blank panel. */
 [data-web-lit="false"] .web-layer,
 [data-web-lit="false"] .web-layer-band {
-  opacity: 0.35;
+  opacity: 0.6;
+}
+
+[data-web-lit="false"] .web-synapse-dormant {
+  stroke-opacity: 0.6;
 }
 
 .web-layer-band {
