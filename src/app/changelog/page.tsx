@@ -68,7 +68,7 @@ export default function ChangelogPage() {
                             {" "}
                             <Link
                               href={item.href}
-                              className="font-semibold text-accent underline decoration-accent/40 underline-offset-4 hover:decoration-accent"
+                              className="font-semibold whitespace-nowrap text-accent underline decoration-accent/40 underline-offset-4 hover:decoration-accent"
                             >
                               {item.linkLabel} →
                             </Link>

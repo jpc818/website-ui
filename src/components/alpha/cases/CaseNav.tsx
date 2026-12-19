@@ -29,7 +29,7 @@ export function CaseNav({ current, heading = "h3" }: { current?: CaseId; heading
               <p className={`font-mono text-sm ${t.text}`}>
                 {c.n} · {c.kind}
               </p>
-              <Heading className="mt-3 text-balance font-[family-name:var(--font-heading)] text-xl font-bold leading-tight">
+              <Heading className="mt-3 text-balance font-[family-name:var(--font-heading)] text-xl font-bold leading-tight sm:min-h-[2lh] lg:min-h-[3lh]">
                 {casePosters[c.id].stock} ({casePosters[c.id].ticker}), {casePosters[c.id].month}
               </Heading>
               <p className="mt-3 text-sm leading-relaxed text-foreground">
