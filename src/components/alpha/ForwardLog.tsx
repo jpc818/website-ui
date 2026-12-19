@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { SectionHeading } from "@/components/alpha/SectionHeading";
 import { forwardLog } from "@/components/alpha/forwardLogCounts";
 
@@ -50,9 +51,17 @@ export function ForwardLog() {
           eyebrow="Live diary"
           title="We started writing predictions down on 15 October. It's too early to grade."
         >
-          Everything above looks backward. This doesn&apos;t. Each prediction
-          is recorded before we know the answer, then checked three trading
-          days later. That&apos;s the honest test, and it takes time.
+          Everything above looks backward. Here, each prediction is recorded
+          before we know the answer and checked three trading days later,
+          which is the honest test and a slow one. Since 1 December 2026 the
+          model&apos;s top drop calls also appear on the{" "}
+          <Link
+            href="/scoreboard"
+            className="font-semibold text-accent underline decoration-accent/40 underline-offset-4 hover:decoration-accent"
+          >
+            public scoreboard
+          </Link>
+          .
         </SectionHeading>
 
         <div className="mt-12 rounded-3xl border border-ink/8 bg-surface p-6 md:p-8">

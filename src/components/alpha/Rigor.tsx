@@ -19,7 +19,7 @@ const published: PublishedResult[] = [
     eyebrow: "A miss we're publishing",
     title: "Whether posts sound happy or angry didn't help.",
     body:
-      "We expected the tone of posts and headlines to matter. So we removed it completely and re-ran the same tests on about 25,000 cases over five years. The model didn't get worse. Three times it didn't change at all, and once it got slightly better. What matters is what people do, not how they sound.",
+      "We expected the tone of posts and headlines to matter, so we removed it completely and re-ran the same four tests on about 25,000 cases over five years. The model didn't get worse. In three of the tests the score moved by about 0.001 or less, which is too small to notice. In the fourth, predicting rises in 2025–2026, the model scored about 0.006 higher without tone than with it.",
     rows: textMoodRows,
     scale: SCALE,
     rowLabel: "Change in score when tone is removed",
@@ -94,7 +94,7 @@ const checks = [
   },
   {
     name: "Publish the misses",
-    body: "Most patterns that look real turn out to be luck or something obvious. When that happens, we say so.",
+    body: "Most patterns that look real turn out to be luck or something obvious. When that happens, we say so. So far that covers the tone of posts, shown below, and four ways of measuring the crowd, written up in the research notes.",
   },
 ];
 
@@ -140,7 +140,7 @@ export function Rigor() {
         <SectionHeading
           id="rigor-title"
           eyebrow="How we test"
-          title="We try to break it before you do."
+          title="How each result gets tested."
         >
           Every prediction is checked against what really happened, on dates
           the model never saw. A score of 0.50 is a coin flip. A result only

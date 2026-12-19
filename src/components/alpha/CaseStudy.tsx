@@ -1,9 +1,14 @@
 "use client";
 
 import { useEffect, useId, useLayoutEffect, useRef, useState, useSyncExternalStore } from "react";
+import { Byline } from "@/components/alpha/Byline";
 import { CaseChart } from "@/components/alpha/CaseChart";
+import { CaseFacts } from "@/components/alpha/cases/CaseFacts";
 import { CasePosters } from "@/components/alpha/cases/CasePosters";
+import { caseDates, caseIndex } from "@/components/alpha/cases/stories";
 import { caseSteps as steps } from "@/components/alpha/caseSteps";
+
+const meta = caseIndex.find((c) => c.id === "put")!;
 
 const INK = "#1c1917";
 const PAPER = "#f5f5f4";
@@ -155,11 +160,7 @@ function MiniCampfire() {
   );
 }
 
-export function CaseStudy({ standalone = false }: { standalone?: boolean }) {
-  // On its own page the case title is the h1 and the slogan above it is display text, not a heading.
-  const Slogan = standalone ? "p" : "h2";
-  const CaseTitle = standalone ? "h1" : "h3";
-  const StepTitle = standalone ? "h2" : "h3";
+export function CaseStudy() {
   const [active, setActive] = useState(0);
   const desktop = useSyncExternalStore(
     subscribeDesktop,
@@ -312,64 +313,57 @@ export function CaseStudy({ standalone = false }: { standalone?: boolean }) {
   }, []);
 
   return (
-    <section
-      ref={sectionRef}
-      id="case"
-      aria-labelledby={standalone ? "case-title" : "smoke-title"}
-      className={standalone ? "pt-28 md:pt-36" : "border-t border-ink/8 pt-20 md:pt-28"}
-    >
+    <section ref={sectionRef} id="case" aria-labelledby="case-title" className="pt-28 md:pt-36">
       <div className="mx-auto max-w-6xl px-5 sm:px-6">
-        {standalone && (
-          <nav aria-label="Breadcrumb" className="mb-6 text-sm text-muted">
-            <a href="/case-studies" className="underline-offset-4 hover:text-foreground hover:underline">
-              Case studies
-            </a>
-            <span aria-hidden="true"> / </span>
-            <span>Drop warning</span>
-          </nav>
-        )}
-        <div className="relative overflow-hidden rounded-3xl border border-ink/8 bg-surface p-7 pb-44 md:p-12 md:pr-64">
-          <MiniCampfire />
-          <p className="relative text-sm font-semibold uppercase tracking-wider text-cyan">The drop warning</p>
-          <Slogan
-            id="smoke-title"
-            className="relative mt-3 max-w-3xl text-balance font-[family-name:var(--font-heading)] text-[clamp(2rem,6vw,3.75rem)] font-bold leading-[1.1] tracking-tight"
-          >
-            Where there&apos;s smoke,{" "}
-            <span className="bg-gradient-to-t from-orange-600 via-flare-fill to-flame-tip bg-clip-text text-transparent">there&apos;s fire.</span>
-          </Slogan>
-          <p className="relative mt-5 max-w-2xl text-pretty text-lg leading-relaxed text-muted md:text-xl">
-            Everyone watches the fire. We watch the smoke. When a crowd gets more excited than the facts can support,
-            a rush for the exits can follow. Our drop warning tries to spot that moment early.
-          </p>
-        </div>
-
-        <p className="mt-16 text-sm font-semibold uppercase tracking-wider text-cyan md:mt-20">
-          Case study 1 of 4 · Drop warning · Wildfire
+        <nav aria-label="Breadcrumb" className="text-sm text-muted">
+          <a href="/case-studies" className="underline-offset-4 hover:text-foreground hover:underline">
+            Case studies
+          </a>
+          <span aria-hidden="true"> / </span>
+          <span>{meta.kind}</span>
+        </nav>
+        <p className="mt-6 text-sm font-semibold uppercase tracking-wider text-cyan">
+          Case study {meta.n} of 4 · {meta.kind}
         </p>
-        <CaseTitle
+        <h1
           id="case-title"
-          className="mt-3 max-w-3xl text-balance font-[family-name:var(--font-heading)] text-[clamp(1.875rem,5vw,3.25rem)] font-bold leading-[1.1] tracking-tight"
+          className="mt-3 max-w-4xl text-balance font-[family-name:var(--font-heading)] text-[clamp(1.875rem,4.6vw,3.25rem)] font-extrabold leading-[1.1] tracking-tight"
         >
-          The campfire that became a wildfire.
-        </CaseTitle>
-        <p className="mt-5 max-w-2xl text-pretty text-lg leading-relaxed text-muted md:text-xl">
-          A real story, replayed day by day: Opendoor (OPEN) in July 2025. The model learned only from earlier years
-          and had never seen this period. We describe the people posting by type, never by account name.
-        </p>
-        <p className="mt-4 max-w-2xl text-pretty text-base leading-relaxed text-foreground md:text-lg">
-          We picked this one, and we&apos;re telling it with hindsight. So here&apos;s the bigger picture. We looked
-          at the 250 times the model was most worried. In{" "}
-          <span className="font-mono tabular-nums">158</span> of them the stock dropped hard. In{" "}
+          {meta.headline}
+        </h1>
+        <Byline published={caseDates.published.label} updated={caseDates.updated.label} />
+        <CaseFacts id="put" />
+        <p className="mt-6 max-w-2xl text-pretty text-base leading-relaxed text-foreground md:text-lg">
+          The model learned only from earlier years and had never seen this period. We describe the people posting
+          by type, never by account name. We picked this case and we&apos;re telling it with hindsight, so here is
+          how the drop warning did across the 250 times the model was most worried: in{" "}
+          <span className="font-mono tabular-nums">158</span> the stock dropped hard, in{" "}
           <span className="font-mono tabular-nums">92</span> it didn&apos;t, and in{" "}
-          <span className="font-mono tabular-nums">53</span> of those it actually jumped.{" "}
+          <span className="font-mono tabular-nums">53</span> of those it jumped instead.{" "}
           <a href="/case-studies/failed" className="font-semibold text-accent underline decoration-accent/40 underline-offset-4 hover:decoration-accent">
             See one where the model was early
           </a>
-          . And spotting drops isn&apos;t the same as making money: our practice portfolios didn&apos;t clearly beat
-          the market over this period. We didn&apos;t trade on this. Our live diary only started in October 2026.
+          . Spotting drops also isn&apos;t the same as making money: our practice portfolios didn&apos;t clearly beat
+          the market over this period. We didn&apos;t trade on this, and our live diary only started in October 2026.
         </p>
         <CasePosters id="put" />
+
+        <div className="relative mt-16 overflow-hidden rounded-3xl border border-ink/8 bg-surface p-7 pb-44 md:mt-20 md:p-12 md:pr-64">
+          <MiniCampfire />
+          <p className="relative text-sm font-semibold uppercase tracking-wider text-cyan">The same days, told as a story</p>
+          <h2
+            id="smoke-title"
+            className="relative mt-3 max-w-3xl text-balance font-[family-name:var(--font-heading)] text-[clamp(2rem,6vw,3.75rem)] font-bold leading-[1.1] tracking-tight"
+          >
+            The campfire that became{" "}
+            <span className="bg-gradient-to-t from-orange-600 via-flare-fill to-flame-tip bg-clip-text text-transparent">a wildfire.</span>
+          </h2>
+          <p className="relative mt-5 max-w-2xl text-pretty text-lg leading-relaxed text-muted md:text-xl">
+            When a crowd gets more excited than the facts can support, a rush for the exits can follow. The drop
+            warning tries to spot that moment early. Below is the same run one day at a time, with the crowd drawn
+            as a fire.
+          </p>
+        </div>
 
         <div className="relative mt-10 lg:grid lg:grid-cols-[1.5fr_1fr] lg:gap-12">
           <div className="sticky top-16 z-0 -mx-5 h-[calc(100svh-4rem)] sm:-mx-6 lg:top-[max(6rem,calc(50vh-19rem))] lg:mx-0 lg:h-[min(calc(100vh-8rem),38rem)]">
@@ -595,9 +589,9 @@ export function CaseStudy({ standalone = false }: { standalone?: boolean }) {
                   }`}
                 >
                   <p className="font-mono text-sm text-accent">{String(i + 1).padStart(2, "0")} · {step.label}</p>
-                  <StepTitle className="mt-2 font-[family-name:var(--font-heading)] text-2xl font-bold leading-tight md:text-3xl">
+                  <h3 className="mt-2 font-[family-name:var(--font-heading)] text-2xl font-bold leading-tight md:text-3xl">
                     {step.title}
-                  </StepTitle>
+                  </h3>
                   <p className="mt-3 text-base leading-relaxed text-muted md:text-lg">{step.body}</p>
                   {i === steps.length - 1 && (
                     <a href="/research#rigor" className="mt-4 inline-block text-sm font-semibold text-accent underline decoration-accent/40 underline-offset-4 hover:decoration-accent">

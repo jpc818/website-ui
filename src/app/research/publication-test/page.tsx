@@ -2,13 +2,14 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ResearchArticle } from "@/components/alpha/ResearchArticle";
 import { researchNotes } from "@/components/alpha/researchNoteList";
+import { siteUrl } from "@/app/site";
 import { JsonLd, pageJsonLd, pageMetadata } from "@/lib/seo";
 
 const note = researchNotes[0];
 const path = note.path;
 const title = "Pre-registration: does publishing a drop call change the outcome?";
 const description =
-  "A randomized test, fixed in advance, of whether publishing a jargAI drop call changes what the stock does. Half of eligible calls go public the same morning, half after the outcome. It starts on the first trading day after the public scoreboard launches.";
+  "A randomized test, fixed in advance, of whether publishing a jargAI drop call changes what the stock does. Half of eligible calls go public the same morning, half after the outcome. It has been running since 30 November 2026.";
 
 const documentPath = "/preregistration-publication-test.md";
 const documentSha256 = "5a95eb02f8ce3256d11fe9b699c8df44023a2ba9aa359e0aee8c2b1128ace704";
@@ -32,29 +33,34 @@ export default function PublicationTest() {
           path,
           name: title,
           description,
-          dateModified: note.isoDate,
+          dateModified: note.isoUpdated ?? note.isoDate,
           parent: { name: "Research", path: "/research" },
-          extra: { datePublished: note.isoDate },
+          extra: { datePublished: note.isoDate, author: { "@id": `${siteUrl}/#jaron-clinton` } },
         })}
       />
       <ResearchArticle
         eyebrow={note.eyebrow}
         title={note.title}
         published={note.published}
+        updated={note.updated}
         intro={
           <>
-            We&apos;re about to start a fair test of whether our own warnings move the stocks they&apos;re about. We wrote
+            We&apos;re running a fair test of whether our own warnings move the stocks they&apos;re about. We wrote
             down the plan, the measurements and the size of the test before seeing a single result, and fingerprinted the
             document so we can&apos;t quietly change it later.
           </>
         }
       >
         <div className="rounded-3xl border border-gold/30 bg-gold-wash/[0.04] p-6 md:p-7">
-          <p className="font-mono text-sm font-semibold uppercase tracking-wider text-gold">Not started yet</p>
+          <p className="font-mono text-sm font-semibold uppercase tracking-wider text-gold">
+            Running since 30 November 2026
+          </p>
           <p className="mt-2 text-base leading-relaxed text-foreground">
-            The test starts on the first trading day after the launch of the{" "}
-            <Link href="/scoreboard">public scoreboard</Link>, where its calls will appear. Until then, no calls are
-            being assigned and there are no results.
+            The test&apos;s start day was 30 November 2026, and the first call on the{" "}
+            <Link href="/scoreboard">public scoreboard</Link> is dated 1 December 2026. There are no results yet, and
+            there won&apos;t be until 900 calls have finished. The fingerprinted document below was published before
+            the start and still reads &ldquo;not started&rdquo;, because changing one character in it would change its
+            fingerprint.
           </p>
         </div>
 

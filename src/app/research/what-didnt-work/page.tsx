@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ResearchArticle } from "@/components/alpha/ResearchArticle";
 import { researchNotes } from "@/components/alpha/researchNoteList";
+import { siteUrl } from "@/app/site";
 import { JsonLd, pageJsonLd, pageMetadata } from "@/lib/seo";
 
 const note = researchNotes[1];
@@ -45,7 +46,7 @@ export default function WhatDidntWork() {
           description,
           dateModified: note.isoDate,
           parent: { name: "Research", path: "/research" },
-          extra: { datePublished: note.isoDate },
+          extra: { datePublished: note.isoDate, author: { "@id": `${siteUrl}/#jaron-clinton` } },
         })}
       />
       <ResearchArticle

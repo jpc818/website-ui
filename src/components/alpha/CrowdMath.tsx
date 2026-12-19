@@ -238,11 +238,11 @@ export function CrowdMath() {
         <SectionHeading
           id="math-title"
           eyebrow="The math"
-          title="Crowds follow patterns. Patterns can be measured."
+          title="Crowd patterns that can be measured."
         >
-          People are more predictable than they think. They show up at the same
-          times, react to the same things, and copy the same people. We turn
-          those habits into numbers.
+          People show up at the same times, react to the same things and copy
+          the same people more reliably than they&apos;d guess. Each of those
+          habits can be turned into a number.
         </SectionHeading>
 
         <div className="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
@@ -269,8 +269,8 @@ export function CrowdMath() {
 
         <div className="mt-5 flex flex-col gap-4 rounded-3xl border border-accent/30 bg-accent-wash/5 p-6 md:flex-row md:items-center md:justify-between md:p-8">
           <p className="max-w-2xl text-lg leading-relaxed">
-            <span className="font-semibold text-accent">The answer is a percentage, not an opinion.</span>{" "}
-            How likely is this crowd to act, and how soon? Then we check it
+            <span className="font-semibold text-accent">The model&apos;s answer is a percentage:</span>{" "}
+            how likely this crowd is to act, and how soon. We then check it
             against what actually happened.
           </p>
           <p className="shrink-0 font-mono text-base text-foreground">0% to 100%</p>

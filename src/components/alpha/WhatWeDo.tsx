@@ -1,4 +1,7 @@
+import { evalTargets } from "@/components/alpha/results";
 import { SectionHeading } from "@/components/alpha/SectionHeading";
+
+const holdout = evalTargets[0].holdout.scores;
 
 const lenses = [
   {
@@ -41,13 +44,21 @@ export function WhatWeDo() {
   return (
     <section id="what" aria-labelledby="what-title" className="border-t border-ink/8 py-20 md:py-28">
       <div className="mx-auto max-w-6xl px-5 sm:px-6">
-        <SectionHeading id="what-title" eyebrow="What we do" title="A small research company with one question.">
-          Does what the crowd is doing tell you something the stock price doesn&apos;t? We&apos;re finding out in
-          public.
+        <SectionHeading
+          id="what-title"
+          eyebrow="What we do"
+          title="We ask whether the crowd tells you something the stock price doesn't."
+        >
+          We&apos;re finding out in public. So far the answer is &ldquo;a little&rdquo;: adding online chatter to
+          price, news and insider trades moves the score from{" "}
+          <span className="font-mono tabular-nums">{holdout.public.auc.toFixed(3)}</span> to{" "}
+          <span className="font-mono tabular-nums">{holdout.public_plus_social.auc.toFixed(3)}</span> on our final
+          test, and doesn&apos;t move it in the five practice rounds before it.
         </SectionHeading>
         <p className="mt-4 max-w-2xl text-pretty text-lg leading-relaxed text-muted md:text-xl">
-          Two people can feel the same way and do opposite things. So we watch what people do, not what they say. We
-          think that works better, and we&apos;re testing whether it does.
+          Two people can feel the same way about a stock and do opposite things with it. That&apos;s why the model
+          is built on what people do: who posts, when, and how their earlier calls turned out. We think it&apos;s
+          the better bet, and the three cards below say how each approach has tested so far.
         </p>
 
         <div id="approach" className="mt-12 grid scroll-mt-24 gap-5 md:grid-cols-3">

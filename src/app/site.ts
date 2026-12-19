@@ -28,10 +28,17 @@ export function activeGoogleSiteVerification() {
 
 // Fill these in to show proof of who is behind the work in the About section. Nothing renders while they are null.
 export const founder: {
+  name: string;
+  role: string;
+  // One or two sentences for bylines. Every fact in it is also on the About page.
+  bio: string;
   linkedinUrl: string | null;
   credential: string | null;
   photo: { src: string; alt: string } | null;
 } = {
+  name: "Jaron Clinton",
+  role: "Founder, jargAI",
+  bio: "Jaron is a cloud architect who designs and runs the systems that let AI agents do real work. Before that came business school and its finance club, a startup, and Discount Tire. jargAI is his own project, built on his own time with public data.",
   linkedinUrl: null,
   credential: "Cloud architect · builds agentic AI systems",
   photo: null,

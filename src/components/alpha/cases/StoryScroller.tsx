@@ -106,7 +106,7 @@ export function StoryScroller({ id, theme }: { id: keyof typeof stories; theme: 
               <p className="font-mono text-sm" style={{ color: theme.tone }}>
                 {String(i + 1).padStart(2, "0")} · {s.label}
               </p>
-              <h2 className="mt-2 font-[family-name:var(--font-heading)] text-2xl font-bold leading-tight md:text-3xl">{s.title}</h2>
+              <h3 className="mt-2 font-[family-name:var(--font-heading)] text-2xl font-bold leading-tight md:text-3xl">{s.title}</h3>
               <p className="mt-3 text-base leading-relaxed text-muted md:text-lg">{s.body}</p>
             </div>
           </li>

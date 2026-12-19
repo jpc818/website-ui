@@ -6,10 +6,10 @@ export function CaseStudiesTeaser() {
   return (
     <section id="case" aria-labelledby="case-title" className="border-t border-ink/8 py-20 md:py-28">
       <div className="mx-auto max-w-6xl px-5 sm:px-6">
-        <SectionHeading id="case-title" eyebrow="Case studies" title="Four real stories, told simply.">
-          A wildfire, a gold rush, a storm and a wolf. We picked these because they show how it works, so
-          they&apos;re not a fair sample. Three went the way the model expected. One was wrong three times first.
-          The line at the top of each card shows how often that kind of prediction is right overall.
+        <SectionHeading id="case-title" eyebrow="Case studies" title="Four real cases from 2025.">
+          We picked these because they show how the model works, so they&apos;re not a fair sample. Three went the
+          way the model expected. In the fourth, the drop warning was wrong three days in a row before it was
+          right. Each card also says how often that kind of prediction is right overall.
         </SectionHeading>
         <div className="mt-10">
           <CaseNav />

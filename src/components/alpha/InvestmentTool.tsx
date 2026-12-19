@@ -132,10 +132,13 @@ export function InvestmentTool() {
   return (
     <section id="tool" aria-labelledby="tool-title" className="border-t border-ink/8 py-20 md:py-28">
       <div className="mx-auto max-w-6xl px-5 sm:px-6">
-        <SectionHeading id="tool-title" eyebrow="Practice portfolios" title="Does it make money? Here's a fair test, and a cheating one.">
+        <SectionHeading id="tool-title" eyebrow="Practice portfolios" title="Whether it makes money: a fair test, and a cheating one.">
           We pretended to trade on the model&apos;s picks for {scenario.tradingDays} trading days, from January 2025
-          to October 2026. No real money. Flip the switch to see how much better the same strategy looks when the
-          model is allowed to cheat. That gap is why we don&apos;t trust impressive backtests, including our own.
+          to October 2026, with no real money. Flip the switch to see the same strategy when the model is allowed to
+          cheat: the first portfolio&apos;s average edge per trade goes from{" "}
+          <span className="font-mono tabular-nums">{signedPct(scenarios.tested.books.long_crash_filter.meanExcessPct)}</span>{" "}
+          to <span className="font-mono tabular-nums">{signedPct(scenarios.peeking.books.long_crash_filter.meanExcessPct)}</span>.
+          That gap is why we don&apos;t trust impressive backtests, including our own.
         </SectionHeading>
 
         <div
