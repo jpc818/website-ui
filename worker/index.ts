@@ -1,8 +1,12 @@
 import {
   BRIEFING_FIRM_MAX,
+  BRIEFING_HEARD_FROM_OTHER_MAX,
   BRIEFING_NAME_MAX,
+  briefingHeardFrom,
   briefingRoles,
+  isBriefingHeardFrom,
   isBriefingRole,
+  type BriefingHeardFrom,
   type BriefingRole,
 } from "../src/components/alpha/briefing";
 import { replayRuns } from "../src/components/alpha/replayRuns";
@@ -117,10 +121,18 @@ function cleanText(value: unknown, max: number): string | null {
   return text.length > max || CONTROL_CHARS.test(text) ? null : text;
 }
 
-type Briefing = { role: BriefingRole; name: string; email: string; firm: string };
+type Briefing = {
+  role: BriefingRole;
+  name: string;
+  email: string;
+  firm: string;
+  heardFrom: BriefingHeardFrom | "";
+  heardFromOther: string;
+};
 
 async function notifyBriefing(env: Env, briefing: Briefing, country: string | null) {
   const role = briefingRoles.find((r) => r.id === briefing.role)?.label ?? briefing.role;
+  const heardFrom = briefingHeardFrom.find((option) => option.id === briefing.heardFrom)?.label ?? "";
   const waitlist = briefing.role === "individual";
   const kind = waitlist ? "Beta waitlist" : "Research briefing request";
   const rows: [string, string][] = [
@@ -128,6 +140,8 @@ async function notifyBriefing(env: Env, briefing: Briefing, country: string | nu
     ["Name", briefing.name],
     ["Email", briefing.email],
     ...(briefing.firm ? ([["Firm", briefing.firm]] as [string, string][]) : []),
+    ...(heardFrom ? ([["Heard from", heardFrom]] as [string, string][]) : []),
+    ...(briefing.heardFromOther ? ([["Heard from (detail)", briefing.heardFromOther]] as [string, string][]) : []),
     ["Country", country ?? "unknown"],
   ];
   try {
@@ -181,15 +195,26 @@ async function handleBriefing(request: Request, env: Env, ctx: ExecutionContext)
   if (firm === null) {
     return json({ ok: false, error: "Please shorten the firm name." }, 400);
   }
+  const heardFromRaw = body.heardFrom;
+  if (heardFromRaw !== undefined && heardFromRaw !== null && heardFromRaw !== "" && !isBriefingHeardFrom(heardFromRaw)) {
+    return json({ ok: false, error: "Please choose how you heard about us, or leave that blank." }, 400);
+  }
+  const heardFrom: BriefingHeardFrom | "" = isBriefingHeardFrom(heardFromRaw) ? heardFromRaw : "";
+  const heardFromOther = heardFrom === "other" ? cleanText(body.heardFromOther, BRIEFING_HEARD_FROM_OTHER_MAX) : "";
+  if (heardFromOther === null) {
+    return json({ ok: false, error: "Please shorten how you heard about us." }, 400);
+  }
 
   const country = typeof request.cf?.country === "string" ? request.cf.country : null;
   const result = await env.DB.prepare(
-    "INSERT INTO briefing_requests (email, role, name, firm, country) VALUES (?, ?, ?, ?, ?) ON CONFLICT(email) DO NOTHING",
+    "INSERT INTO briefing_requests (email, role, name, firm, country, heard_from, heard_from_other) VALUES (?, ?, ?, ?, ?, ?, ?) ON CONFLICT(email) DO NOTHING",
   )
-    .bind(email, role, name, firm || null, country)
+    .bind(email, role, name, firm || null, country, heardFrom || null, heardFromOther || null)
     .run();
 
-  if (result.meta.changes > 0) ctx.waitUntil(notifyBriefing(env, { role, name, email, firm }, country));
+  if (result.meta.changes > 0) {
+    ctx.waitUntil(notifyBriefing(env, { role, name, email, firm, heardFrom, heardFromOther }, country));
+  }
 
   return json({ ok: true });
 }
