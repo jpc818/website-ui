@@ -12,6 +12,7 @@ import {
 } from "@/app/site";
 import { consentBootstrap } from "@/lib/consent";
 import { THEME_CHROME, themeBootstrap } from "@/lib/theme";
+import { TIMEZONE_POINTS } from "@/lib/timezones";
 import "./globals.css";
 
 const dmSans = DM_Sans({
@@ -86,7 +87,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       suppressHydrationWarning
     >
       <head>
-        <script dangerouslySetInnerHTML={{ __html: themeBootstrap() }} />
+        <script dangerouslySetInnerHTML={{ __html: themeBootstrap(TIMEZONE_POINTS) }} />
       </head>
       <body className="min-h-full flex flex-col">
         <ThemeClock />
