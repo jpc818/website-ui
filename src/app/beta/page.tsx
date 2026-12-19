@@ -47,7 +47,7 @@ export default function Beta() {
                 </a>
               </div>
 
-              <div className="flex flex-col rounded-3xl border border-white/10 bg-surface p-6 md:p-8">
+              <div className="flex flex-col rounded-3xl border border-ink/10 bg-surface p-6 md:p-8">
                 <h2 className="font-[family-name:var(--font-heading)] text-xl font-bold md:text-2xl">
                   Everyone else
                 </h2>
@@ -56,7 +56,7 @@ export default function Beta() {
                   access, write to{" "}
                   <a
                     href="mailto:contact@jarg.ai"
-                    className="text-foreground underline decoration-white/30 underline-offset-4 hover:decoration-foreground"
+                    className="text-foreground underline decoration-ink/30 underline-offset-4 hover:decoration-foreground"
                   >
                     contact@jarg.ai
                   </a>
@@ -64,7 +64,7 @@ export default function Beta() {
                 </p>
                 <Link
                   href="/research"
-                  className="mt-6 inline-flex h-12 items-center justify-center rounded-full border border-white/20 px-8 text-base font-medium transition-colors hover:bg-white/5"
+                  className="mt-6 inline-flex h-12 items-center justify-center rounded-full border border-ink/20 px-8 text-base font-medium transition-colors hover:bg-ink/5"
                 >
                   Read the research
                 </Link>

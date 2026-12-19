@@ -3,12 +3,16 @@
 import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from "react";
 import { howSteps as steps } from "@/components/alpha/howSteps";
 
-const CYAN = "#22d3ee";
-const AMBER = "#f59e0b";
-const INDIGO = "#818cf8";
-const RED = "#f87171";
-const MUTED = "#b3bac5";
-const INK = "#f4f4f5";
+// Theme tokens from globals.css, so the scenes follow the palette.
+const CYAN = "var(--cyan)";
+const AMBER = "var(--accent)";
+const INDIGO = "var(--indigo)";
+const RED = "var(--danger)";
+const MUTED = "var(--muted)";
+const INK = "var(--foreground)";
+const LINE = "var(--ink)";
+const SURFACE = "var(--surface)";
+const CYAN_WELL = "color-mix(in srgb, var(--cyan) 7.5%, var(--background))";
 
 const VIEW_WIDTH = 400;
 const VIEW_HEIGHT = 300;
@@ -37,7 +41,7 @@ function Chip({ x, y, text, color = MUTED, anchor = "middle" }: { x: number; y: 
   const left = anchor === "middle" ? x - width / 2 : anchor === "end" ? x - width : x;
   return (
     <g>
-      <rect x={left} y={y - 11} width={width} height={20} rx={10} fill="#11151c" stroke={color} strokeOpacity={0.5} />
+      <rect x={left} y={y - 11} width={width} height={20} rx={10} fill={SURFACE} stroke={color} strokeOpacity={0.5} />
       <text x={left + width / 2} y={y + 3} textAnchor="middle" fontSize="11" fontWeight="600" fill={color}>
         {text}
       </text>
@@ -56,11 +60,11 @@ function CollectScene({ on }: SceneProps) {
         const path = `M104,${cy} C200,${cy} 205,${hubY} 262,${hubY}`;
         return (
           <g key={name}>
-            <rect x="16" y={cy - 16} width="88" height="32" rx="9" fill="#11151c" stroke="rgba(255,255,255,0.18)" />
+            <rect x="16" y={cy - 16} width="88" height="32" rx="9" fill={SURFACE} stroke={LINE} strokeOpacity="0.18" />
             <text x="60" y={cy + 4} textAnchor="middle" fontSize="12" fontWeight="600" fill={INK}>
               {name}
             </text>
-            <path d={path} fill="none" stroke="rgba(255,255,255,0.12)" strokeDasharray="3 5" />
+            <path d={path} fill="none" stroke={LINE} strokeOpacity="0.12" strokeDasharray="3 5" />
             {[0, 1, 2].map((k) => (
               <rect key={k} x="-3.5" y="-4.5" width="7" height="9" rx="1.5" fill={INK} opacity="0.9">
                 <animateMotion dur="2.6s" begin={`${-(k * 0.87 + s * 0.41)}s`} repeatCount="indefinite" path={path} />
@@ -73,7 +77,7 @@ function CollectScene({ on }: SceneProps) {
         <animate attributeName="r" values="42;60" dur="2s" repeatCount="indefinite" />
         <animate attributeName="stroke-opacity" values="0.5;0" dur="2s" repeatCount="indefinite" />
       </circle>
-      <circle cx="306" cy={hubY} r="42" fill="#0b1a20" stroke={CYAN} strokeWidth="1.5" />
+      <circle cx="306" cy={hubY} r="42" fill={CYAN_WELL} stroke={CYAN} strokeWidth="1.5" />
       <text x="306" y={hubY - 4} textAnchor="middle" fontSize="12" fontWeight="700" fill={CYAN}>
         Collectors
       </text>
@@ -103,15 +107,22 @@ function FilterScene({ on }: SceneProps) {
         return (
           <g key={lane.label}>
             <path d={path} fill="none" stroke={lane.color} strokeOpacity="0.18" strokeWidth="1.5" />
-            {Array.from({ length: lane.count }, (_, k) => (
-              <circle key={k} r="4.5" fill={MUTED}>
-                <animateMotion dur="3s" begin={`${-(k * (3 / lane.count) + lane.y / 100)}s`} repeatCount="indefinite" path={path} />
-                <animate attributeName="fill" values={`${MUTED};${lane.color}`} keyTimes="0;0.5" calcMode="discrete" dur="3s" begin={`${-(k * (3 / lane.count) + lane.y / 100)}s`} repeatCount="indefinite" />
-                {lane.color === RED && (
-                  <animate attributeName="opacity" values="1;1;0" keyTimes="0;0.86;1" dur="3s" begin={`${-(k * (3 / lane.count) + lane.y / 100)}s`} repeatCount="indefinite" />
-                )}
-              </circle>
-            ))}
+            {Array.from({ length: lane.count }, (_, k) => {
+              const begin = `${-(k * (3 / lane.count) + lane.y / 100)}s`;
+              // A grey dot hides at the gate to show the lane's colour underneath. Animating fill itself can't take a CSS variable.
+              return (
+                <g key={k}>
+                  <animateMotion dur="3s" begin={begin} repeatCount="indefinite" path={path} />
+                  {lane.color === RED && (
+                    <animate attributeName="opacity" values="1;1;0" keyTimes="0;0.86;1" dur="3s" begin={begin} repeatCount="indefinite" />
+                  )}
+                  <circle r="4.5" fill={lane.color} />
+                  <circle r="4.5" fill={MUTED}>
+                    <animate attributeName="opacity" values="1;0" keyTimes="0;0.5" calcMode="discrete" dur="3s" begin={begin} repeatCount="indefinite" />
+                  </circle>
+                </g>
+              );
+            })}
             <Chip x={316} y={ly - 20} text={lane.label} color={lane.color} anchor="start" />
           </g>
         );
@@ -120,7 +131,7 @@ function FilterScene({ on }: SceneProps) {
         <line x1="-7" y1="-7" x2="7" y2="7" />
         <line x1="7" y1="-7" x2="-7" y2="7" />
       </g>
-      <rect x="174" y={gateTop} width="28" height={gateBottom - gateTop} rx="8" fill="#0b1a20" stroke={CYAN} strokeWidth="1.5" />
+      <rect x="174" y={gateTop} width="28" height={gateBottom - gateTop} rx="8" fill={CYAN_WELL} stroke={CYAN} strokeWidth="1.5" />
       <line x1="178" x2="198" stroke={CYAN} strokeWidth="2">
         <animate attributeName="y1" values={scan} dur="1.6s" repeatCount="indefinite" />
         <animate attributeName="y2" values={scan} dur="1.6s" repeatCount="indefinite" />
@@ -136,8 +147,8 @@ function Warehouse() {
   const rowGap = (bottom - top - 30) / 5;
   return (
     <g>
-      <path d={`M110,${top} L110,${bottom} A90,18 0 0 0 290,${bottom} L290,${top}`} fill="#0e141b" stroke={CYAN} strokeOpacity="0.55" strokeWidth="1.5" />
-      <ellipse cx="200" cy={top} rx="90" ry="18" fill="#152029" stroke={CYAN} strokeOpacity="0.8" strokeWidth="1.5" />
+      <path d={`M110,${top} L110,${bottom} A90,18 0 0 0 290,${bottom} L290,${top}`} fill="color-mix(in srgb, var(--cyan) 4.5%, var(--background))" stroke={CYAN} strokeOpacity="0.55" strokeWidth="1.5" />
+      <ellipse cx="200" cy={top} rx="90" ry="18" fill="color-mix(in srgb, var(--cyan) 5.5%, var(--surface))" stroke={CYAN} strokeOpacity="0.8" strokeWidth="1.5" />
       {[0, 1, 2, 3, 4].map((r) => {
         const y = Math.round(top + 32 + r * rowGap);
         return (
@@ -234,8 +245,8 @@ function ModelScene({ on }: SceneProps) {
   }).join(" ");
   return (
     <Scene on={on}>
-      <line x1="40" y1="262" x2="376" y2="262" stroke="rgba(255,255,255,0.25)" />
-      <line x1="40" y1="30" x2="40" y2="262" stroke="rgba(255,255,255,0.25)" />
+      <line x1="40" y1="262" x2="376" y2="262" stroke={LINE} strokeOpacity="0.25" />
+      <line x1="40" y1="30" x2="40" y2="262" stroke={LINE} strokeOpacity="0.25" />
       <text x="34" y="54" textAnchor="end" fontSize="10" fill={AMBER}>acted</text>
       <text x="34" y="250" textAnchor="end" fontSize="10" fill={MUTED}>didn&apos;t</text>
       <text x="376" y="280" textAnchor="end" fontSize="10" fill={MUTED}>pattern strength →</text>
@@ -275,7 +286,7 @@ function ScoreScene({ on }: SceneProps) {
         const y = barTop + i * barGap;
         return (
           <g key={i}>
-            <rect x="34" y={y} width={p * barScale} height="18" rx="4" fill={flagged ? AMBER : "rgba(179,186,197,0.35)"} className="story-grow" style={delay(0.1 + i * 0.08)} />
+            <rect x="34" y={y} width={p * barScale} height="18" rx="4" fill={flagged ? AMBER : MUTED} fillOpacity={flagged ? 1 : 0.35} className="story-grow" style={delay(0.1 + i * 0.08)} />
             <text x={40 + p * barScale} y={y + 13} fontSize="11" fontWeight="600" fill={flagged ? AMBER : MUTED} className="story-pop" style={delay(0.5 + i * 0.08)}>
               {p.toFixed(2)}
             </text>
@@ -287,8 +298,8 @@ function ScoreScene({ on }: SceneProps) {
         flag cutoff
       </text>
 
-      <rect x={roc.x} y={roc.y} width={roc.size} height={roc.size} fill="none" stroke="rgba(255,255,255,0.2)" />
-      <line x1={roc.x} y1={bottom} x2={right} y2={roc.y} stroke="rgba(179,186,197,0.5)" strokeDasharray="3 4" />
+      <rect x={roc.x} y={roc.y} width={roc.size} height={roc.size} fill="none" stroke={LINE} strokeOpacity="0.2" />
+      <line x1={roc.x} y1={bottom} x2={right} y2={roc.y} stroke={MUTED} strokeOpacity="0.5" strokeDasharray="3 4" />
       <path d={`${rocPath} L${right},${bottom} Z`} fill={CYAN} fillOpacity="0.16" className="story-pop" style={delay(1.4)} />
       <path d={rocPath} pathLength={1} fill="none" stroke={CYAN} strokeWidth="2.5" className="story-draw" style={{ ...delay(0.6), transitionDuration: "1.2s" }} />
       <text x={roc.x + roc.size * 0.67} y={roc.y + roc.size * 0.87} textAnchor="middle" fontSize="15" fontWeight="800" fill={CYAN} className="story-pop" style={delay(1.6)}>
@@ -325,8 +336,8 @@ function ActScene({ on }: SceneProps) {
   }).join(" ");
   return (
     <Scene on={on}>
-      <line x1="40" y1="262" x2="376" y2="262" stroke="rgba(255,255,255,0.25)" />
-      <line x1="40" y1="30" x2="40" y2="262" stroke="rgba(255,255,255,0.25)" />
+      <line x1="40" y1="262" x2="376" y2="262" stroke={LINE} strokeOpacity="0.25" />
+      <line x1="40" y1="30" x2="40" y2="262" stroke={LINE} strokeOpacity="0.25" />
       <text x="44" y="24" fontSize="10" fill={MUTED}>signal strength</text>
       <text x="376" y="24" textAnchor="end" fontSize="9" fontWeight="600" fill={MUTED} letterSpacing="0.06em">
         ILLUSTRATIVE, NOT REAL
@@ -379,7 +390,7 @@ function StepPips({ active, onJump, className = "" }: { active: number; onJump: 
           className="group/pip cursor-pointer py-2"
         >
           <span
-            className={`block h-1 rounded-full transition-colors duration-500 group-hover/pip:bg-accent/70 ${i <= active ? "bg-accent" : "bg-white/10"}`}
+            className={`block h-1 rounded-full transition-colors duration-500 group-hover/pip:bg-accent/70 ${i <= active ? "bg-accent" : "bg-ink/10"}`}
           />
         </button>
       ))}
@@ -389,7 +400,7 @@ function StepPips({ active, onJump, className = "" }: { active: number; onJump: 
 
 const panelBackdrop: CSSProperties = {
   backgroundImage:
-    "radial-gradient(ellipse at 50% 55%, rgba(34,211,238,0.10), transparent 65%), radial-gradient(rgba(255,255,255,0.06) 1px, transparent 1px)",
+    "radial-gradient(ellipse at 50% 55%, color-mix(in srgb, var(--cyan) 10%, transparent), transparent 65%), radial-gradient(color-mix(in srgb, var(--ink) 6%, transparent) 1px, transparent 1px)",
   backgroundSize: "100% 100%, 22px 22px",
 };
 
@@ -462,7 +473,7 @@ export function HowItWorks() {
       ref={sectionRef}
       id="how"
       aria-labelledby="how-title"
-      className="border-t border-white/8 pt-20 md:pt-28"
+      className="border-t border-ink/8 pt-20 md:pt-28"
     >
       <div className="mx-auto max-w-6xl px-5 sm:px-6">
         <p className="text-sm font-semibold uppercase tracking-wider text-cyan">How it works</p>
@@ -485,7 +496,7 @@ export function HowItWorks() {
             <a
               key={link.href}
               href={link.href}
-              className="rounded-full border border-white/15 px-3.5 py-1.5 font-medium text-foreground transition-colors hover:bg-surface"
+              className="rounded-full border border-ink/15 px-3.5 py-1.5 font-medium text-foreground transition-colors hover:bg-surface"
             >
               {link.label}
             </a>
@@ -493,13 +504,13 @@ export function HowItWorks() {
         </nav>
 
         <div className="relative mt-10 lg:grid lg:grid-cols-[1.5fr_1fr] lg:gap-12">
-          <div className="sticky top-16 z-20 -mx-5 flex h-16 flex-col justify-center border-y border-white/8 bg-background/95 px-5 backdrop-blur-md sm:-mx-6 sm:px-6 lg:hidden">
+          <div className="sticky top-16 z-20 -mx-5 flex h-16 flex-col justify-center border-y border-ink/8 bg-background/95 px-5 backdrop-blur-md sm:-mx-6 sm:px-6 lg:hidden">
             <StepCounter active={active} />
             <StepPips active={active} onJump={goToStep} className="-mb-1.5" />
           </div>
 
           <div className="sticky hidden lg:top-[max(6rem,calc(50vh-19rem))] lg:block lg:h-[min(calc(100vh-8rem),38rem)]">
-            <div className="flex h-full flex-col rounded-3xl border border-white/8 bg-surface p-6" style={panelBackdrop}>
+            <div className="flex h-full flex-col rounded-3xl border border-ink/8 bg-surface p-6" style={panelBackdrop}>
               <StepCounter active={active} />
               <div aria-hidden="true" className="mt-3 min-h-0 flex-1">
                 <svg width={VIEW_WIDTH} height={VIEW_HEIGHT} viewBox={`0 0 ${VIEW_WIDTH} ${VIEW_HEIGHT}`} className="block h-full w-full">
@@ -526,10 +537,10 @@ export function HowItWorks() {
                 >
                   <div
                     className={`overflow-hidden rounded-3xl border transition-colors duration-500 ${
-                      i === active ? "border-accent/40 bg-surface/95" : "border-white/8 bg-surface/90 lg:bg-surface/60"
+                      i === active ? "border-accent/40 bg-surface/95" : "border-ink/8 bg-surface/90 lg:bg-surface/60"
                     }`}
                   >
-                    <div aria-hidden="true" className="border-b border-white/8 p-3 lg:hidden" style={panelBackdrop}>
+                    <div aria-hidden="true" className="border-b border-ink/8 p-3 lg:hidden" style={panelBackdrop}>
                       <svg width={VIEW_WIDTH} height={VIEW_HEIGHT} viewBox={`0 0 ${VIEW_WIDTH} ${VIEW_HEIGHT}`} className="block h-auto w-full">
                         <SceneComponent on={i <= reached} />
                       </svg>

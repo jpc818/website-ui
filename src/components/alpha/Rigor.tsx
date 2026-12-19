@@ -31,12 +31,12 @@ const published: PublishedResult[] = [
 function PublishedCard({ result }: { result: PublishedResult }) {
   const { scale } = result;
   return (
-    <div className="mt-8 rounded-3xl border border-white/8 bg-surface p-6 md:p-9">
+    <div className="mt-8 rounded-3xl border border-ink/8 bg-surface p-6 md:p-9">
       <p className="font-mono text-sm font-semibold uppercase tracking-wider text-accent">{result.eyebrow}</p>
       <h3 className="mt-3 font-[family-name:var(--font-heading)] text-2xl font-bold md:text-3xl">{result.title}</h3>
       <p className="mt-3 max-w-3xl text-base leading-relaxed text-muted">{result.body}</p>
 
-      <ul className="mt-6 divide-y divide-white/8" aria-label={result.rowLabel}>
+      <ul className="mt-6 divide-y divide-ink/8" aria-label={result.rowLabel}>
         {result.rows.map((row) => (
           <li
             key={row.label}
@@ -44,8 +44,8 @@ function PublishedCard({ result }: { result: PublishedResult }) {
           >
             <span className="text-base font-semibold">{row.label}</span>
             <span className="relative block h-2.5" aria-hidden="true">
-              <span className="absolute inset-y-0 left-0 right-0 rounded-full bg-white/8" />
-              <span className="absolute -top-1 bottom-[-4px] w-px bg-white/40" style={{ left: "50%" }} />
+              <span className="absolute inset-y-0 left-0 right-0 rounded-full bg-ink/8" />
+              <span className="absolute -top-1 bottom-[-4px] w-px bg-ink/40" style={{ left: "50%" }} />
               <span
                 className="absolute inset-y-0 rounded-full bg-cyan/50"
                 style={{ left: at(scale, row.lo), width: `${((row.hi - row.lo) / (scale * 2)) * 100}%` }}
@@ -134,7 +134,7 @@ export function Rigor() {
     <section
       id="rigor"
       aria-labelledby="rigor-title"
-      className="border-t border-white/8 py-20 md:py-28"
+      className="border-t border-ink/8 py-20 md:py-28"
     >
       <div className="mx-auto max-w-6xl px-5 sm:px-6">
         <SectionHeading
@@ -151,7 +151,7 @@ export function Rigor() {
           {checks.map((check, i) => (
             <li
               key={check.name}
-              className="rounded-3xl border border-white/8 bg-surface p-6 md:p-7"
+              className="rounded-3xl border border-ink/8 bg-surface p-6 md:p-7"
             >
               <span className="font-mono text-base font-semibold text-accent">
                 {String(i + 1).padStart(2, "0")}
@@ -170,8 +170,8 @@ export function Rigor() {
           <PublishedCard key={result.title} result={result} />
         ))}
 
-        <div className="mt-8 rounded-3xl border border-amber-400/30 bg-amber-400/[0.04] p-6 md:p-9">
-          <p className="font-mono text-sm font-semibold uppercase tracking-wider text-amber-400">
+        <div className="mt-8 rounded-3xl border border-gold/30 bg-gold-wash/[0.04] p-6 md:p-9">
+          <p className="font-mono text-sm font-semibold uppercase tracking-wider text-gold">
             What these results don&apos;t show
           </p>
           <h3 className="mt-3 font-[family-name:var(--font-heading)] text-2xl font-bold md:text-3xl">

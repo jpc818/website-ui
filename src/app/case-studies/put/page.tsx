@@ -20,7 +20,7 @@ export default function PutCase() {
       <AlphaHeader />
       <main id="main">
         <CaseStudy standalone />
-        <section aria-labelledby="more-title" className="border-t border-white/8 py-16 md:py-20">
+        <section aria-labelledby="more-title" className="border-t border-ink/8 py-16 md:py-20">
           <div className="mx-auto max-w-6xl px-5 sm:px-6">
             <h2 id="more-title" className="font-[family-name:var(--font-heading)] text-2xl font-bold md:text-3xl">
               All four case studies

@@ -11,23 +11,26 @@ export const themes: Record<keyof typeof stories, StoryTheme & { heroGlow: strin
   call: {
     panel: "linear-gradient(180deg, #4a2c17 0%, #2a1d14 100%)",
     accent: "#fbbf24",
+    tone: "var(--gold)",
     chipBg: "#fbbf24",
     chipText: "#1c1917",
-    heroGlow: "radial-gradient(ellipse at 80% 0%, rgba(251,191,36,0.18), transparent 60%)",
+    heroGlow: "radial-gradient(ellipse at 80% 0%, color-mix(in srgb, var(--gold-wash) 18%, transparent), transparent 60%)",
   },
   exotic: {
     panel: "linear-gradient(180deg, #0b1220 0%, #1e293b 100%)",
     accent: "#5eead4",
+    tone: "var(--teal)",
     chipBg: "#5eead4",
     chipText: "#042f2e",
-    heroGlow: "radial-gradient(ellipse at 80% 0%, rgba(94,234,212,0.16), transparent 60%)",
+    heroGlow: "radial-gradient(ellipse at 80% 0%, color-mix(in srgb, var(--teal-wash) 16%, transparent), transparent 60%)",
   },
   failed: {
     panel: "linear-gradient(180deg, #050814 0%, #0b1020 100%)",
     accent: "#a5b4fc",
+    tone: "var(--lilac)",
     chipBg: "#e2e8f0",
     chipText: "#0b1020",
-    heroGlow: "radial-gradient(ellipse at 80% 0%, rgba(165,180,252,0.16), transparent 60%)",
+    heroGlow: "radial-gradient(ellipse at 80% 0%, color-mix(in srgb, var(--lilac) 16%, transparent), transparent 60%)",
   },
 };
 
@@ -48,7 +51,7 @@ export function CaseStoryPage({ id }: { id: keyof typeof stories }) {
               <span aria-hidden="true"> / </span>
               <span>{meta.kind}</span>
             </nav>
-            <p className="mt-6 text-sm font-semibold uppercase tracking-wider" style={{ color: theme.accent }}>
+            <p className="mt-6 text-sm font-semibold uppercase tracking-wider" style={{ color: theme.tone }}>
               Case study {meta.n} of 4 · {meta.kind} · {meta.theme}
             </p>
             <h1
@@ -65,15 +68,15 @@ export function CaseStoryPage({ id }: { id: keyof typeof stories }) {
               line above tells you how often this kind of prediction works overall. We didn&apos;t trade on this. Our
               live diary only started in October 2026.
             </p>
-            <CasePosters id={id} accent={theme.accent} />
+            <CasePosters id={id} accent={theme.tone} />
 
             <StoryScroller id={id} theme={theme} />
           </div>
         </section>
 
-        <section aria-labelledby="moral-title" className="border-t border-white/8 py-16 md:py-20">
+        <section aria-labelledby="moral-title" className="border-t border-ink/8 py-16 md:py-20">
           <div className="mx-auto max-w-6xl px-5 sm:px-6">
-            <h2 id="moral-title" className="text-sm font-semibold uppercase tracking-wider" style={{ color: theme.accent }}>
+            <h2 id="moral-title" className="text-sm font-semibold uppercase tracking-wider" style={{ color: theme.tone }}>
               The moral
             </h2>
             <p className="mt-4 max-w-4xl text-balance font-[family-name:var(--font-heading)] text-[clamp(1.5rem,3.6vw,2.5rem)] font-bold leading-snug">
@@ -82,7 +85,7 @@ export function CaseStoryPage({ id }: { id: keyof typeof stories }) {
           </div>
         </section>
 
-        <section aria-labelledby="numbers-title" className="border-t border-white/8 py-16 md:py-20">
+        <section aria-labelledby="numbers-title" className="border-t border-ink/8 py-16 md:py-20">
           <div className="mx-auto max-w-6xl px-5 sm:px-6">
             <p className="text-sm font-semibold uppercase tracking-wider text-cyan">The numbers</p>
             <h2
@@ -97,7 +100,7 @@ export function CaseStoryPage({ id }: { id: keyof typeof stories }) {
           </div>
         </section>
 
-        <section aria-labelledby="more-title" className="border-t border-white/8 py-16 md:py-20">
+        <section aria-labelledby="more-title" className="border-t border-ink/8 py-16 md:py-20">
           <div className="mx-auto max-w-6xl px-5 sm:px-6">
             <h2 id="more-title" className="font-[family-name:var(--font-heading)] text-2xl font-bold md:text-3xl">
               All four case studies

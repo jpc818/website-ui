@@ -29,7 +29,7 @@ export function MobileMenu({ links, secondary = [] }: { links: MenuLink[]; secon
     >
       <summary
         ref={summaryRef}
-        className="flex h-10 w-10 cursor-pointer list-none items-center justify-center rounded-full border border-white/15 [&::-webkit-details-marker]:hidden"
+        className="flex h-10 w-10 cursor-pointer list-none items-center justify-center rounded-full border border-ink/15 [&::-webkit-details-marker]:hidden"
       >
         <span className="sr-only">{open ? "Close menu" : "Open menu"}</span>
         <svg
@@ -46,26 +46,26 @@ export function MobileMenu({ links, secondary = [] }: { links: MenuLink[]; secon
       </summary>
       <nav
         aria-label="Mobile"
-        className="absolute right-0 mt-3 w-56 rounded-2xl border border-white/10 bg-surface-elevated p-2 shadow-2xl"
+        className="absolute right-0 mt-3 w-56 rounded-2xl border border-ink/10 bg-surface-elevated p-2 shadow-2xl"
       >
         {links.map((link) => (
           <Link
             key={link.href}
             href={link.href}
             onClick={() => ref.current?.removeAttribute("open")}
-            className="block rounded-xl px-4 py-3 text-base font-medium transition-colors hover:bg-white/5"
+            className="block rounded-xl px-4 py-3 text-base font-medium transition-colors hover:bg-ink/5"
           >
             {link.label}
           </Link>
         ))}
         {secondary.length > 0 && (
-          <div className="mt-2 border-t border-white/10 pt-2">
+          <div className="mt-2 border-t border-ink/10 pt-2">
             {secondary.map((link) => (
               <Link
                 key={link.href}
                 href={link.href}
                 onClick={() => ref.current?.removeAttribute("open")}
-                className="block rounded-xl px-4 py-2.5 text-sm font-medium text-muted transition-colors hover:bg-white/5 hover:text-foreground"
+                className="block rounded-xl px-4 py-2.5 text-sm font-medium text-muted transition-colors hover:bg-ink/5 hover:text-foreground"
               >
                 {link.label}
               </Link>

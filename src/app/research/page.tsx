@@ -52,7 +52,7 @@ export default function Research() {
                 <a
                   key={item.href}
                   href={item.href}
-                  className="rounded-full border border-white/15 bg-surface px-4 py-1.5 text-sm font-medium text-muted transition-colors hover:text-foreground"
+                  className="rounded-full border border-ink/15 bg-surface px-4 py-1.5 text-sm font-medium text-muted transition-colors hover:text-foreground"
                 >
                   {item.label}
                 </a>
@@ -64,7 +64,7 @@ export default function Research() {
         <CrowdFlag />
         <ForwardLog />
         <InvestmentTool />
-        <section aria-label="Lead-lag web" className="border-t border-white/8 py-10 md:py-12">
+        <section aria-label="Lead-lag web" className="border-t border-ink/8 py-10 md:py-12">
           <p className="mx-auto max-w-6xl px-5 text-lg leading-relaxed text-muted sm:px-6">
             Want to see how posts, price jumps and news can ripple into the next day? There&apos;s an interactive
             picture of it (an illustration, not evidence) in the{" "}

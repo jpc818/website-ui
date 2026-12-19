@@ -1,16 +1,150 @@
 @import "tailwindcss";
 
+/* Four palettes, picked from the visitor's local clock by themeBootstrap (src/lib/theme.ts), which sets
+   data-theme on <html> before first paint. Night is the original look and what renders without JavaScript.
+
+   Every text colour below clears WCAG AA (4.5:1) on background, surface and surface-elevated in its own theme,
+   and on the washes it is used with. Change a value and re-check it. --background is mirrored in THEME_CHROME.
+
+   Roles: the plain name is safe for text and solid shapes. -wash is the same hue for faint tints behind text
+   (bg-cyan-wash/10); on the light themes it stays bright so tints don't turn muddy. -fill is for bars and lines. */
 :root {
+  color-scheme: dark;
   --background: #090b0f;
   --foreground: #f4f4f5;
   --surface: #11151c;
   --surface-elevated: #181d27;
   --muted: #b3bac5;
+  /* Placeholder text. */
+  --faint: color-mix(in srgb, var(--muted) 70%, transparent);
+  /* Hairlines, tracks and neutral washes: white on the dark themes, near-black on the light ones. */
+  --ink: #ffffff;
+  --border: rgba(255, 255, 255, 0.08);
+
   --accent: #f59e0b;
+  --accent-wash: var(--accent);
   --accent-glow: rgba(245, 158, 11, 0.15);
   --cyan: #22d3ee;
+  --cyan-wash: var(--cyan);
   --cyan-glow: rgba(34, 211, 238, 0.12);
-  --border: rgba(255, 255, 255, 0.08);
+
+  --danger: #f87171;
+  --danger-wash: var(--danger);
+  /* Tailwind's amber-400 and, for the flame tip, amber-300: the classes these tokens replaced. */
+  --gold: oklch(82.8% 0.189 84.429);
+  --gold-wash: var(--gold);
+  --teal: #5eead4;
+  --teal-wash: var(--teal);
+  --flare: #fb923c;
+  --flare-fill: #f97316;
+  /* Top of the fire gradient in the drop-warning headline. */
+  --flame-tip: oklch(87.9% 0.169 91.605);
+  --lilac: #a5b4fc;
+  --indigo: #818cf8;
+  --violet: #a78bfa;
+
+  /* How strongly .hero-veil hides the flock behind hero text: 0 leaves it alone, 1 hides it. */
+  --hero-veil: 0;
+  --shadow-soft: rgba(0, 0, 0, 0.35);
+  --shadow-strong: rgba(0, 0, 0, 0.55);
+}
+
+:root[data-theme="dusk"] {
+  --background: #1a1429;
+  --foreground: #f8f0e8;
+  --surface: #251d3a;
+  --surface-elevated: #30274a;
+  --muted: #cdc3d8;
+  --faint: #aaa1ba;
+  --ink: #ffe9dc;
+  --border: rgba(255, 233, 220, 0.08);
+
+  --accent: #fba04a;
+  --accent-glow: rgba(251, 113, 133, 0.18);
+  --cyan: #7adcf0;
+  --cyan-glow: rgba(167, 139, 250, 0.16);
+
+  --danger: #fd9b9b;
+  --gold: #fcc74f;
+  --teal: #74e8d6;
+  --flare: #fc9a4b;
+  --flare-fill: #f97316;
+  --lilac: #b9c1fd;
+  --indigo: #a3abfb;
+  --violet: #c1aafc;
+  --hero-veil: 0.85;
+}
+
+:root[data-theme="dawn"] {
+  color-scheme: light;
+  --background: #fbf1e6;
+  --foreground: #2b1a14;
+  --surface: #fffaf3;
+  --surface-elevated: #ffffff;
+  --muted: #5e4b43;
+  --faint: #78645b;
+  --ink: #3b1f10;
+  --border: rgba(59, 31, 16, 0.1);
+
+  --accent: #9f3f08;
+  --accent-wash: #f59e0b;
+  --accent-glow: rgba(251, 146, 60, 0.28);
+  --cyan: #0a6075;
+  --cyan-wash: #22b8d6;
+  --cyan-glow: rgba(244, 114, 182, 0.16);
+
+  --danger: #ad231c;
+  --danger-wash: #ef4444;
+  --gold: #8a4706;
+  --gold-wash: #f5b301;
+  --teal: #0a6259;
+  --teal-wash: #2bbfae;
+  --flare: #a33608;
+  --flare-fill: #e2590f;
+  --flame-tip: #e2590f;
+  --lilac: #4b43b3;
+  --indigo: #4a43c4;
+  --violet: #6a3cc4;
+
+  --shadow-soft: rgba(94, 52, 24, 0.14);
+  --shadow-strong: rgba(94, 52, 24, 0.2);
+  --hero-veil: 0.88;
+}
+
+:root[data-theme="day"] {
+  color-scheme: light;
+  --background: #f4f6f9;
+  --foreground: #0e1320;
+  --surface: #ffffff;
+  --surface-elevated: #ffffff;
+  --muted: #485264;
+  --faint: #626d80;
+  --ink: #0e1320;
+  --border: rgba(14, 19, 32, 0.1);
+
+  --accent: #9c4704;
+  --accent-wash: #f59e0b;
+  --accent-glow: rgba(245, 158, 11, 0.2);
+  --cyan: #0a6680;
+  --cyan-wash: #22c3e6;
+  --cyan-glow: rgba(34, 211, 238, 0.16);
+
+  --danger: #b0221e;
+  --danger-wash: #ef4444;
+  --gold: #854804;
+  --gold-wash: #f5b301;
+  --teal: #0a665c;
+  --teal-wash: #2bbfae;
+  --flare: #a93b09;
+  --flare-fill: #e65c10;
+  --flame-tip: #e65c10;
+  --lilac: #4843b8;
+  --indigo: #4540c9;
+  --violet: #683dcb;
+
+  --shadow-soft: rgba(15, 23, 42, 0.12);
+  --shadow-strong: rgba(15, 23, 42, 0.18);
+  --hero-veil: 0.88;
 }
 
 @theme inline {
@@ -19,8 +153,24 @@
   --color-surface: var(--surface);
   --color-surface-elevated: var(--surface-elevated);
   --color-muted: var(--muted);
+  --color-faint: var(--faint);
+  --color-ink: var(--ink);
   --color-accent: var(--accent);
+  --color-accent-wash: var(--accent-wash);
   --color-cyan: var(--cyan);
+  --color-cyan-wash: var(--cyan-wash);
+  --color-danger: var(--danger);
+  --color-danger-wash: var(--danger-wash);
+  --color-gold: var(--gold);
+  --color-gold-wash: var(--gold-wash);
+  --color-teal: var(--teal);
+  --color-teal-wash: var(--teal-wash);
+  --color-flare: var(--flare);
+  --color-flare-fill: var(--flare-fill);
+  --color-flame-tip: var(--flame-tip);
+  --color-lilac: var(--lilac);
+  --color-indigo: var(--indigo);
+  --color-violet: var(--violet);
   --font-sans: var(--font-dm-sans);
   --font-display: var(--font-heading);
   --font-pencil: var(--font-hand);
@@ -46,6 +196,23 @@ body {
 
 .glow-orb-cyan {
   background: radial-gradient(circle, var(--cyan-glow) 0%, transparent 70%);
+}
+
+/* A soft patch of page colour behind hero text, so the moving flock never runs through it at full strength. */
+.hero-veil {
+  isolation: isolate;
+}
+
+.hero-veil::before {
+  content: "";
+  position: absolute;
+  inset: -1.5rem;
+  z-index: -1;
+  border-radius: 3rem;
+  background: var(--background);
+  opacity: var(--hero-veil);
+  filter: blur(1.25rem);
+  pointer-events: none;
 }
 
 .cursor-blink {
@@ -467,7 +634,7 @@ html[data-consent="open"] body {
 }
 
 .web-synapse-dormant {
-  stroke: #94a3b8;
+  stroke: var(--muted);
   stroke-opacity: 0.07;
   stroke-width: 1;
 }
@@ -497,12 +664,12 @@ html[data-consent="open"] body {
 }
 
 .web-layer-band {
-  fill: white;
+  fill: var(--ink);
   fill-opacity: 0.02;
 }
 
 .web-layer {
-  stroke: white;
+  stroke: var(--ink);
   stroke-opacity: 0.06;
   stroke-width: 1;
   stroke-dasharray: 4 6;
@@ -528,7 +695,7 @@ html[data-consent="open"] body {
   flex-shrink: 0;
   border-radius: 9999px;
   background: var(--cyan);
-  box-shadow: 0 0 10px 2px rgba(34, 211, 238, 0.45);
+  box-shadow: 0 0 10px 2px color-mix(in srgb, var(--cyan) 45%, transparent);
   opacity: 0.38;
 }
 
@@ -536,7 +703,7 @@ html[data-consent="open"] body {
   height: 18px;
   width: 18px;
   background: var(--accent);
-  box-shadow: 0 0 12px 3px rgba(245, 158, 11, 0.4);
+  box-shadow: 0 0 12px 3px color-mix(in srgb, var(--accent) 40%, transparent);
 }
 
 .web-ignite {
@@ -551,12 +718,12 @@ html[data-consent="open"] body {
   45% {
     opacity: 1;
     transform: scale(1.35);
-    box-shadow: 0 0 22px 6px rgba(34, 211, 238, 0.85);
+    box-shadow: 0 0 22px 6px color-mix(in srgb, var(--cyan) 85%, transparent);
   }
   100% {
     opacity: 1;
     transform: scale(1);
-    box-shadow: 0 0 14px 4px rgba(34, 211, 238, 0.65);
+    box-shadow: 0 0 14px 4px color-mix(in srgb, var(--cyan) 65%, transparent);
   }
 }
 
@@ -572,12 +739,12 @@ html[data-consent="open"] body {
   45% {
     opacity: 1;
     transform: scale(1.35);
-    box-shadow: 0 0 26px 8px rgba(245, 158, 11, 0.9);
+    box-shadow: 0 0 26px 8px color-mix(in srgb, var(--accent) 90%, transparent);
   }
   100% {
     opacity: 1;
     transform: scale(1);
-    box-shadow: 0 0 16px 5px rgba(245, 158, 11, 0.7);
+    box-shadow: 0 0 16px 5px color-mix(in srgb, var(--accent) 70%, transparent);
   }
 }
 
@@ -598,7 +765,7 @@ html[data-consent="open"] body {
   50% {
     opacity: 1;
     color: var(--foreground);
-    text-shadow: 0 0 14px rgba(34, 211, 238, 0.55);
+    text-shadow: 0 0 14px color-mix(in srgb, var(--cyan) 55%, transparent);
   }
   100% {
     opacity: 1;

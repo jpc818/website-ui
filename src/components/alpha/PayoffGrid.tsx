@@ -14,9 +14,9 @@ export type Player = {
 
 // Class names are written out in full so Tailwind can find them at build time.
 const payoffStyle: Record<number, { label: string; title: string; text: string; className: string; ring: string }> = {
-  1: { label: "+", title: "Wins", text: "text-cyan", className: "bg-cyan/15 text-cyan hover:bg-cyan/25", ring: "ring-cyan" },
-  0: { label: "0", title: "Neutral", text: "text-muted", className: "bg-white/[0.04] text-muted hover:bg-white/10", ring: "ring-white/60" },
-  [-1]: { label: "−", title: "Loses", text: "text-red-400", className: "bg-red-500/10 text-red-400 hover:bg-red-500/20", ring: "ring-red-400" },
+  1: { label: "+", title: "Wins", text: "text-cyan", className: "bg-cyan-wash/15 text-cyan hover:bg-cyan-wash/25", ring: "ring-cyan" },
+  0: { label: "0", title: "Neutral", text: "text-muted", className: "bg-ink/[0.04] text-muted hover:bg-ink/10", ring: "ring-ink/60" },
+  [-1]: { label: "−", title: "Loses", text: "text-danger", className: "bg-danger-wash/10 text-danger hover:bg-danger-wash/20", ring: "ring-danger" },
 };
 
 type Pick = { player: number; move: Move } | null;
@@ -78,7 +78,7 @@ export function PayoffGrid({ players }: { players: Player[] }) {
 
       <div
         aria-live="polite"
-        className="mt-3 min-h-[5.5rem] rounded-2xl border border-white/8 bg-background/40 px-4 py-3 text-base leading-relaxed"
+        className="mt-3 min-h-[5.5rem] rounded-2xl border border-ink/8 bg-background/40 px-4 py-3 text-base leading-relaxed"
       >
         {selected && pick && selectedStyle ? (
           <>

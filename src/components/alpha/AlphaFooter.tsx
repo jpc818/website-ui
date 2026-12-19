@@ -3,7 +3,7 @@ import { HomeLogoLink } from "@/components/alpha/HomeLogoLink";
 
 export function AlphaFooter() {
   return (
-    <footer className="border-t border-white/8 py-10">
+    <footer className="border-t border-ink/8 py-10">
       <div className="mx-auto max-w-6xl px-5 text-base text-muted sm:px-6">
         <div className="flex flex-col items-center justify-between gap-3 md:flex-row">
           <HomeLogoLink className="text-lg text-foreground" />

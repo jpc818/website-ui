@@ -7,7 +7,7 @@ const range = (s: ModelScore) => `${s.lo.toFixed(3)}–${s.hi.toFixed(3)}`;
 export function HeadlineResult() {
   const [bigDrop] = evalTargets;
   return (
-    <section aria-labelledby="headline-result-title" className="border-t border-white/8 py-12 md:py-16">
+    <section aria-labelledby="headline-result-title" className="border-t border-ink/8 py-12 md:py-16">
       <div className="mx-auto max-w-6xl px-5 sm:px-6">
         <p id="headline-result-title" className="text-sm font-semibold uppercase tracking-wider text-cyan">
           The main result
@@ -21,7 +21,7 @@ export function HeadlineResult() {
           Researchers call this AUC.
         </p>
 
-        <div className="mt-8 rounded-3xl border border-white/8 bg-surface p-6 md:p-8">
+        <div className="mt-8 rounded-3xl border border-ink/8 bg-surface p-6 md:p-8">
           <p className="text-sm font-semibold text-muted">
             The same test, run three ways, each with more information than the last.
           </p>
@@ -51,7 +51,7 @@ export function HeadlineResult() {
               {evalTargets.map((target) => (
                 <tbody key={target.key}>
                   <tr>
-                    <th scope="colgroup" colSpan={4} className="border-t border-white/8 pb-2 pt-4 text-left">
+                    <th scope="colgroup" colSpan={4} className="border-t border-ink/8 pb-2 pt-4 text-left">
                       <span className="text-base font-semibold">{target.name}</span>
                       <span className="mt-0.5 block max-w-2xl text-sm font-normal text-muted">{target.definition}</span>
                       <span className="mt-0.5 block text-sm font-normal text-muted">
@@ -66,16 +66,16 @@ export function HeadlineResult() {
                   </tr>
                   {modelOrder.map((key) => (
                     <tr key={`${target.key}-${key}`}>
-                      <th scope="row" className="border-t border-white/8 py-3 pr-4 align-top text-base font-semibold">
+                      <th scope="row" className="border-t border-ink/8 py-3 pr-4 align-top text-base font-semibold">
                         {modelLabels[key].name}
                       </th>
-                      <td className="border-t border-white/8 py-3 pr-4 text-right">
+                      <td className="border-t border-ink/8 py-3 pr-4 text-right">
                         <span className="font-mono text-lg font-semibold tabular-nums">{auc(target.holdout.scores[key])}</span>
                         <span className="block font-mono text-xs tabular-nums text-muted">
                           {range(target.holdout.scores[key])}
                         </span>
                       </td>
-                      <td className="border-t border-white/8 py-3 pr-4 text-right">
+                      <td className="border-t border-ink/8 py-3 pr-4 text-right">
                         <span className="font-mono text-lg font-semibold tabular-nums">
                           {auc(target.walkForward.scores[key])}
                         </span>
@@ -83,7 +83,7 @@ export function HeadlineResult() {
                           {range(target.walkForward.scores[key])}
                         </span>
                       </td>
-                      <td className="border-t border-white/8 py-3 text-right font-mono tabular-nums">
+                      <td className="border-t border-ink/8 py-3 text-right font-mono tabular-nums">
                         {pct(target.holdout.scores[key].top10)}
                       </td>
                     </tr>

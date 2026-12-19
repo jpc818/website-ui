@@ -49,7 +49,7 @@ function Totals({ calls }: { calls: Call[] }) {
   return (
     <dl className="grid gap-4 sm:grid-cols-3">
       {items.map((item) => (
-        <div key={item.label} className="rounded-3xl border border-white/8 bg-surface p-5 md:p-6">
+        <div key={item.label} className="rounded-3xl border border-ink/8 bg-surface p-5 md:p-6">
           <dt className="text-sm font-semibold text-muted">{item.label}</dt>
           <dd className="mt-1 font-mono text-3xl font-bold tabular-nums">{item.value.toLocaleString("en-US")}</dd>
         </div>
@@ -60,7 +60,7 @@ function Totals({ calls }: { calls: Call[] }) {
 
 function CallsTable({ calls }: { calls: Call[] }) {
   return (
-    <div className="mt-8 rounded-3xl border border-white/8 bg-surface p-6 md:p-8">
+    <div className="mt-8 rounded-3xl border border-ink/8 bg-surface p-6 md:p-8">
       <div className="overflow-x-auto">
         <table className="w-full min-w-[44rem] border-separate border-spacing-0 text-left">
           <caption className="sr-only">
@@ -80,29 +80,29 @@ function CallsTable({ calls }: { calls: Call[] }) {
           <tbody>
             {calls.map((call) => (
               <tr key={`${call.entry_day}|${call.ticker}`}>
-                <td className="border-t border-white/8 py-3 pr-4 font-mono text-sm whitespace-nowrap tabular-nums text-muted">
+                <td className="border-t border-ink/8 py-3 pr-4 font-mono text-sm whitespace-nowrap tabular-nums text-muted">
                   {day(call.entry_day)}
                 </td>
-                <th scope="row" className="border-t border-white/8 py-3 pr-4 font-mono text-sm font-semibold">
+                <th scope="row" className="border-t border-ink/8 py-3 pr-4 font-mono text-sm font-semibold">
                   {call.ticker}
                 </th>
-                <td className="border-t border-white/8 py-3 pr-4 text-right font-mono text-sm tabular-nums">
+                <td className="border-t border-ink/8 py-3 pr-4 text-right font-mono text-sm tabular-nums">
                   {percentile(call.crash_pct)}
                 </td>
-                <td className="border-t border-white/8 py-3 pr-4 text-right font-mono text-sm tabular-nums">
+                <td className="border-t border-ink/8 py-3 pr-4 text-right font-mono text-sm tabular-nums">
                   {price(call.price)}
                 </td>
-                <td className="border-t border-white/8 py-3 pr-4 text-sm whitespace-nowrap text-muted">
+                <td className="border-t border-ink/8 py-3 pr-4 text-sm whitespace-nowrap text-muted">
                   {published(call.published_before_outcome)}
                 </td>
-                <td className="border-t border-white/8 py-3 text-right text-sm whitespace-nowrap">
+                <td className="border-t border-ink/8 py-3 text-right text-sm whitespace-nowrap">
                   {call.excess_return === null ? (
                     <span className="text-muted">Open</span>
                   ) : (
                     <>
                       <span className="font-mono font-semibold tabular-nums">{signedPct(call.excess_return)}</span>
                       {call.big_drop ? (
-                        <span className="ml-2 rounded-full bg-accent/15 px-2 py-0.5 text-xs font-semibold text-accent">
+                        <span className="ml-2 rounded-full bg-accent-wash/15 px-2 py-0.5 text-xs font-semibold text-accent">
                           Big drop
                         </span>
                       ) : null}
@@ -141,7 +141,7 @@ export function Scoreboard() {
 
   if (state.status === "loading") {
     return (
-      <p role="status" className="rounded-3xl border border-white/8 bg-surface p-6 text-base text-muted md:p-8">
+      <p role="status" className="rounded-3xl border border-ink/8 bg-surface p-6 text-base text-muted md:p-8">
         Loading calls…
       </p>
     );
@@ -149,7 +149,7 @@ export function Scoreboard() {
 
   if (state.status === "error") {
     return (
-      <div role="alert" className="rounded-3xl border border-amber-400/30 bg-amber-400/[0.04] p-6 md:p-8">
+      <div role="alert" className="rounded-3xl border border-gold/30 bg-gold-wash/[0.04] p-6 md:p-8">
         <p className="text-base text-foreground">We couldn&apos;t load the scoreboard just now.</p>
         <button
           type="button"
@@ -157,7 +157,7 @@ export function Scoreboard() {
             setState({ status: "loading" });
             setAttempt((n) => n + 1);
           }}
-          className="mt-4 cursor-pointer rounded-full border border-white/15 px-4 py-1.5 text-sm font-semibold text-foreground transition-colors hover:border-white/30"
+          className="mt-4 cursor-pointer rounded-full border border-ink/15 px-4 py-1.5 text-sm font-semibold text-foreground transition-colors hover:border-ink/30"
         >
           Try again
         </button>
@@ -167,7 +167,7 @@ export function Scoreboard() {
 
   if (state.calls.length === 0) {
     return (
-      <p className="rounded-3xl border border-white/8 bg-surface p-6 text-base text-foreground md:p-8">
+      <p className="rounded-3xl border border-ink/8 bg-surface p-6 text-base text-foreground md:p-8">
         The test hasn&apos;t started yet. Calls will appear here from its first trading day.
       </p>
     );

@@ -89,7 +89,7 @@ export function Oracle() {
     <section
       id="oracle"
       aria-labelledby="oracle-title"
-      className="border-t border-white/8 py-20 md:py-28"
+      className="border-t border-ink/8 py-20 md:py-28"
     >
       <div className="mx-auto max-w-6xl px-5 sm:px-6">
         <SectionHeading id="oracle-title" eyebrow="Try it" title="Try to be unpredictable.">
@@ -98,7 +98,7 @@ export function Oracle() {
             : "Tap left or right, as randomly as you can. Before every tap, a tiny model locks in a guess based on your last few moves. A coin flip would catch you 50% of the time. See where you land."}
         </SectionHeading>
 
-        <div role="group" aria-label="Game mode" className="mt-8 inline-flex rounded-full border border-white/15 bg-surface p-1">
+        <div role="group" aria-label="Game mode" className="mt-8 inline-flex rounded-full border border-ink/15 bg-surface p-1">
           {(
             [
               ["ghost", "Beat the Ghost"],
@@ -123,14 +123,14 @@ export function Oracle() {
           <GhostGame />
         ) : (
         <div className="mt-8 grid gap-5 lg:grid-cols-[1fr_1.1fr]">
-          <div className="flex flex-col rounded-3xl border border-white/8 bg-surface p-6 md:p-8">
+          <div className="flex flex-col rounded-3xl border border-ink/8 bg-surface p-6 md:p-8">
             <div role="group" aria-label="Left or right" onKeyDown={onPadKey} className="grid grid-cols-2 gap-3">
               {([0, 1] as Move[]).map((move) => (
                 <button
                   key={move}
                   type="button"
                   onClick={() => dispatch({ type: "press", move })}
-                  className="flex h-32 touch-manipulation select-none flex-col items-center justify-center gap-1 rounded-2xl border border-white/15 bg-background text-foreground transition-[transform,border-color] active:scale-[0.97] hover:border-cyan/60 sm:h-40"
+                  className="flex h-32 touch-manipulation select-none flex-col items-center justify-center gap-1 rounded-2xl border border-ink/15 bg-background text-foreground transition-[transform,border-color] active:scale-[0.97] hover:border-cyan/60 sm:h-40"
                 >
                   <span aria-hidden="true" className="text-4xl leading-none">
                     {moveArrow[move]}
@@ -143,7 +143,7 @@ export function Oracle() {
               Or tab onto a button, then use the arrow keys, or F and J.
             </p>
 
-            <div aria-live="polite" className="mt-6 min-h-16 rounded-2xl bg-white/[0.04] px-5 py-4">
+            <div aria-live="polite" className="mt-6 min-h-16 rounded-2xl bg-ink/[0.04] px-5 py-4">
               {state.last ? (
                 <p className="text-base">
                   You went{" "}
@@ -170,7 +170,7 @@ export function Oracle() {
                   <span
                     key={i}
                     className={`h-2.5 w-2.5 rounded-full ${
-                      hit === undefined ? "bg-white/8" : hit ? "bg-cyan" : "bg-white/30"
+                      hit === undefined ? "bg-ink/8" : hit ? "bg-cyan" : "bg-ink/30"
                     }`}
                   />
                 );
@@ -181,7 +181,7 @@ export function Oracle() {
             </p>
           </div>
 
-          <div className="flex flex-col rounded-3xl border border-white/8 bg-surface p-6 md:p-8">
+          <div className="flex flex-col rounded-3xl border border-ink/8 bg-surface p-6 md:p-8">
             <div className="flex items-end justify-between gap-4">
               <div>
                 <p className="text-sm font-semibold uppercase tracking-wider text-muted">
@@ -208,7 +208,7 @@ export function Oracle() {
                 : `${MIN_FOR_SCORE - total} more ${MIN_FOR_SCORE - total === 1 ? "move" : "moves"} before we show a score.`}
             </p>
 
-            <div className="mt-6 flex-1 rounded-2xl border border-white/5 bg-background/60 p-4">
+            <div className="mt-6 flex-1 rounded-2xl border border-ink/5 bg-background/60 p-4">
               <AccuracyChart hits={state.hits} label="Running share of your moves the model predicted, compared with the 50% chance line" />
               <div className="mt-2 flex justify-between text-xs text-muted">
                 <span>Your moves over time</span>
@@ -223,7 +223,7 @@ export function Oracle() {
               <button
                 type="button"
                 onClick={() => dispatch({ type: "reset" })}
-                className="rounded-full border border-white/20 px-4 py-2 text-sm font-medium hover:bg-white/5"
+                className="rounded-full border border-ink/20 px-4 py-2 text-sm font-medium hover:bg-ink/5"
               >
                 Start over
               </button>

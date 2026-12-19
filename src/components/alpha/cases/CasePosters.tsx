@@ -1,10 +1,10 @@
 import { casePosters } from "@/components/alpha/cases/posterProfiles";
 import type { CaseId } from "@/components/alpha/cases/stories";
 
-export function CasePosters({ id, accent = "var(--color-cyan)" }: { id: CaseId; accent?: string }) {
+export function CasePosters({ id, accent = "var(--cyan)" }: { id: CaseId; accent?: string }) {
   const c = casePosters[id];
   return (
-    <div className="mt-8 max-w-4xl rounded-3xl border border-white/8 bg-surface p-6 md:p-8">
+    <div className="mt-8 max-w-4xl rounded-3xl border border-ink/8 bg-surface p-6 md:p-8">
       <p className="text-sm font-semibold uppercase tracking-wider" style={{ color: accent }}>
         Who was posting
       </p>
@@ -14,7 +14,7 @@ export function CasePosters({ id, accent = "var(--color-cyan)" }: { id: CaseId; 
       <p className="mt-1 text-sm text-muted">{c.session}</p>
       <ul className="mt-6 grid gap-4 md:grid-cols-3">
         {c.posters.map((p) => (
-          <li key={p.who} className="rounded-2xl border border-white/8 p-4">
+          <li key={p.who} className="rounded-2xl border border-ink/8 p-4">
             <p className="font-semibold">{p.who}</p>
             <p className="mt-2 text-sm leading-relaxed text-muted">{p.detail}</p>
           </li>

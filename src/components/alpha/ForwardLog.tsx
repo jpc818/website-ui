@@ -42,7 +42,7 @@ export function ForwardLog() {
     <section
       id="forward"
       aria-labelledby="forward-title"
-      className="border-t border-white/8 py-20 md:py-28"
+      className="border-t border-ink/8 py-20 md:py-28"
     >
       <div className="mx-auto max-w-6xl px-5 sm:px-6">
         <SectionHeading
@@ -55,12 +55,12 @@ export function ForwardLog() {
           days later. That&apos;s the honest test, and it takes time.
         </SectionHeading>
 
-        <div className="mt-12 rounded-3xl border border-white/8 bg-surface p-6 md:p-8">
+        <div className="mt-12 rounded-3xl border border-ink/8 bg-surface p-6 md:p-8">
           <p className="text-sm font-semibold text-muted">
             As of {forwardLog.asOf}. The diary started {forwardLog.started}.
           </p>
           <div
-            className="mt-5 flex h-3 overflow-hidden rounded-full bg-white/10"
+            className="mt-5 flex h-3 overflow-hidden rounded-full bg-ink/10"
             role="img"
             aria-label={`${forwardLog.resolved} of ${forwardLog.recorded} predictions finished, ${forwardLog.open} still waiting`}
           >
@@ -79,7 +79,7 @@ export function ForwardLog() {
             </span>
           </p>
 
-          <ul className="mt-6 divide-y divide-white/8 border-t border-white/8">
+          <ul className="mt-6 divide-y divide-ink/8 border-t border-ink/8">
             {rows.map((row) => (
               <li
                 key={row.status}

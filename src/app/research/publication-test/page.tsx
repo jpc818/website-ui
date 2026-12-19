@@ -49,8 +49,8 @@ export default function PublicationTest() {
           </>
         }
       >
-        <div className="rounded-3xl border border-amber-400/30 bg-amber-400/[0.04] p-6 md:p-7">
-          <p className="font-mono text-sm font-semibold uppercase tracking-wider text-amber-400">Not started yet</p>
+        <div className="rounded-3xl border border-gold/30 bg-gold-wash/[0.04] p-6 md:p-7">
+          <p className="font-mono text-sm font-semibold uppercase tracking-wider text-gold">Not started yet</p>
           <p className="mt-2 text-base leading-relaxed text-foreground">
             The test starts on the first trading day after the launch of the{" "}
             <Link href="/scoreboard">public scoreboard</Link>, where its calls will appear. Until then, no calls are
@@ -139,7 +139,7 @@ export default function PublicationTest() {
           the code changes completely, so if the file you download matches the code below, it&apos;s the same document
           we published on {note.published}.
         </p>
-        <dl className="space-y-4 rounded-3xl border border-white/8 bg-surface p-6 md:p-7">
+        <dl className="space-y-4 rounded-3xl border border-ink/8 bg-surface p-6 md:p-7">
           {fingerprints.map((item) => (
             <div key={item.label}>
               <dt className="text-sm font-semibold text-foreground">{item.label}</dt>

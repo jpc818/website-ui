@@ -7,7 +7,7 @@ const MAX = 0.5;
 export function CrowdFlag({ linkToResearch = false }: { linkToResearch?: boolean }) {
   const { holdout, train, byVolatility, positions } = squeezeFlag;
   return (
-    <section id="flag" aria-labelledby="flag-title" className="border-t border-white/8 py-20 md:py-28">
+    <section id="flag" aria-labelledby="flag-title" className="border-t border-ink/8 py-20 md:py-28">
       <div className="mx-auto max-w-6xl px-5 sm:px-6">
         <p className="text-sm font-semibold uppercase tracking-wider text-cyan">One simple pattern</p>
         <h2
@@ -26,14 +26,14 @@ export function CrowdFlag({ linkToResearch = false }: { linkToResearch?: boolean
         </p>
 
         <div className="mt-10 grid gap-4 sm:grid-cols-2">
-          <div className="rounded-3xl border border-accent/30 bg-accent/5 p-6 md:p-8">
+          <div className="rounded-3xl border border-accent/30 bg-accent-wash/5 p-6 md:p-8">
             <p className="text-sm font-semibold text-muted">Crowd says &ldquo;going up&rdquo;</p>
             <p className="mt-2 font-mono text-6xl font-bold tabular-nums text-accent md:text-7xl">
               {pct(holdout.flagged)}
             </p>
             <p className="mt-2 text-base text-muted">dropped hard within three trading days</p>
           </div>
-          <div className="rounded-3xl border border-white/8 bg-surface p-6 md:p-8">
+          <div className="rounded-3xl border border-ink/8 bg-surface p-6 md:p-8">
             <p className="text-sm font-semibold text-muted">Everything else</p>
             <p className="mt-2 font-mono text-6xl font-bold tabular-nums text-foreground md:text-7xl">
               {pct(holdout.others)}
@@ -46,7 +46,7 @@ export function CrowdFlag({ linkToResearch = false }: { linkToResearch?: boolean
           That&apos;s a modest sample, so treat the gap as a pattern worth watching, not a law.
         </p>
 
-        <div className="mt-5 rounded-3xl border border-white/8 bg-surface p-6 md:p-8">
+        <div className="mt-5 rounded-3xl border border-ink/8 bg-surface p-6 md:p-8">
           <h3 className="font-[family-name:var(--font-heading)] text-xl font-bold md:text-2xl">
             It&apos;s not just the wild stocks.
           </h3>
@@ -69,11 +69,11 @@ export function CrowdFlag({ linkToResearch = false }: { linkToResearch?: boolean
                   </span>
                 </div>
                 <div className="mt-2 space-y-1.5" aria-hidden="true">
-                  <div className="h-2.5 rounded-full bg-white/8">
+                  <div className="h-2.5 rounded-full bg-ink/8">
                     <div className="h-full rounded-full bg-accent" style={{ width: `${(g.flagged / MAX) * 100}%` }} />
                   </div>
-                  <div className="h-2.5 rounded-full bg-white/8">
-                    <div className="h-full rounded-full bg-white/40" style={{ width: `${(g.others / MAX) * 100}%` }} />
+                  <div className="h-2.5 rounded-full bg-ink/8">
+                    <div className="h-full rounded-full bg-ink/40" style={{ width: `${(g.others / MAX) * 100}%` }} />
                   </div>
                 </div>
               </li>
@@ -85,7 +85,7 @@ export function CrowdFlag({ linkToResearch = false }: { linkToResearch?: boolean
               Crowd says &ldquo;going up&rdquo;
             </span>
             <span>
-              <span className="mr-1.5 inline-block h-2.5 w-2.5 rounded-full bg-white/40 align-middle" />
+              <span className="mr-1.5 inline-block h-2.5 w-2.5 rounded-full bg-ink/40 align-middle" />
               Everything else
             </span>
           </p>

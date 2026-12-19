@@ -9,7 +9,7 @@ export function LeadFinding() {
   const price = bigDrop.holdout.scores.price_market;
 
   return (
-    <section id="result" aria-labelledby="result-title" className="border-t border-white/8 py-20 md:py-28">
+    <section id="result" aria-labelledby="result-title" className="border-t border-ink/8 py-20 md:py-28">
       <div className="mx-auto max-w-6xl px-5 sm:px-6">
         <p className="text-sm font-semibold uppercase tracking-wider text-cyan">The result</p>
         <h2
@@ -28,14 +28,14 @@ export function LeadFinding() {
         </p>
 
         <div className="mt-10 grid gap-4 sm:grid-cols-2">
-          <div className="rounded-3xl border border-white/8 bg-surface p-6 md:p-8">
+          <div className="rounded-3xl border border-ink/8 bg-surface p-6 md:p-8">
             <p className="text-sm font-semibold text-muted">Using only the stock price</p>
             <p className="mt-2 font-mono text-6xl font-bold tabular-nums md:text-7xl">{pct(price.auc)}</p>
             <p className="mt-2 text-base text-muted">
               Almost as good. Most of the skill comes from spotting stocks that already swing a lot.
             </p>
           </div>
-          <div className="rounded-3xl border border-accent/30 bg-accent/5 p-6 md:p-8">
+          <div className="rounded-3xl border border-accent/30 bg-accent-wash/5 p-6 md:p-8">
             <p className="text-sm font-semibold text-muted">Adding news, insider trades, and online chatter</p>
             <p className="mt-2 font-mono text-6xl font-bold tabular-nums text-accent md:text-7xl">{pct(full.auc)}</p>
             <p className="mt-2 text-base text-muted">

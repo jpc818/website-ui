@@ -15,7 +15,7 @@ export function Thesis() {
   ];
 
   return (
-    <section id="thesis" className="border-t border-white/8 py-24">
+    <section id="thesis" className="border-t border-ink/8 py-24">
       <div className="mx-auto max-w-6xl px-6">
         <blockquote className="max-w-3xl font-[family-name:var(--font-heading)] text-2xl font-bold leading-snug tracking-tight md:text-4xl">
           &ldquo;We&apos;re bullish on data from wearable tech. The next great
@@ -32,7 +32,7 @@ export function Thesis() {
           {beliefs.map((belief) => (
             <div
               key={belief.title}
-              className="rounded-2xl border border-cyan/20 bg-cyan/5 p-8"
+              className="rounded-2xl border border-cyan/20 bg-cyan-wash/5 p-8"
             >
               <h3 className="font-[family-name:var(--font-heading)] text-lg font-semibold text-cyan">
                 {belief.title}

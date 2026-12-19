@@ -79,7 +79,7 @@ export default function Lab() {
               here is advice. The evidence itself is on the{" "}
               <a
                 href="/research"
-                className="text-foreground underline decoration-white/30 underline-offset-4 hover:decoration-foreground"
+                className="text-foreground underline decoration-ink/30 underline-offset-4 hover:decoration-foreground"
               >
                 research page
               </a>

@@ -338,8 +338,8 @@ function GhostIcon({ className }: { className?: string }) {
   return (
     <svg aria-hidden="true" viewBox="0 0 64 64" className={className}>
       <path d="M12 54 V30 a20 20 0 0 1 40 0 V54 l-6.7 -6 -6.6 6 -6.7 -6 -6.7 6 -6.6 -6 z" fill="currentColor" />
-      <circle cx="24.5" cy="30" r="4" fill="#090b0f" />
-      <circle cx="39.5" cy="30" r="4" fill="#090b0f" />
+      <circle cx="24.5" cy="30" r="4" fill="var(--ghost-eye, var(--background))" />
+      <circle cx="39.5" cy="30" r="4" fill="var(--ghost-eye, var(--background))" />
     </svg>
   );
 }
@@ -453,7 +453,7 @@ export function GhostGame() {
 
   return (
     <div className="mt-8 grid gap-5 lg:grid-cols-[1fr_1.1fr]">
-      <div className="rounded-3xl border border-white/8 bg-surface px-6 py-4 lg:col-span-2">
+      <div className="rounded-3xl border border-ink/8 bg-surface px-6 py-4 lg:col-span-2">
         <div className="flex items-baseline justify-between gap-4 text-sm">
           <p className="font-semibold">{progressLabel}</p>
           <p className="shrink-0 font-mono tabular-nums text-muted">
@@ -466,7 +466,7 @@ export function GhostGame() {
           aria-valuemin={0}
           aria-valuemax={VERDICT_AT}
           aria-valuenow={Math.min(total, VERDICT_AT)}
-          className="relative mt-2.5 h-2 rounded-full bg-white/10"
+          className="relative mt-2.5 h-2 rounded-full bg-ink/10"
         >
           <div
             className={`h-full rounded-full transition-[width] duration-300 ${total >= VERDICT_AT ? "bg-accent" : "bg-cyan"}`}
@@ -474,7 +474,7 @@ export function GhostGame() {
           />
           <span
             aria-hidden="true"
-            className="absolute top-1/2 h-3.5 w-0.5 -translate-y-1/2 rounded-full bg-white/40"
+            className="absolute top-1/2 h-3.5 w-0.5 -translate-y-1/2 rounded-full bg-ink/40"
             style={{ left: `${(MIN_FOR_METER / VERDICT_AT) * 100}%` }}
           />
         </div>
@@ -486,7 +486,7 @@ export function GhostGame() {
         </div>
       </div>
 
-      <div className="flex flex-col rounded-3xl border border-white/8 bg-surface p-6 md:p-8">
+      <div className="flex flex-col rounded-3xl border border-ink/8 bg-surface p-6 md:p-8">
         <div ref={boardRef} className="mx-auto w-full max-w-sm">
           <div
             role="group"
@@ -506,11 +506,11 @@ export function GhostGame() {
                       onClick={() => colourArmed() && dispatch({ type: "tap", cell, ms: null })}
                       style={{ backgroundColor: fill }}
                       className={`relative grid aspect-square touch-manipulation select-none place-items-center rounded-2xl border-2 transition-[transform,opacity] active:scale-[0.96] ${
-                        isPick ? "border-cyan" : name === "black" ? "border-white/50" : "border-white/15"
+                        isPick ? "border-cyan" : name === "black" ? "border-ink/50" : "border-ink/15"
                       } ${colourPicked && !isPick && !isGhost ? "opacity-30" : ""}`}
                     >
                       {isGhost && (
-                        <GhostIcon className="ghost-mark h-1/2 w-1/2 text-white drop-shadow-[0_0_6px_rgba(0,0,0,0.8)]" />
+                        <GhostIcon className="ghost-mark h-1/2 w-1/2 text-white drop-shadow-[0_0_6px_rgba(0,0,0,0.8)] [--ghost-eye:#090b0f]" />
                       )}
                       <span
                         className={`absolute inset-x-0 bottom-1.5 text-center text-sm font-semibold sm:bottom-2 ${
@@ -526,10 +526,10 @@ export function GhostGame() {
               // Nothing on the board gives the guess away. It only appears here, after you have tapped.
               const isGhost = revealing && last.guess === cell;
               const isTap = revealing && last.cell === cell;
-              let tone = "border-white/15 bg-background hover:border-cyan/50";
-              if (isTap && hitNow) tone = "border-cyan bg-cyan/25";
-              else if (isTap) tone = "border-white/60 bg-white/10";
-              else if (isGhost) tone = "border-amber-400/70 bg-amber-400/10";
+              let tone = "border-ink/15 bg-background hover:border-cyan/50";
+              if (isTap && hitNow) tone = "border-cyan bg-cyan-wash/25";
+              else if (isTap) tone = "border-ink/60 bg-ink/10";
+              else if (isGhost) tone = "border-gold/70 bg-gold-wash/10";
               return (
                 <button
                   key={cell}
@@ -541,12 +541,12 @@ export function GhostGame() {
                   {isGhost && (
                     <GhostIcon
                       key={state.round}
-                      className={`ghost-mark h-1/2 w-1/2 ${hitNow ? "text-cyan" : "text-amber-400/80"}`}
+                      className={`ghost-mark h-1/2 w-1/2 ${hitNow ? "text-cyan" : "text-gold/80"}`}
                     />
                   )}
                   {isTap && !hitNow && (
                     <span aria-hidden="true" className="absolute inset-0 grid place-items-center">
-                      <span className="h-4 w-4 rounded-full bg-white" />
+                      <span className="h-4 w-4 rounded-full bg-ink" />
                     </span>
                   )}
                 </button>
@@ -556,7 +556,7 @@ export function GhostGame() {
         </div>
 
         <div className="mt-4 flex items-center justify-center gap-2.5 text-sm text-muted">
-          <GhostIcon className={`h-6 w-6 ${revealing && !colour ? "text-white/25" : "text-cyan/80"}`} />
+          <GhostIcon className={`h-6 w-6 ${revealing && !colour ? "text-ink/25" : "text-cyan/80"}`} />
           <span>
             {colour
               ? colourPicked
@@ -571,7 +571,7 @@ export function GhostGame() {
           Tab onto the board, then press 1 to 9 if you like.
         </p>
 
-        <div aria-live="polite" className="mt-5 min-h-16 rounded-2xl bg-white/[0.04] px-5 py-4 text-base">
+        <div aria-live="polite" className="mt-5 min-h-16 rounded-2xl bg-ink/[0.04] px-5 py-4 text-base">
           {colour ? (
             colour.pick === null ? (
               <p className="text-muted">Final round: forget the game and just pick your favourite colour. Its guess is already sealed.</p>
@@ -595,7 +595,7 @@ export function GhostGame() {
                   {signals.map(({ key, label }) => (
                     <div key={key} role="listitem" className="grid grid-cols-[9rem_1fr_2.5rem] items-center gap-2 text-xs text-muted">
                       <span>{label}</span>
-                      <span className="h-1.5 overflow-hidden rounded-full bg-white/10">
+                      <span className="h-1.5 overflow-hidden rounded-full bg-ink/10">
                         <span className="block h-full rounded-full bg-cyan" style={{ width: pct(colour.why[key]) }} />
                       </span>
                       <span className="text-right font-mono tabular-nums">{pct(colour.why[key])}</span>
@@ -605,7 +605,7 @@ export function GhostGame() {
                 <button
                   type="button"
                   onClick={() => dispatch({ type: "backToGrid" })}
-                  className="mt-3 rounded-full border border-white/20 px-4 py-2 text-sm font-medium hover:bg-white/5"
+                  className="mt-3 rounded-full border border-ink/20 px-4 py-2 text-sm font-medium hover:bg-ink/5"
                 >
                   Back to the grid
                 </button>
@@ -636,7 +636,7 @@ export function GhostGame() {
             return (
               <span
                 key={i}
-                className={`h-2.5 w-2.5 rounded-full ${result === undefined ? "bg-white/8" : result ? "bg-cyan" : "bg-white/30"}`}
+                className={`h-2.5 w-2.5 rounded-full ${result === undefined ? "bg-ink/8" : result ? "bg-cyan" : "bg-ink/30"}`}
               />
             );
           })}
@@ -646,7 +646,7 @@ export function GhostGame() {
         </p>
       </div>
 
-      <div className="flex flex-col rounded-3xl border border-white/8 bg-surface p-6 md:p-8">
+      <div className="flex flex-col rounded-3xl border border-ink/8 bg-surface p-6 md:p-8">
         <div className="flex items-end justify-between gap-4">
           <div>
             <p className="text-sm font-semibold uppercase tracking-wider text-muted">You&apos;re this predictable</p>
@@ -680,7 +680,7 @@ export function GhostGame() {
           </p>
         )}
         {habits.length > 0 && (
-          <div className="mt-4 rounded-2xl border border-white/5 bg-background/60 p-4">
+          <div className="mt-4 rounded-2xl border border-ink/5 bg-background/60 p-4">
             <p className="text-sm font-semibold uppercase tracking-wider text-muted">What gave you away</p>
             <ul className="mt-2 space-y-2 text-sm leading-relaxed">
               {habits.map((habit) => (
@@ -694,7 +694,7 @@ export function GhostGame() {
               <button
                 type="button"
                 onClick={() => dispatch({ type: "colourRound" })}
-                className="mt-4 rounded-full border border-cyan/50 px-4 py-2 text-sm font-semibold text-cyan hover:bg-cyan/10"
+                className="mt-4 rounded-full border border-cyan/50 px-4 py-2 text-sm font-semibold text-cyan hover:bg-cyan-wash/10"
               >
                 {state.colourOffered ? "Replay the colour test" : "Final round: the colour test"}
               </button>
@@ -707,24 +707,24 @@ export function GhostGame() {
             {taps.map((count, i) => (
               <span
                 key={i}
-                className="aspect-square rounded-md border border-white/10 bg-background"
-                style={{ backgroundColor: count ? `rgba(34, 211, 238, ${0.2 + 0.7 * (count / Math.max(...taps))})` : undefined }}
+                className="aspect-square rounded-md border border-ink/10 bg-background"
+                style={{ backgroundColor: count ? `color-mix(in srgb, var(--cyan) ${Math.round(20 + 70 * (count / Math.max(...taps)))}%, transparent)` : undefined }}
               />
             ))}
           </div>
           <div className="grid grid-cols-2 gap-3 text-center">
-            <div className="rounded-2xl border border-white/5 bg-background/60 px-2 py-3">
+            <div className="rounded-2xl border border-ink/5 bg-background/60 px-2 py-3">
               <p className="font-mono text-2xl font-bold tabular-nums">{state.streak}</p>
               <p className="mt-1 text-xs text-muted">Ghost streak</p>
             </div>
-            <div className="rounded-2xl border border-white/5 bg-background/60 px-2 py-3">
+            <div className="rounded-2xl border border-ink/5 bg-background/60 px-2 py-3">
               <p className="font-mono text-2xl font-bold tabular-nums">{state.bestStreak}</p>
               <p className="mt-1 text-xs text-muted">Best streak</p>
             </div>
           </div>
         </div>
 
-        <div className="mt-4 flex-1 rounded-2xl border border-white/5 bg-background/60 p-4">
+        <div className="mt-4 flex-1 rounded-2xl border border-ink/5 bg-background/60 p-4">
           <AccuracyChart
             hits={state.hits}
             chance={CHANCE}
@@ -758,7 +758,7 @@ export function GhostGame() {
               lastTapRef.current = null;
               dispatch({ type: "reset" });
             }}
-            className="rounded-full border border-white/20 px-4 py-2.5 text-sm font-medium hover:bg-white/5"
+            className="rounded-full border border-ink/20 px-4 py-2.5 text-sm font-medium hover:bg-ink/5"
           >
             Start over
           </button>

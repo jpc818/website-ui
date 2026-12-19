@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Caveat, DM_Sans, IBM_Plex_Mono, Manrope } from "next/font/google";
 import Script from "next/script";
 import { CookieBanner } from "@/components/CookieBanner";
+import { ThemeClock } from "@/components/ThemeClock";
 import {
   activeGoogleAnalyticsId,
   activeGoogleSiteVerification,
@@ -10,6 +11,7 @@ import {
   siteUrl,
 } from "@/app/site";
 import { consentBootstrap } from "@/lib/consent";
+import { THEME_CHROME, themeBootstrap } from "@/lib/theme";
 import "./globals.css";
 
 const dmSans = DM_Sans({
@@ -68,8 +70,9 @@ export const metadata: Metadata = {
     : {}),
 };
 
+// The night values, for browsers without JavaScript. themeBootstrap and globals.css replace both per theme.
 export const viewport: Viewport = {
-  themeColor: "#090b0f",
+  themeColor: THEME_CHROME.night,
   colorScheme: "dark",
 };
 
@@ -82,7 +85,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${dmSans.variable} ${manrope.variable} ${caveat.variable} ${plexMono.variable} h-full antialiased`}
       suppressHydrationWarning
     >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeBootstrap() }} />
+      </head>
       <body className="min-h-full flex flex-col">
+        <ThemeClock />
         {gaId ? <CookieBanner /> : null}
         {children}
       </body>

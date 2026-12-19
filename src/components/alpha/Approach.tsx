@@ -27,7 +27,7 @@ export function Approach() {
     <section
       id="approach"
       aria-labelledby="approach-title"
-      className="border-t border-white/8 py-20 md:py-28"
+      className="border-t border-ink/8 py-20 md:py-28"
     >
       <div className="mx-auto max-w-6xl px-5 sm:px-6">
         <SectionHeading
@@ -46,8 +46,8 @@ export function Approach() {
               key={lens.name}
               className={`rounded-3xl border p-7 md:p-8 ${
                 lens.ours
-                  ? "border-cyan/40 bg-gradient-to-b from-cyan/10 to-surface shadow-[0_0_60px_-20px] shadow-cyan/40"
-                  : "border-white/8 bg-surface"
+                  ? "border-cyan/40 bg-gradient-to-b from-cyan-wash/10 to-surface shadow-[0_0_60px_-20px] shadow-cyan/40"
+                  : "border-ink/8 bg-surface"
               }`}
             >
               <p

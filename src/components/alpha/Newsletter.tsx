@@ -36,7 +36,7 @@ export function Newsletter() {
     <section
       id="notes"
       aria-labelledby="notes-title"
-      className="border-t border-white/8 py-14 md:py-20"
+      className="border-t border-ink/8 py-14 md:py-20"
     >
       <div className="mx-auto grid max-w-6xl items-center gap-8 px-5 sm:px-6 lg:grid-cols-[1fr_1fr] lg:gap-16">
         <div>
@@ -54,7 +54,7 @@ export function Newsletter() {
 
         <div>
           {status === "joined" ? (
-            <div role="status" className="rounded-2xl border border-cyan/40 bg-cyan/10 px-6 py-5">
+            <div role="status" className="rounded-2xl border border-cyan/40 bg-cyan-wash/10 px-6 py-5">
               <p className="text-lg font-semibold text-cyan">You&apos;re subscribed.</p>
               <p className="mt-1 text-base text-muted">Thanks. We&apos;ll write when there&apos;s something worth reading.</p>
             </div>
@@ -78,7 +78,7 @@ export function Newsletter() {
                 placeholder="you@company.com"
                 aria-invalid={status === "error" || undefined}
                 aria-describedby={status === "error" ? "notes-email-error" : undefined}
-                className="h-12 min-w-0 flex-1 rounded-full border border-white/20 bg-background px-5 text-base placeholder:text-muted/70 focus:border-accent/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent aria-invalid:border-red-400"
+                className="h-12 min-w-0 flex-1 rounded-full border border-ink/20 bg-background px-5 text-base placeholder:text-faint focus:border-accent/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent aria-invalid:border-danger"
               />
               <input
                 name="website"
@@ -91,13 +91,13 @@ export function Newsletter() {
               <button
                 type="submit"
                 disabled={status === "sending"}
-                className="h-12 rounded-full border border-white/25 px-7 text-base font-semibold transition-colors hover:bg-white/5 disabled:opacity-60"
+                className="h-12 rounded-full border border-ink/25 px-7 text-base font-semibold transition-colors hover:bg-ink/5 disabled:opacity-60"
               >
                 {status === "sending" ? "Sending…" : "Send me the notes"}
               </button>
             </form>
           )}
-          <p id="notes-email-error" role="alert" className="mt-3 min-h-5 text-sm text-red-400">
+          <p id="notes-email-error" role="alert" className="mt-3 min-h-5 text-sm text-danger">
             {status === "error" ? error : ""}
           </p>
           {status !== "joined" && (

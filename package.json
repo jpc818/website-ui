@@ -7,6 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
+    "test": "node --test \"src/**/*.test.mjs\"",
     "deploy": "next build && wrangler deploy",
     "preview": "next build && wrangler d1 migrations apply jarg-ai-waitlist --local && wrangler dev",
     "db:migrate": "wrangler d1 migrations apply jarg-ai-waitlist --remote",

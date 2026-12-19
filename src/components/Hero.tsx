@@ -7,7 +7,7 @@ export function Hero() {
       <div className="pointer-events-none absolute inset-0 scan-line" />
 
       <div className="relative mx-auto max-w-6xl px-6">
-        <div className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-surface px-4 py-1.5 text-sm text-muted">
+        <div className="inline-flex items-center gap-2 rounded-full border border-ink/10 bg-surface px-4 py-1.5 text-sm text-muted">
           <span className="h-2 w-2 rounded-full bg-cyan animate-pulse" />
           Bullish on wearable data
         </div>
@@ -34,7 +34,7 @@ export function Hero() {
           </a>
           <a
             href="#thesis"
-            className="inline-flex h-12 items-center justify-center rounded-full border border-white/15 px-8 text-sm font-medium transition-colors hover:bg-surface"
+            className="inline-flex h-12 items-center justify-center rounded-full border border-ink/15 px-8 text-sm font-medium transition-colors hover:bg-surface"
           >
             Read our thesis
           </a>
@@ -48,7 +48,7 @@ export function Hero() {
           ].map((stat) => (
             <div
               key={stat.label}
-              className="rounded-2xl border border-white/8 bg-surface/60 p-6 backdrop-blur-sm"
+              className="rounded-2xl border border-ink/8 bg-surface/60 p-6 backdrop-blur-sm"
             >
               <div className="font-[family-name:var(--font-heading)] text-2xl font-bold text-accent">
                 {stat.value}

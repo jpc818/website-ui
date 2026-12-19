@@ -1,8 +1,8 @@
 export function CTA() {
   return (
-    <section id="contact" className="border-t border-white/8 py-24">
+    <section id="contact" className="border-t border-ink/8 py-24">
       <div className="mx-auto max-w-6xl px-6">
-        <div className="relative overflow-hidden rounded-3xl border border-white/8 bg-surface p-12 md:p-16">
+        <div className="relative overflow-hidden rounded-3xl border border-ink/8 bg-surface p-12 md:p-16">
           <div className="pointer-events-none absolute -right-20 -top-20 h-64 w-64 glow-orb" />
           <div className="relative max-w-xl">
             <h2 className="font-[family-name:var(--font-heading)] text-3xl font-bold tracking-tight md:text-4xl">
@@ -17,7 +17,7 @@ export function CTA() {
               <input
                 type="email"
                 placeholder="you@company.com"
-                className="h-12 flex-1 rounded-full border border-white/15 bg-background px-5 text-sm outline-none placeholder:text-muted focus:border-accent/50"
+                className="h-12 flex-1 rounded-full border border-ink/15 bg-background px-5 text-sm outline-none placeholder:text-muted focus:border-accent/50"
               />
               <button
                 type="submit"

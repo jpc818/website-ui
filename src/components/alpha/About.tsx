@@ -84,11 +84,11 @@ export function About() {
             <img
               src={founder.photo.src}
               alt={founder.photo.alt}
-              className="aspect-square w-full rounded-3xl border border-white/10 object-cover"
+              className="aspect-square w-full rounded-3xl border border-ink/10 object-cover"
             />
           )}
           <figure>
-            <div className="rounded-3xl border border-black/10 bg-[#f5f5f4] px-4 pb-5 pt-6 shadow-[0_20px_60px_rgba(0,0,0,0.35)]">
+            <div className="rounded-3xl border border-black/10 bg-[#f5f5f4] px-4 pb-5 pt-6 shadow-[0_20px_60px_var(--shadow-soft)]">
               <FamilySketch />
               <figcaption className="mt-2 text-center font-mono text-xs text-black/55">My wife, our three boys, and me. Not to scale.</figcaption>
             </div>

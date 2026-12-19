@@ -37,7 +37,7 @@ const notes = [
 export function MethodNote() {
   const [bigDrop] = evalTargets;
   return (
-    <section id="method" aria-labelledby="method-title" className="border-t border-white/8 py-20 md:py-28">
+    <section id="method" aria-labelledby="method-title" className="border-t border-ink/8 py-20 md:py-28">
       <div className="mx-auto max-w-6xl px-5 sm:px-6">
         <SectionHeading id="method-title" eyebrow="Method" title="How the numbers were made.">
           The details, so you can judge the results for yourself and argue with them.
@@ -52,7 +52,7 @@ export function MethodNote() {
           ))}
         </dl>
 
-        <div className="mt-12 rounded-3xl border border-white/8 bg-surface p-6 md:p-8">
+        <div className="mt-12 rounded-3xl border border-ink/8 bg-surface p-6 md:p-8">
           <p className="text-sm font-semibold uppercase tracking-wider text-cyan">The five test rounds</p>
           <h3 className="mt-2 font-[family-name:var(--font-heading)] text-xl font-bold md:text-2xl">
             Hard drops: how many cases and drops in each round, and the score each version got
@@ -78,21 +78,21 @@ export function MethodNote() {
               <tbody>
                 {bigDrop.folds.map((fold) => (
                   <tr key={fold.fold}>
-                    <th scope="row" className="border-t border-white/8 py-3 pr-4 font-mono text-sm font-semibold tabular-nums">
+                    <th scope="row" className="border-t border-ink/8 py-3 pr-4 font-mono text-sm font-semibold tabular-nums">
                       {fold.fold}
                     </th>
-                    <td className="border-t border-white/8 py-3 pr-4 text-sm text-muted">{fold.window}</td>
-                    <td className="border-t border-white/8 py-3 pr-4 text-right font-mono text-sm tabular-nums">
+                    <td className="border-t border-ink/8 py-3 pr-4 text-sm text-muted">{fold.window}</td>
+                    <td className="border-t border-ink/8 py-3 pr-4 text-right font-mono text-sm tabular-nums">
                       {fold.n.toLocaleString("en-US")}
                     </td>
-                    <td className="border-t border-white/8 py-3 pr-4 text-right font-mono text-sm tabular-nums">
+                    <td className="border-t border-ink/8 py-3 pr-4 text-right font-mono text-sm tabular-nums">
                       {fold.positives.toLocaleString("en-US")}
                       <span className="text-muted"> ({pct(fold.baseRate)})</span>
                     </td>
                     {modelOrder.map((key) => (
                       <td
                         key={key}
-                        className="border-t border-white/8 py-3 pr-4 text-right font-mono text-sm tabular-nums last:pr-0"
+                        className="border-t border-ink/8 py-3 pr-4 text-right font-mono text-sm tabular-nums last:pr-0"
                       >
                         {fold.auc[key].toFixed(3)}
                       </td>

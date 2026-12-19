@@ -18,12 +18,12 @@ export function AccuracyChart({ hits, label, chance = 0.5 }: { hits: boolean[]; 
       aria-label={label}
       className="block h-32 w-full overflow-visible"
     >
-      <line x1="0" y1={H * (1 - chance)} x2={W} y2={H * (1 - chance)} stroke="rgba(179,186,197,0.45)" strokeDasharray="4 4" vectorEffect="non-scaling-stroke" />
+      <line x1="0" y1={H * (1 - chance)} x2={W} y2={H * (1 - chance)} stroke="var(--muted)" strokeOpacity="0.45" strokeDasharray="4 4" vectorEffect="non-scaling-stroke" />
       {points.length > 1 && (
         <polyline
           points={points.join(" ")}
           fill="none"
-          stroke="#22d3ee"
+          stroke="var(--cyan)"
           strokeWidth="2"
           strokeLinejoin="round"
           vectorEffect="non-scaling-stroke"

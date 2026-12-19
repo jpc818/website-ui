@@ -21,7 +21,7 @@ export function AlphaHeader() {
       >
         Skip to content
       </a>
-      <header className="fixed top-0 z-50 w-full border-b border-white/8 bg-background/95 md:bg-background/80 md:backdrop-blur-md">
+      <header className="fixed top-0 z-50 w-full border-b border-ink/8 bg-background/95 md:bg-background/80 md:backdrop-blur-md">
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-5 sm:px-6">
           <HomeLogoLink />
           <nav

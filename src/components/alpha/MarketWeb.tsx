@@ -206,7 +206,7 @@ function NetBackdrop({ layout }: { layout: Layout }) {
     >
       <defs>
         <pattern id={`${id}-dots`} width="2.2" height="2.2" patternUnits="userSpaceOnUse">
-          <circle cx="0.2" cy="0.2" r="0.2" fill="white" fillOpacity="0.07" />
+          <circle cx="0.2" cy="0.2" r="0.2" fill="var(--ink)" fillOpacity="0.07" />
         </pattern>
       </defs>
       <rect width={WEB_VIEW} height={WEB_VIEW} fill={`url(#${id}-dots)`} />
@@ -368,7 +368,7 @@ function NetGap({
             pathLength={1}
             className="web-surge"
             style={{ animationDelay: `${round(surgeAt)}s` }}
-            stroke="#e0fbff"
+            stroke="color-mix(in srgb, var(--cyan) 14%, var(--ink))"
             strokeWidth={1.5}
           />
           <line
@@ -496,7 +496,7 @@ export function MarketWeb() {
       id="web"
       aria-labelledby="web-title"
       data-live={live}
-      className="scroll-mt-16 border-t border-white/8 py-20 md:py-28"
+      className="scroll-mt-16 border-t border-ink/8 py-20 md:py-28"
     >
       <div className="mx-auto max-w-6xl px-5 sm:px-6">
         <SectionHeading id="web-title" eyebrow="The web" title="A lead-lag web.">
@@ -507,7 +507,7 @@ export function MarketWeb() {
 
         <div
           data-web-lit={lit}
-          className="relative mt-[34px] overflow-hidden rounded-[21px] border border-white/8 bg-surface p-[21px] sm:p-[34px]"
+          className="relative mt-[34px] overflow-hidden rounded-[21px] border border-ink/8 bg-surface p-[21px] sm:p-[34px]"
         >
           <div className="pointer-events-none absolute inset-0 [mask-image:radial-gradient(ellipse_at_center,black_42%,transparent_88%)]">
             <div className="h-full sm:hidden">
@@ -545,7 +545,7 @@ export function MarketWeb() {
                   const d = depth[n.id];
                   const activated = lit && d !== undefined && d > 0;
                   const tone = !lit
-                    ? "text-muted/70"
+                    ? "text-faint"
                     : isSelected
                       ? "text-accent"
                       : activated
@@ -587,16 +587,16 @@ export function MarketWeb() {
                         {isSelected && (
                           <span
                             aria-hidden="true"
-                            className="web-ping absolute inset-0 rounded-full border border-accent/50 bg-accent/15"
+                            className="web-ping absolute inset-0 rounded-full border border-accent/50 bg-accent-wash/15"
                           />
                         )}
                         <span
                           className={`block rounded-full transition-all duration-300 ${
                             isSelected
-                              ? "h-[21px] w-[21px] bg-accent shadow-[0_0_14px_5px_rgba(245,158,11,0.85)]"
+                              ? "h-[21px] w-[21px] bg-accent shadow-[0_0_14px_5px_color-mix(in_srgb,var(--accent)_85%,transparent)]"
                               : activated
-                                ? "h-[13px] w-[13px] bg-cyan shadow-[0_0_10px_3px_rgba(34,211,238,0.55)]"
-                                : "h-[13px] w-[13px] bg-white/18"
+                                ? "h-[13px] w-[13px] bg-cyan shadow-[0_0_10px_3px_color-mix(in_srgb,var(--cyan)_55%,transparent)]"
+                                : "h-[13px] w-[13px] bg-ink/18"
                           }`}
                         />
                       </span>
@@ -621,7 +621,7 @@ export function MarketWeb() {
           </p>
         </div>
 
-        <div className="relative mt-[21px] overflow-hidden rounded-[21px] border border-white/8 bg-surface p-[21px] md:p-[34px]">
+        <div className="relative mt-[21px] overflow-hidden rounded-[21px] border border-ink/8 bg-surface p-[21px] md:p-[34px]">
           <div className="pointer-events-none absolute inset-0 opacity-60 [mask-image:radial-gradient(ellipse_at_center,black_50%,transparent_90%)]">
             <div className="h-full sm:hidden">
               <NetBackdrop layout="narrow" />
@@ -665,7 +665,7 @@ export function MarketWeb() {
           node, not a trained neural network. The evidence is on the{" "}
           <a
             href="/research"
-            className="text-foreground underline decoration-white/30 underline-offset-4 hover:decoration-foreground"
+            className="text-foreground underline decoration-ink/30 underline-offset-4 hover:decoration-foreground"
           >
             research page
           </a>

@@ -8,7 +8,9 @@ import { WolfArt } from "@/components/alpha/cases/WolfArt";
 
 const arts = { call: GoldRushArt, exotic: BarometerArt, failed: WolfArt };
 
-export type StoryTheme = { panel: string; accent: string; chipBg: string; chipText: string };
+// The art panel keeps its own fixed night-scene colours (panel, accent, chips) in every site theme.
+// tone is the same hue as a theme token, for text and borders that sit on the page itself.
+export type StoryTheme = { panel: string; accent: string; tone: string; chipBg: string; chipText: string };
 
 export function StoryScroller({ id, theme }: { id: keyof typeof stories; theme: StoryTheme }) {
   const steps: StoryStep[] = stories[id].steps;
@@ -35,7 +37,7 @@ export function StoryScroller({ id, theme }: { id: keyof typeof stories; theme: 
       <div className="sticky top-16 z-0 -mx-5 h-[52svh] sm:-mx-6 lg:top-[max(6rem,calc(50vh-18rem))] lg:mx-0 lg:h-[min(calc(100vh-8rem),36rem)]">
         <div
           aria-hidden="true"
-          className="relative h-full overflow-hidden border-y border-white/8 lg:rounded-3xl lg:border"
+          className="relative h-full overflow-hidden border-y border-ink/8 lg:rounded-3xl lg:border"
           style={{ background: theme.panel }}
         >
           <Art step={active} steps={steps} />
@@ -79,12 +81,12 @@ export function StoryScroller({ id, theme }: { id: keyof typeof stories; theme: 
             className="flex min-h-[80svh] items-end pb-[6svh] lg:min-h-[80vh] lg:items-center lg:pb-0"
           >
             <div
-              className={`rounded-3xl border p-6 shadow-[0_20px_60px_rgba(0,0,0,0.55)] transition-colors duration-500 md:p-7 lg:shadow-none ${
-                i === active ? "bg-surface/95" : "border-white/8 bg-surface/90 lg:bg-surface/60"
+              className={`rounded-3xl border p-6 shadow-[0_20px_60px_var(--shadow-strong)] transition-colors duration-500 md:p-7 lg:shadow-none ${
+                i === active ? "bg-surface/95" : "border-ink/8 bg-surface/90 lg:bg-surface/60"
               }`}
-              style={i === active ? { borderColor: theme.accent } : undefined}
+              style={i === active ? { borderColor: theme.tone } : undefined}
             >
-              <p className="font-mono text-sm" style={{ color: theme.accent }}>
+              <p className="font-mono text-sm" style={{ color: theme.tone }}>
                 {String(i + 1).padStart(2, "0")} · {s.label}
               </p>
               <h3 className="mt-2 font-[family-name:var(--font-heading)] text-2xl font-bold leading-tight md:text-3xl">{s.title}</h3>

@@ -14,10 +14,11 @@ export function AlphaHero() {
       <Murmuration />
       <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-background" />
       <div className="pointer-events-none absolute -top-40 right-[-10%] h-[600px] w-[600px] glow-orb" />
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_70%_60%_at_25%_50%,rgba(9,11,15,0.85),rgba(9,11,15,0.35)_55%,transparent_80%)]" />
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_70%_60%_at_25%_50%,color-mix(in_srgb,var(--background)_85%,transparent),color-mix(in_srgb,var(--background)_35%,transparent)_55%,transparent_80%)]" />
 
-      <div className="relative mx-auto w-full max-w-6xl px-5 sm:px-6">
-        <div className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-surface px-4 py-2 text-sm font-medium text-foreground">
+      <div className="relative isolate mx-auto w-full max-w-6xl px-5 sm:px-6">
+        <div aria-hidden="true" className="hero-veil pointer-events-none absolute inset-0 -z-10 max-w-4xl" />
+        <div className="inline-flex items-center gap-2 rounded-full border border-ink/15 bg-surface px-4 py-2 text-sm font-medium text-foreground">
           <span className="h-2 w-2 rounded-full bg-accent animate-pulse" />
           Independent research · US equities
         </div>
@@ -43,7 +44,7 @@ export function AlphaHero() {
         </p>
 
         <div className="mt-10 grid max-w-3xl gap-3 sm:grid-cols-2">
-          <article className="flex flex-col rounded-3xl border border-white/15 bg-surface/80 p-5">
+          <article className="flex flex-col rounded-3xl border border-ink/15 bg-surface/80 p-5">
             <h2 className="text-sm font-semibold uppercase tracking-wider text-cyan">Public research</h2>
             <p className="mt-2 flex-1 text-sm leading-relaxed text-muted md:text-base">
               The results, how we got them, and a live diary of predictions written down before we knew the
@@ -51,7 +52,7 @@ export function AlphaHero() {
               too early to grade.{" "}
               <Link
                 href="/research#forward"
-                className="font-medium text-foreground underline decoration-white/30 underline-offset-4 hover:decoration-foreground"
+                className="font-medium text-foreground underline decoration-ink/30 underline-offset-4 hover:decoration-foreground"
               >
                 See the diary
               </Link>
@@ -63,7 +64,7 @@ export function AlphaHero() {
               Read the research
             </Link>
           </article>
-          <article className="flex flex-col rounded-3xl border border-white/15 bg-surface/80 p-5">
+          <article className="flex flex-col rounded-3xl border border-ink/15 bg-surface/80 p-5">
             <h2 className="text-sm font-semibold uppercase tracking-wider text-foreground">A private look</h2>
             <p className="mt-2 flex-1 text-sm leading-relaxed text-muted md:text-base">
               Some Charles Schwab customers have been invited to try an early version of the same research. If
@@ -71,7 +72,7 @@ export function AlphaHero() {
             </p>
             <Link
               href={betaPath}
-              className="mt-4 inline-flex h-11 w-full items-center justify-center rounded-full border border-white/20 px-6 text-sm font-medium transition-colors hover:bg-white/5"
+              className="mt-4 inline-flex h-11 w-full items-center justify-center rounded-full border border-ink/20 px-6 text-sm font-medium transition-colors hover:bg-ink/5"
             >
               {betaLabel}
             </Link>
@@ -86,8 +87,8 @@ export function AlphaHero() {
                 key={item}
                 className={`rounded-full border px-4 py-1.5 text-sm font-medium ${
                   last
-                    ? "border-cyan/50 bg-cyan/10 text-cyan"
-                    : "border-white/15 bg-surface/80 text-muted line-through decoration-white/40"
+                    ? "border-cyan/50 bg-cyan-wash/10 text-cyan"
+                    : "border-ink/15 bg-surface/80 text-muted line-through decoration-ink/40"
                 }`}
               >
                 {item}
@@ -97,7 +98,7 @@ export function AlphaHero() {
         </ul>
       </div>
 
-      <p className="mx-auto mt-8 w-full max-w-6xl px-5 text-sm leading-relaxed text-muted sm:px-6 xl:pointer-events-none xl:absolute xl:right-8 xl:bottom-6 xl:mt-0 xl:w-auto xl:max-w-xs xl:px-0 xl:text-right">
+      <p className="hero-veil relative mx-auto mt-8 w-full max-w-6xl px-5 text-sm leading-relaxed text-muted sm:px-6 xl:pointer-events-none xl:absolute xl:right-8 xl:bottom-6 xl:mt-0 xl:w-auto xl:max-w-xs xl:px-0 xl:text-right">
         <span className="font-semibold text-foreground">Live simulation.</span>{" "}
         Each bird copies the birds next to it. A few{" "}
         <span className="text-accent">orange leaders</span> end up steering

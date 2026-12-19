@@ -82,7 +82,7 @@ export default function WhatDidntWork() {
           </li>
         </ul>
 
-        <div className="rounded-3xl border border-white/8 bg-surface p-6 md:p-8">
+        <div className="rounded-3xl border border-ink/8 bg-surface p-6 md:p-8">
           <div className="overflow-x-auto">
             <table className="w-full min-w-[40rem] border-separate border-spacing-0 text-left">
               <caption className="sr-only">
@@ -100,14 +100,14 @@ export default function WhatDidntWork() {
                   <tr key={row.idea}>
                     <th
                       scope="row"
-                      className="border-t border-white/8 py-3 pr-4 text-sm font-semibold leading-relaxed text-foreground"
+                      className="border-t border-ink/8 py-3 pr-4 text-sm font-semibold leading-relaxed text-foreground"
                     >
                       {row.idea}
                     </th>
-                    <td className="border-t border-white/8 py-3 pr-4 text-right align-top font-mono text-sm whitespace-nowrap tabular-nums text-foreground">
+                    <td className="border-t border-ink/8 py-3 pr-4 text-right align-top font-mono text-sm whitespace-nowrap tabular-nums text-foreground">
                       {row.walkForward}
                     </td>
-                    <td className="border-t border-white/8 py-3 text-right align-top font-mono text-sm whitespace-nowrap tabular-nums text-foreground">
+                    <td className="border-t border-ink/8 py-3 text-right align-top font-mono text-sm whitespace-nowrap tabular-nums text-foreground">
                       {row.holdout}
                     </td>
                   </tr>

@@ -6,7 +6,7 @@ import { HomeLogoLink } from "@/components/alpha/HomeLogoLink";
 export function LegalPage({ title, updated, children }: { title: string; updated: string; children: ReactNode }) {
   return (
     <>
-      <header className="border-b border-white/8">
+      <header className="border-b border-ink/8">
         <div className="mx-auto flex h-16 max-w-3xl items-center justify-between px-5 sm:px-6">
           <HomeLogoLink />
           <Link href="/" className="text-sm font-medium text-muted hover:text-foreground">

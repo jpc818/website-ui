@@ -18,11 +18,11 @@ const H = 280;
 // two long books and the table carries all three.
 const plotted: BookKey[] = ["long_crash_filter", "long_q80"];
 const colors: Record<BookKey, string> = {
-  long_crash_filter: "#22d3ee",
-  long_q80: "#f59e0b",
-  short_crash: "#a78bfa",
+  long_crash_filter: "var(--cyan)",
+  long_q80: "var(--accent)",
+  short_crash: "var(--violet)",
 };
-const SPY = "rgba(179,186,197,0.8)";
+const SPY = "color-mix(in srgb, var(--muted) 80%, transparent)";
 
 const books: Record<BookKey, { name: string; detail: string }> = {
   long_crash_filter: {
@@ -79,7 +79,7 @@ export function InvestmentTool() {
   const groupId = useId();
 
   return (
-    <section id="tool" aria-labelledby="tool-title" className="border-t border-white/8 py-20 md:py-28">
+    <section id="tool" aria-labelledby="tool-title" className="border-t border-ink/8 py-20 md:py-28">
       <div className="mx-auto max-w-6xl px-5 sm:px-6">
         <SectionHeading id="tool-title" eyebrow="Practice portfolios" title="Does it make money? Here's a fair test, and a cheating one.">
           We pretended to trade on the model&apos;s picks for {scenario.tradingDays} trading days, from January 2025
@@ -90,7 +90,7 @@ export function InvestmentTool() {
         <div
           role="group"
           aria-labelledby={`${groupId}-label`}
-          className="mt-10 inline-flex rounded-full border border-white/15 bg-surface p-1"
+          className="mt-10 inline-flex rounded-full border border-ink/15 bg-surface p-1"
         >
           <span id={`${groupId}-label`} className="sr-only">
             Choose a fair test or a cheating one
@@ -110,9 +110,9 @@ export function InvestmentTool() {
           ))}
         </div>
 
-        <div className="mt-6 rounded-3xl border border-white/8 bg-surface p-6 md:p-8">
+        <div className="mt-6 rounded-3xl border border-ink/8 bg-surface p-6 md:p-8">
           <p aria-live="polite" className="max-w-3xl text-base leading-relaxed text-muted">
-            <span className={`font-semibold ${scenario.outOfSample ? "text-cyan" : "text-amber-400"}`}>
+            <span className={`font-semibold ${scenario.outOfSample ? "text-cyan" : "text-gold"}`}>
               {settings[active].label}.
             </span>{" "}
             {settings[active].detail}
@@ -150,7 +150,8 @@ export function InvestmentTool() {
                   x2={W}
                   y1={y(v)}
                   y2={y(v)}
-                  stroke={v === 0 ? "rgba(179,186,197,0.5)" : "rgba(255,255,255,0.07)"}
+                  stroke={v === 0 ? "var(--muted)" : "var(--ink)"}
+                  strokeOpacity={v === 0 ? 0.5 : 0.07}
                   vectorEffect="non-scaling-stroke"
                 />
               ))}
@@ -218,7 +219,7 @@ export function InvestmentTool() {
                   const s = scenario.books[book];
                   return (
                     <tr key={book}>
-                      <th scope="row" className="border-t border-white/8 py-4 pr-4 align-top">
+                      <th scope="row" className="border-t border-ink/8 py-4 pr-4 align-top">
                         <span className="flex items-center gap-2 text-base font-semibold">
                           <span
                             aria-hidden="true"
@@ -231,27 +232,27 @@ export function InvestmentTool() {
                           {books[book].detail}
                         </span>
                       </th>
-                      <td className="border-t border-white/8 py-4 pr-4 text-right align-top font-mono tabular-nums">
+                      <td className="border-t border-ink/8 py-4 pr-4 text-right align-top font-mono tabular-nums">
                         {s.trades}
                       </td>
-                      <td className="border-t border-white/8 py-4 pr-4 text-right align-top">
+                      <td className="border-t border-ink/8 py-4 pr-4 text-right align-top">
                         <span className="font-mono text-lg font-semibold tabular-nums">
                           {signedPct(s.totalReturnPct, 1)}
                         </span>
                       </td>
-                      <td className="border-t border-white/8 py-4 pr-4 text-right align-top font-mono tabular-nums">
+                      <td className="border-t border-ink/8 py-4 pr-4 text-right align-top font-mono tabular-nums">
                         {rate(s.beatSpyRate)}
                       </td>
-                      <td className="border-t border-white/8 py-4 align-top">
+                      <td className="border-t border-ink/8 py-4 align-top">
                         <span className="relative mt-1 block h-2.5 w-full min-w-[9rem]" aria-hidden="true">
-                          <span className="absolute inset-0 rounded-full bg-white/8" />
-                          <span className="absolute -top-1 bottom-[-4px] w-px bg-white/40" style={{ left: "50%" }} />
+                          <span className="absolute inset-0 rounded-full bg-ink/8" />
+                          <span className="absolute -top-1 bottom-[-4px] w-px bg-ink/40" style={{ left: "50%" }} />
                           <span
                             className="absolute inset-y-0 rounded-full"
                             style={{
                               left: at(s.ciPct[0]),
                               width: `${((s.ciPct[1] - s.ciPct[0]) / (CI * 2)) * 100}%`,
-                              background: `${colors[book]}80`,
+                              background: `color-mix(in srgb, ${colors[book]} 50%, transparent)`,
                             }}
                           />
                           <span
@@ -283,8 +284,8 @@ export function InvestmentTool() {
           </div>
         </div>
 
-        <div className="mt-8 rounded-3xl border border-amber-400/30 bg-amber-400/[0.04] p-6 md:p-9">
-          <p className="font-mono text-sm font-semibold uppercase tracking-wider text-amber-400">
+        <div className="mt-8 rounded-3xl border border-gold/30 bg-gold-wash/[0.04] p-6 md:p-9">
+          <p className="font-mono text-sm font-semibold uppercase tracking-wider text-gold">
             Read this before you read the numbers
           </p>
           <h3 className="mt-3 font-[family-name:var(--font-heading)] text-2xl font-bold md:text-3xl">

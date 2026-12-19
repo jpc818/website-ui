@@ -44,10 +44,10 @@ export function Access() {
     <section
       id="access"
       aria-labelledby="access-title"
-      className="border-t border-white/8 py-20 md:py-28"
+      className="border-t border-ink/8 py-20 md:py-28"
     >
       <div className="mx-auto max-w-6xl px-5 sm:px-6">
-        <div className="relative overflow-hidden rounded-3xl border border-white/10 bg-surface p-7 sm:p-10 md:p-16">
+        <div className="relative overflow-hidden rounded-3xl border border-ink/10 bg-surface p-7 sm:p-10 md:p-16">
           <div className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 glow-orb" />
           <div className="pointer-events-none absolute -bottom-24 -left-24 h-72 w-72 glow-orb-cyan" />
           <div className="relative max-w-xl">
@@ -67,7 +67,7 @@ export function Access() {
             {status === "joined" ? (
               <div
                 role="status"
-                className="mt-8 rounded-2xl border border-cyan/40 bg-cyan/10 px-6 py-5"
+                className="mt-8 rounded-2xl border border-cyan/40 bg-cyan-wash/10 px-6 py-5"
               >
                 <p className="text-lg font-semibold text-cyan">You&apos;re on the list.</p>
                 <p className="mt-1 text-base text-muted">
@@ -92,7 +92,7 @@ export function Access() {
                   maxLength={254}
                   autoComplete="email"
                   placeholder="you@company.com"
-                  className="h-12 min-w-0 flex-1 rounded-full border border-white/20 bg-background px-5 text-base outline-none placeholder:text-muted/70 focus:border-accent/60"
+                  className="h-12 min-w-0 flex-1 rounded-full border border-ink/20 bg-background px-5 text-base outline-none placeholder:text-faint focus:border-accent/60"
                 />
                 <input
                   name="website"
@@ -112,7 +112,7 @@ export function Access() {
               </form>
             )}
 
-            <p role="alert" className="mt-4 min-h-6 text-sm text-red-400">
+            <p role="alert" className="mt-4 min-h-6 text-sm text-danger">
               {status === "error" ? error : ""}
             </p>
             {status !== "joined" && (

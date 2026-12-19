@@ -4,10 +4,10 @@ import { caseIndex, type CaseId } from "@/components/alpha/cases/stories";
 
 // Class names are written out in full so Tailwind can find them at build time.
 const tone: Record<CaseId, { ring: string; text: string; glow: string }> = {
-  put: { ring: "hover:border-orange-500/60", text: "text-orange-400", glow: "from-orange-500/15" },
-  call: { ring: "hover:border-amber-300/60", text: "text-amber-300", glow: "from-amber-400/15" },
-  exotic: { ring: "hover:border-teal-300/60", text: "text-teal-300", glow: "from-teal-400/15" },
-  failed: { ring: "hover:border-indigo-300/60", text: "text-indigo-300", glow: "from-indigo-400/15" },
+  put: { ring: "hover:border-flare-fill/60", text: "text-flare", glow: "from-flare-fill/15" },
+  call: { ring: "hover:border-gold/60", text: "text-gold", glow: "from-gold-wash/15" },
+  exotic: { ring: "hover:border-teal/60", text: "text-teal", glow: "from-teal-wash/15" },
+  failed: { ring: "hover:border-lilac/60", text: "text-lilac", glow: "from-indigo/15" },
 };
 
 export function CaseNav({ current, heading = "h3" }: { current?: CaseId; heading?: "h2" | "h3" }) {
@@ -23,7 +23,7 @@ export function CaseNav({ current, heading = "h3" }: { current?: CaseId; heading
               href={c.href}
               aria-current={here ? "page" : undefined}
               className={`group flex h-full flex-col rounded-3xl border bg-gradient-to-b to-transparent p-6 transition-colors ${t.glow} ${
-                here ? "border-white/30" : `border-white/8 ${t.ring}`
+                here ? "border-ink/30" : `border-ink/8 ${t.ring}`
               }`}
             >
               <p className={`font-mono text-sm ${t.text}`}>
@@ -32,12 +32,12 @@ export function CaseNav({ current, heading = "h3" }: { current?: CaseId; heading
               <p className="mt-3 text-sm leading-relaxed text-foreground">{c.rate}</p>
               <Heading className="mt-3 text-balance font-[family-name:var(--font-heading)] text-xl font-bold leading-tight">{c.title}</Heading>
               <p className="mt-2 text-sm leading-relaxed text-muted">{c.tagline}</p>
-              <div className="mt-4 flex-1 border-t border-white/8 pt-4">
+              <div className="mt-4 flex-1 border-t border-ink/8 pt-4">
                 <p className="text-sm font-semibold">
                   {casePosters[c.id].stock} ({casePosters[c.id].ticker}) · {casePosters[c.id].month}
                 </p>
                 <p className="mt-1 text-sm leading-relaxed text-foreground">
-                  <span className="mr-1.5 inline-block rounded-full bg-white/10 px-2 py-0.5 text-xs font-semibold text-foreground">
+                  <span className="mr-1.5 inline-block rounded-full bg-ink/10 px-2 py-0.5 text-xs font-semibold text-foreground">
                     {c.mark}
                   </span>
                   {c.result}

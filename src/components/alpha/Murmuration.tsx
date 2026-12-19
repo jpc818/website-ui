@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { THEME_ATTRIBUTE } from "@/lib/theme";
 
 const VIEW_RADIUS = 34;
 const SEPARATION_RADIUS = 13;
@@ -40,6 +41,23 @@ export function Murmuration() {
     const leaders = LEADERS.map(() => ({ x: 0, y: 0 }));
     const pointer = { x: 0, y: 0, active: false };
     let clock = 0;
+
+    // Colours come from the theme tokens, as "r, g, b" so each use can set its own alpha.
+    const palette = { background: "9, 11, 15", flock: "179, 186, 197", near: "34, 211, 238", leader: "245, 158, 11" };
+    const readPalette = () => {
+      const styles = getComputedStyle(document.documentElement);
+      const channels = (token: string, fallback: string) => {
+        // Canvas reads any opaque CSS colour back as #rrggbb.
+        ctx.fillStyle = `rgb(${fallback})`;
+        ctx.fillStyle = styles.getPropertyValue(token).trim();
+        const hex = /^#([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})$/i.exec(String(ctx.fillStyle));
+        return hex ? hex.slice(1).map((pair) => parseInt(pair, 16)).join(", ") : fallback;
+      };
+      palette.background = channels("--background", palette.background);
+      palette.flock = channels("--muted", palette.flock);
+      palette.near = channels("--cyan", palette.near);
+      palette.leader = channels("--accent", palette.leader);
+    };
 
     const seed = () => {
       const area = width * height;
@@ -160,7 +178,7 @@ export function Murmuration() {
 
     const render = (trails: boolean) => {
       if (trails) {
-        ctx.fillStyle = "rgba(9, 11, 15, 0.3)";
+        ctx.fillStyle = `rgba(${palette.background}, 0.3)`;
         ctx.fillRect(0, 0, width, height);
       } else {
         ctx.clearRect(0, 0, width, height);
@@ -174,7 +192,7 @@ export function Murmuration() {
         near[i] = Math.abs(leader.x - x[i]) + Math.abs(leader.y - y[i]) < 120 ? 1 : 0;
       }
       for (const tint of [0, 1]) {
-        ctx.strokeStyle = tint ? "rgba(34, 211, 238, 0.85)" : "rgba(205, 212, 222, 0.55)";
+        ctx.strokeStyle = tint ? `rgba(${palette.near}, 0.85)` : `rgba(${palette.flock}, 0.63)`;
         ctx.beginPath();
         for (let i = 0; i < count; i++) {
           if (near[i] !== tint) continue;
@@ -186,13 +204,13 @@ export function Murmuration() {
 
       for (const leader of leaders) {
         const glow = ctx.createRadialGradient(leader.x, leader.y, 0, leader.x, leader.y, 26);
-        glow.addColorStop(0, "rgba(245, 158, 11, 0.55)");
-        glow.addColorStop(1, "rgba(245, 158, 11, 0)");
+        glow.addColorStop(0, `rgba(${palette.leader}, 0.55)`);
+        glow.addColorStop(1, `rgba(${palette.leader}, 0)`);
         ctx.fillStyle = glow;
         ctx.beginPath();
         ctx.arc(leader.x, leader.y, 26, 0, Math.PI * 2);
         ctx.fill();
-        ctx.fillStyle = "#f59e0b";
+        ctx.fillStyle = `rgb(${palette.leader})`;
         ctx.beginPath();
         ctx.arc(leader.x, leader.y, 3, 0, Math.PI * 2);
         ctx.fill();
@@ -254,6 +272,12 @@ export function Murmuration() {
 
     const sizeObserver = new ResizeObserver(resize);
     sizeObserver.observe(canvas);
+    // The trails are painted in the old background colour, so a theme change starts from a clean canvas.
+    const themeObserver = new MutationObserver(() => {
+      readPalette();
+      render(false);
+    });
+    themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: [THEME_ATTRIBUTE] });
     const screenObserver = new IntersectionObserver(([entry]) => {
       visible = entry.isIntersecting;
       sync();
@@ -266,6 +290,7 @@ export function Murmuration() {
     window.addEventListener("pointercancel", onPointerEnd, { passive: true });
     document.documentElement.addEventListener("pointerleave", onPointerEnd);
 
+    readPalette();
     resize();
     sync();
 
@@ -273,6 +298,7 @@ export function Murmuration() {
       running = false;
       cancelAnimationFrame(frame);
       sizeObserver.disconnect();
+      themeObserver.disconnect();
       screenObserver.disconnect();
       document.removeEventListener("visibilitychange", sync);
       window.removeEventListener("pointermove", onPointer);

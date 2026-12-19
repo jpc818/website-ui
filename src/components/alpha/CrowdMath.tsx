@@ -35,7 +35,7 @@ function Cascade() {
   return (
     <svg width="280" height="180" viewBox="0 0 280 180" role="img" aria-label="Animation of one person acting, then a few copying, then a whole crowd following" className="block h-full max-h-full w-full">
       {bystanders.map(([x, y]) => (
-        <circle key={`b${x}-${y}`} cx={x} cy={y} r="3.5" fill="rgba(179,186,197,0.35)" />
+        <circle key={`b${x}-${y}`} cx={x} cy={y} r="3.5" fill="var(--muted)" fillOpacity="0.35" />
       ))}
       {cascadeDepths.map((depth) => (
         <g
@@ -53,7 +53,7 @@ function Cascade() {
                 y1={parent.y}
                 x2={node.x}
                 y2={node.y}
-                stroke="#22d3ee"
+                stroke="var(--cyan)"
                 strokeWidth="1.2"
               />
             );
@@ -65,13 +65,13 @@ function Cascade() {
                 cx={node.x}
                 cy={node.y}
                 r={depth === 0 ? 8 : 5}
-                fill={depth === 0 ? "#f59e0b" : "#22d3ee"}
+                fill={depth === 0 ? "var(--accent)" : "var(--cyan)"}
               />
             ) : null,
           )}
         </g>
       ))}
-      <text x="24" y="114" textAnchor="middle" fontSize="10" fill="#f59e0b" fontWeight="600">
+      <text x="24" y="114" textAnchor="middle" fontSize="10" fill="var(--accent)" fontWeight="600">
         first
       </text>
     </svg>
@@ -113,17 +113,17 @@ function LeadLag() {
       </defs>
       <g clipPath="url(#leadlag-clip)">
         <g className="leadlag-track">
-          <path d={seriesPath(LEADER_Y, 0)} fill="none" stroke="#f59e0b" strokeWidth="2" />
-          <path d={seriesPath(FOLLOWER_Y, LAG)} fill="none" stroke="#22d3ee" strokeWidth="2" />
+          <path d={seriesPath(LEADER_Y, 0)} fill="none" stroke="var(--accent)" strokeWidth="2" />
+          <path d={seriesPath(FOLLOWER_Y, LAG)} fill="none" stroke="var(--cyan)" strokeWidth="2" />
           {[0, TILE].map((offset) => {
             const x1 = peakX + offset;
             const x2 = x1 + LAG;
             return (
               <g key={offset}>
-                <circle cx={x1} cy={leaderPeak} r="4" fill="#f59e0b" />
-                <circle cx={x2} cy={followerPeak} r="4" fill="#22d3ee" />
-                <line x1={x1} y1={leaderPeak} x2={x2} y2={followerPeak} stroke="#f4f4f5" strokeWidth="1" strokeDasharray="3 3" />
-                <text x={(x1 + x2) / 2 + 8} y={(leaderPeak + followerPeak) / 2} fontSize="12" fill="#f4f4f5" fontWeight="600">
+                <circle cx={x1} cy={leaderPeak} r="4" fill="var(--accent)" />
+                <circle cx={x2} cy={followerPeak} r="4" fill="var(--cyan)" />
+                <line x1={x1} y1={leaderPeak} x2={x2} y2={followerPeak} stroke="var(--foreground)" strokeWidth="1" strokeDasharray="3 3" />
+                <text x={(x1 + x2) / 2 + 8} y={(leaderPeak + followerPeak) / 2} fontSize="12" fill="var(--foreground)" fontWeight="600">
                   Δt
                 </text>
               </g>
@@ -131,12 +131,12 @@ function LeadLag() {
           })}
         </g>
       </g>
-      <rect x="4" y="4" width="56" height="18" rx="9" fill="#11151c" />
-      <text x="32" y="17" textAnchor="middle" fontSize="11" fill="#f59e0b" fontWeight="600">
+      <rect x="4" y="4" width="56" height="18" rx="9" fill="var(--surface)" />
+      <text x="32" y="17" textAnchor="middle" fontSize="11" fill="var(--accent)" fontWeight="600">
         leader
       </text>
-      <rect x="4" y="128" width="64" height="18" rx="9" fill="#11151c" />
-      <text x="36" y="141" textAnchor="middle" fontSize="11" fill="#22d3ee" fontWeight="600">
+      <rect x="4" y="128" width="64" height="18" rx="9" fill="var(--surface)" />
+      <text x="36" y="141" textAnchor="middle" fontSize="11" fill="var(--cyan)" fontWeight="600">
         follower
       </text>
     </svg>
@@ -179,7 +179,7 @@ function Habits() {
                 key={`${day}-${h}`}
                 className="h-[11px] rounded-[2px] sm:h-3"
                 style={{
-                  backgroundColor: `rgba(34, 211, 238, ${activity(d, h).toFixed(2)})`,
+                  backgroundColor: `color-mix(in srgb, var(--cyan) ${Math.round(activity(d, h) * 100)}%, transparent)`,
                 }}
               />
             )),
@@ -232,7 +232,7 @@ export function CrowdMath() {
     <section
       id="math"
       aria-labelledby="math-title"
-      className="border-t border-white/8 py-20 md:py-28"
+      className="border-t border-ink/8 py-20 md:py-28"
     >
       <div className="mx-auto max-w-6xl px-5 sm:px-6">
         <SectionHeading
@@ -249,9 +249,9 @@ export function CrowdMath() {
           {panels.map((panel) => (
             <article
               key={panel.title}
-              className="flex flex-col rounded-3xl border border-white/8 bg-surface p-6 md:p-7"
+              className="flex flex-col rounded-3xl border border-ink/8 bg-surface p-6 md:p-7"
             >
-              <div className="flex h-48 items-center justify-center rounded-2xl border border-white/5 bg-background/60 p-3">
+              <div className="flex h-48 items-center justify-center rounded-2xl border border-ink/5 bg-background/60 p-3">
                 {panel.graphic}
               </div>
               <h3 className="mt-6 font-[family-name:var(--font-heading)] text-xl font-bold md:text-2xl">
@@ -260,14 +260,14 @@ export function CrowdMath() {
               <p className="mt-2 flex-1 text-base leading-relaxed text-muted">
                 {panel.body}
               </p>
-              <p className="mt-5 rounded-xl bg-white/[0.04] px-4 py-2.5 font-mono text-sm text-cyan">
+              <p className="mt-5 rounded-xl bg-ink/[0.04] px-4 py-2.5 font-mono text-sm text-cyan">
                 {panel.math}
               </p>
             </article>
           ))}
         </div>
 
-        <div className="mt-5 flex flex-col gap-4 rounded-3xl border border-accent/30 bg-accent/5 p-6 md:flex-row md:items-center md:justify-between md:p-8">
+        <div className="mt-5 flex flex-col gap-4 rounded-3xl border border-accent/30 bg-accent-wash/5 p-6 md:flex-row md:items-center md:justify-between md:p-8">
           <p className="max-w-2xl text-lg leading-relaxed">
             <span className="font-semibold text-accent">The answer is a percentage, not an opinion.</span>{" "}
             How likely is this crowd to act, and how soon? Then we check it

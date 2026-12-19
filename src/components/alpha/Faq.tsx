@@ -74,11 +74,11 @@ export function Faq() {
     <section
       id="faq"
       aria-labelledby="faq-title"
-      className="border-t border-white/8 py-20 md:py-28"
+      className="border-t border-ink/8 py-20 md:py-28"
     >
       <div className="mx-auto max-w-6xl px-5 sm:px-6">
         <SectionHeading id="faq-title" eyebrow="FAQ" title="Common questions." />
-        <div className="mt-10 divide-y divide-white/8 rounded-3xl border border-white/8 bg-surface">
+        <div className="mt-10 divide-y divide-ink/8 rounded-3xl border border-ink/8 bg-surface">
           {faqs.map((faq) => (
             <details key={faq.question} className="group px-6 md:px-8">
               <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-5 text-lg font-semibold [&::-webkit-details-marker]:hidden">

@@ -1131,7 +1131,7 @@ export function Replay() {
         : "Behind, but still standing.";
 
   return (
-    <section id="replay" aria-labelledby="replay-title" className="scroll-mt-16 border-t border-white/8 py-20 md:py-28">
+    <section id="replay" aria-labelledby="replay-title" className="scroll-mt-16 border-t border-ink/8 py-20 md:py-28">
       <div className="mx-auto max-w-6xl px-5 sm:px-6">
         <SectionHeading id="replay-title" eyebrow="The replay" title="Could you have called it?">
           Real runs from dates the model never saw while learning, replayed one trading day at a time. Each day you
@@ -1142,7 +1142,7 @@ export function Replay() {
           week&apos;s best finish goes up as the high score.
         </SectionHeading>
 
-        <div className="paper relative mt-10 rounded-md p-4 shadow-[0_30px_80px_rgba(0,0,0,0.5)] sm:p-6 md:p-8">
+        <div className="paper relative mt-10 rounded-md p-4 shadow-[0_30px_80px_var(--shadow-strong)] sm:p-6 md:p-8">
           <span aria-hidden="true" className="tape absolute -top-3 left-8 h-6 w-24 -rotate-6" />
           <span aria-hidden="true" className="tape absolute -top-3 right-10 h-6 w-20 rotate-3" />
 

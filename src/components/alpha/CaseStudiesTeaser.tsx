@@ -4,7 +4,7 @@ import { SectionHeading } from "@/components/alpha/SectionHeading";
 
 export function CaseStudiesTeaser() {
   return (
-    <section id="case" aria-labelledby="case-title" className="border-t border-white/8 py-20 md:py-28">
+    <section id="case" aria-labelledby="case-title" className="border-t border-ink/8 py-20 md:py-28">
       <div className="mx-auto max-w-6xl px-5 sm:px-6">
         <SectionHeading id="case-title" eyebrow="Case studies" title="Four real stories, told simply.">
           A wildfire, a gold rush, a storm and a wolf. We picked these because they show how it works, so

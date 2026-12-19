@@ -34,7 +34,7 @@ const features = [
 
 export function Features() {
   return (
-    <section id="use-cases" className="border-t border-white/8 bg-surface py-24">
+    <section id="use-cases" className="border-t border-ink/8 bg-surface py-24">
       <div className="mx-auto max-w-6xl px-6">
         <p className="text-sm font-medium uppercase tracking-widest text-accent">
           First use case
@@ -52,9 +52,9 @@ export function Features() {
           {features.map((feature) => (
             <div
               key={feature.title}
-              className="group rounded-2xl border border-white/8 bg-background p-8 transition-colors hover:border-accent/30"
+              className="group rounded-2xl border border-ink/8 bg-background p-8 transition-colors hover:border-accent/30"
             >
-              <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-accent/10 text-accent">
+              <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-accent-wash/10 text-accent">
                 {feature.icon}
               </div>
               <h3 className="mt-6 font-[family-name:var(--font-heading)] text-lg font-semibold">

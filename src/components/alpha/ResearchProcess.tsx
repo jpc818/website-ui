@@ -2,7 +2,7 @@ import Link from "next/link";
 
 export function ResearchProcess() {
   return (
-    <section aria-labelledby="process-title" className="border-t border-white/8 py-14 md:py-20">
+    <section aria-labelledby="process-title" className="border-t border-ink/8 py-14 md:py-20">
       <div className="mx-auto max-w-6xl px-5 sm:px-6">
         <p className="text-sm font-semibold uppercase tracking-wider text-cyan">Research process</p>
         <h2
@@ -20,7 +20,7 @@ export function ResearchProcess() {
           </Link>
           <Link
             href="/about"
-            className="font-semibold text-muted underline decoration-white/30 underline-offset-4 hover:text-foreground"
+            className="font-semibold text-muted underline decoration-ink/30 underline-offset-4 hover:text-foreground"
           >
             Who runs jargAI →
           </Link>

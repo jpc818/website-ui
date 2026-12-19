@@ -22,7 +22,7 @@ function StreakChart({ item }: { item: StreakCase }) {
     .join("; ")}.`;
   return (
     <svg viewBox={`0 0 ${W} ${H + 64}`} role="img" aria-label={label} className="mt-4 block h-auto w-full">
-      <line x1="0" x2={W} y1={H} y2={H} stroke="rgba(255,255,255,0.15)" />
+      <line x1="0" x2={W} y1={H} y2={H} stroke="var(--ink)" strokeOpacity="0.15" />
       {item.streak.map((s, i) => {
         const x = i * (barW + gap);
         const cx = x + barW / 2;
@@ -30,24 +30,24 @@ function StreakChart({ item }: { item: StreakCase }) {
         const right = s.move < 0;
         return (
           <g key={i}>
-            <rect x={x} y={H - h} width={barW} height={h} rx="3" fill="#f97316" fillOpacity={s.rank === "top 6%" ? 0.45 : 1} />
-            <text x={cx} y={H - h - 5} textAnchor="middle" fontSize="11" fontWeight="600" fill="#fb923c" fontFamily="var(--font-mono)" className="tabular-nums">
+            <rect x={x} y={H - h} width={barW} height={h} rx="3" fill="var(--flare-fill)" fillOpacity={s.rank === "top 6%" ? 0.45 : 1} />
+            <text x={cx} y={H - h - 5} textAnchor="middle" fontSize="11" fontWeight="600" fill="var(--flare)" fontFamily="var(--font-mono)" className="tabular-nums">
               {s.people}
             </text>
-            <text x={cx} y={H + 13} textAnchor="middle" fontSize="8.5" fill="#b3bac5" fontFamily="var(--font-mono)" className="tabular-nums">
+            <text x={cx} y={H + 13} textAnchor="middle" fontSize="8.5" fill="var(--muted)" fontFamily="var(--font-mono)" className="tabular-nums">
               {s.rank}
             </text>
             <path
               d={right ? `M${cx - 5} ${H + 22} L${cx + 5} ${H + 22} L${cx} ${H + 30} Z` : `M${cx - 5} ${H + 30} L${cx + 5} ${H + 30} L${cx} ${H + 22} Z`}
-              fill={right ? "#22d3ee" : "#f87171"}
+              fill={right ? "var(--cyan)" : "var(--danger)"}
             />
-            <text x={cx} y={H + 44} textAnchor="middle" fontSize="11" fontWeight="700" fill={right ? "#22d3ee" : "#f87171"} fontFamily="var(--font-mono)" className="tabular-nums">
+            <text x={cx} y={H + 44} textAnchor="middle" fontSize="11" fontWeight="700" fill={right ? "var(--cyan)" : "var(--danger)"} fontFamily="var(--font-mono)" className="tabular-nums">
               {s.moveLabel}
             </text>
           </g>
         );
       })}
-      <text x="0" y={H + 60} fontSize="10" fill="#b3bac5">
+      <text x="0" y={H + 60} fontSize="10" fill="var(--muted)">
         people · warning rank · next 3 days (%)
       </text>
     </svg>
@@ -64,7 +64,7 @@ function CrowdBars({ item }: { item: SingleCase }) {
   const label = `People talking about the stock on each of the last ${item.people.length} trading days: ${item.people.join(", ")}. The ${item.flag.toLowerCase()} came on the last day, with ${item.people[last]} people in ${item.communities} forums.`;
   return (
     <svg viewBox={`0 0 ${W} ${H + 22}`} role="img" aria-label={label} className="mt-4 block h-auto w-full">
-      <line x1="0" x2={W} y1={H} y2={H} stroke="rgba(255,255,255,0.15)" />
+      <line x1="0" x2={W} y1={H} y2={H} stroke="var(--ink)" strokeOpacity="0.15" />
       {item.people.map((count, i) => {
         const h = count === 0 ? 1.5 : Math.max(4, (count / max) * (H - 18));
         const x = i * (barW + gap);
@@ -77,20 +77,21 @@ function CrowdBars({ item }: { item: SingleCase }) {
               width={barW}
               height={h}
               rx="3"
-              fill={flagged ? "#f97316" : "rgba(255,255,255,0.28)"}
+              fill={flagged ? "var(--flare-fill)" : "var(--ink)"}
+              fillOpacity={flagged ? 1 : 0.28}
             />
             {count > 0 && (
-              <text x={x + barW / 2} y={H - h - 5} textAnchor="middle" fontSize="11" fontWeight="600" fill={flagged ? "#fb923c" : "#b3bac5"} fontFamily="var(--font-mono)" className="tabular-nums">
+              <text x={x + barW / 2} y={H - h - 5} textAnchor="middle" fontSize="11" fontWeight="600" fill={flagged ? "var(--flare)" : "var(--muted)"} fontFamily="var(--font-mono)" className="tabular-nums">
                 {count}
               </text>
             )}
           </g>
         );
       })}
-      <text x={last * (barW + gap) + barW / 2} y={H + 16} textAnchor="middle" fontSize="10" fontWeight="600" fill="#fb923c">
+      <text x={last * (barW + gap) + barW / 2} y={H + 16} textAnchor="middle" fontSize="10" fontWeight="600" fill="var(--flare)">
         flagged
       </text>
-      <text x="0" y={H + 16} fontSize="10" fill="#b3bac5">
+      <text x="0" y={H + 16} fontSize="10" fill="var(--muted)">
         people per day
       </text>
     </svg>
@@ -109,7 +110,7 @@ function MoveBar({ item }: { item: SingleCase }) {
         <p className="text-xs font-semibold uppercase tracking-wider text-muted">3 days later, vs the S&amp;P 500</p>
         <span
           className={`shrink-0 rounded-full px-2.5 py-0.5 text-xs font-semibold ${
-            landed ? "bg-cyan/15 text-cyan" : "bg-red-500/15 text-red-400"
+            landed ? "bg-cyan-wash/15 text-cyan" : "bg-danger-wash/15 text-danger"
           }`}
         >
           {caseIndex.find((c) => c.id === item.id)?.mark ?? item.verdict}
@@ -119,13 +120,13 @@ function MoveBar({ item }: { item: SingleCase }) {
       <div
         role="img"
         aria-label={`${item.moveLabel} against the S&P 500 over three days, drawn on a scale of minus 40% to plus 40%${off ? "; this one is off the scale" : ""}.`}
-        className="relative mt-3 h-3 rounded-full bg-white/8"
+        className="relative mt-3 h-3 rounded-full bg-ink/8"
       >
-        <div className="absolute inset-y-0 left-1/2 w-px bg-white/40" />
-        <div className="absolute inset-y-0 w-px border-l border-dashed border-orange-500/70" style={{ left: "75%" }} />
-        <div className="absolute inset-y-0 w-px border-l border-dashed border-orange-500/70" style={{ left: "25%" }} />
+        <div className="absolute inset-y-0 left-1/2 w-px bg-ink/40" />
+        <div className="absolute inset-y-0 w-px border-l border-dashed border-flare-fill/70" style={{ left: "75%" }} />
+        <div className="absolute inset-y-0 w-px border-l border-dashed border-flare-fill/70" style={{ left: "25%" }} />
         <div
-          className={`absolute inset-y-0 ${landed ? "bg-cyan" : "bg-red-400"} ${up ? "rounded-r-full" : "rounded-l-full"}`}
+          className={`absolute inset-y-0 ${landed ? "bg-cyan" : "bg-danger"} ${up ? "rounded-r-full" : "rounded-l-full"}`}
           style={up ? { left: "50%", width: `${half}%` } : { right: "50%", width: `${half}%` }}
         />
       </div>
@@ -146,12 +147,12 @@ export function CaseEvidence({ id }: { id: string }) {
   if (!item) return null;
   return (
     <div className="grid gap-6 lg:grid-cols-2">
-      <div className="rounded-3xl border border-white/8 bg-surface p-6 md:p-7">
+      <div className="rounded-3xl border border-ink/8 bg-surface p-6 md:p-7">
         <p className="text-xs font-semibold uppercase tracking-wider text-cyan">What happened</p>
         <p className="mt-2 text-base leading-relaxed text-muted">{item.body}</p>
         <EventChart item={item} />
       </div>
-      <div className="rounded-3xl border border-white/8 bg-surface p-6 md:p-7">
+      <div className="rounded-3xl border border-ink/8 bg-surface p-6 md:p-7">
         <GroupStats item={item} />
       </div>
     </div>
@@ -164,7 +165,7 @@ function EventChart({ item }: { item: MoreCase }) {
           <StreakChart item={item} />
           <div className="mt-4 flex items-baseline justify-between gap-3">
             <p className="font-[family-name:var(--font-heading)] text-xl font-bold leading-tight">{item.verdict}</p>
-            <span className="shrink-0 rounded-full bg-white/10 px-2.5 py-0.5 text-xs font-semibold text-foreground">
+            <span className="shrink-0 rounded-full bg-ink/10 px-2.5 py-0.5 text-xs font-semibold text-foreground">
               Wrong three times
             </span>
           </div>
@@ -228,7 +229,7 @@ export function DropDeciles() {
   const top = dropDeciles[dropDeciles.length - 1];
   const bottom = dropDeciles[0];
   return (
-    <div className="mt-12 rounded-3xl border border-white/8 bg-surface p-6 md:p-9">
+    <div className="mt-12 rounded-3xl border border-ink/8 bg-surface p-6 md:p-9">
       <p className="text-sm font-semibold uppercase tracking-wider text-cyan">Every warning, not just these four</p>
       <h3 className="mt-3 max-w-3xl text-balance font-[family-name:var(--font-heading)] text-2xl font-bold leading-tight md:text-3xl">
         When the model was most worried, half the stocks dropped hard. When it was least worried, about one in a hundred did.
@@ -249,8 +250,8 @@ export function DropDeciles() {
       >
         {[0, 0.2, 0.4, 0.6].map((tick) => (
           <g key={tick}>
-            <line x1={PAD.left} x2={W - PAD.right} y1={y(tick)} y2={y(tick)} stroke="rgba(255,255,255,0.08)" />
-            <text x={PAD.left - 8} y={y(tick) + 3} textAnchor="end" fontSize="10" fill="#b3bac5" fontFamily="var(--font-mono)" className="tabular-nums">
+            <line x1={PAD.left} x2={W - PAD.right} y1={y(tick)} y2={y(tick)} stroke="var(--ink)" strokeOpacity="0.08" />
+            <text x={PAD.left - 8} y={y(tick) + 3} textAnchor="end" fontSize="10" fill="var(--muted)" fontFamily="var(--font-mono)" className="tabular-nums">
               {tick * 100}%
             </text>
           </g>
@@ -266,13 +267,13 @@ export function DropDeciles() {
                 width={barW}
                 height={PAD.top + plotH - y(rate)}
                 rx="3"
-                fill={last ? "#f97316" : "#22d3ee"}
+                fill={last ? "var(--flare-fill)" : "var(--cyan)"}
                 fillOpacity={last ? 1 : 0.35 + 0.5 * (i / rates.length)}
               />
-              <text x={x + barW / 2} y={y(rate) - 6} textAnchor="middle" fontSize="10.5" fontWeight="600" fill={last ? "#fb923c" : "#f4f4f5"} fontFamily="var(--font-mono)" className="tabular-nums">
+              <text x={x + barW / 2} y={y(rate) - 6} textAnchor="middle" fontSize="10.5" fontWeight="600" fill={last ? "var(--flare)" : "var(--foreground)"} fontFamily="var(--font-mono)" className="tabular-nums">
                 {Math.round(rate * 100)}%
               </text>
-              <text x={x + barW / 2} y={H - 22} textAnchor="middle" fontSize="10" fill="#b3bac5" fontFamily="var(--font-mono)" className="tabular-nums">
+              <text x={x + barW / 2} y={H - 22} textAnchor="middle" fontSize="10" fill="var(--muted)" fontFamily="var(--font-mono)" className="tabular-nums">
                 {i + 1}
               </text>
             </g>
@@ -283,17 +284,17 @@ export function DropDeciles() {
           x2={W - PAD.right}
           y1={y(dropBaseRate)}
           y2={y(dropBaseRate)}
-          stroke="#f4f4f5"
+          stroke="var(--foreground)"
           strokeOpacity="0.6"
           strokeDasharray="5 4"
         />
-        <text x={PAD.left + 6} y={y(dropBaseRate) - 6} fontSize="10" fontWeight="600" fill="#f4f4f5" fillOpacity="0.8" fontFamily="var(--font-mono)" className="tabular-nums">
+        <text x={PAD.left + 6} y={y(dropBaseRate) - 6} fontSize="10" fontWeight="600" fill="var(--foreground)" fillOpacity="0.8" fontFamily="var(--font-mono)" className="tabular-nums">
           average: {Math.round(dropBaseRate * 100)}%
         </text>
-        <text x={PAD.left} y={H - 6} fontSize="10" fill="#b3bac5">
+        <text x={PAD.left} y={H - 6} fontSize="10" fill="var(--muted)">
           Lowest warning score
         </text>
-        <text x={W - PAD.right} y={H - 6} textAnchor="end" fontSize="10" fill="#b3bac5">
+        <text x={W - PAD.right} y={H - 6} textAnchor="end" fontSize="10" fill="var(--muted)">
           Highest warning score
         </text>
       </svg>

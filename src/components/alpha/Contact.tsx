@@ -2,9 +2,9 @@ import { ContactMailLink } from "@/components/analytics";
 
 export function Contact() {
   return (
-    <section id="contact" aria-labelledby="contact-title" className="border-t border-white/8 py-20 md:py-28">
+    <section id="contact" aria-labelledby="contact-title" className="border-t border-ink/8 py-20 md:py-28">
       <div className="mx-auto max-w-6xl px-5 sm:px-6">
-        <div className="relative overflow-hidden rounded-3xl border border-white/10 bg-surface p-7 sm:p-10 md:p-16">
+        <div className="relative overflow-hidden rounded-3xl border border-ink/10 bg-surface p-7 sm:p-10 md:p-16">
           <div className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 glow-orb" />
           <div className="pointer-events-none absolute -bottom-24 -left-24 h-72 w-72 glow-orb-cyan" />
           <div className="relative max-w-xl">

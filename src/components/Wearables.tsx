@@ -24,7 +24,7 @@ const outputs = [
 
 export function Wearables() {
   return (
-    <section id="wearables" className="border-t border-white/8 py-24">
+    <section id="wearables" className="border-t border-ink/8 py-24">
       <div className="mx-auto max-w-6xl px-6">
         <div className="grid items-center gap-16 lg:grid-cols-2">
           <div>
@@ -71,8 +71,8 @@ export function Wearables() {
             </div>
           </div>
 
-          <div className="rounded-2xl border border-white/8 bg-surface-elevated p-8">
-            <div className="flex items-center justify-between border-b border-white/8 pb-4">
+          <div className="rounded-2xl border border-ink/8 bg-surface-elevated p-8">
+            <div className="flex items-center justify-between border-b border-ink/8 pb-4">
               <span className="text-xs font-semibold uppercase tracking-widest text-muted">
                 jargAI · live output
               </span>
@@ -113,7 +113,7 @@ export function Wearables() {
                 {outputs.map((output) => (
                   <span
                     key={output}
-                    className="rounded-full border border-white/10 bg-background px-3 py-1 text-xs text-muted"
+                    className="rounded-full border border-ink/10 bg-background px-3 py-1 text-xs text-muted"
                   >
                     {output}
                   </span>

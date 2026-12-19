@@ -31,7 +31,7 @@ export default function NotFound() {
               </Link>
               <Link
                 href="/research"
-                className="inline-flex h-12 items-center justify-center rounded-full border border-white/20 px-8 text-base font-medium transition-colors hover:bg-surface"
+                className="inline-flex h-12 items-center justify-center rounded-full border border-ink/20 px-8 text-base font-medium transition-colors hover:bg-surface"
               >
                 Read the research
               </Link>

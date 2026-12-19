@@ -10,7 +10,7 @@ const players: (Player & {
     name: "The early",
     tell: "Gets there before it's obvious, and keeps doing it.",
     move: "Follow",
-    tone: "text-cyan border-cyan/40 bg-cyan/10",
+    tone: "text-cyan border-cyan/40 bg-cyan-wash/10",
     payoffs: { Follow: 1, Ignore: 0, Distrust: -1 },
     why: {
       Follow: "They move before everyone else, so moving with them tends to pay. Until others start copying them.",
@@ -22,7 +22,7 @@ const players: (Player & {
     name: "The echo",
     tell: "Shows up after everyone else. Loud, sincere, and late.",
     move: "Ignore",
-    tone: "text-muted border-white/15 bg-white/5",
+    tone: "text-muted border-ink/15 bg-ink/5",
     payoffs: { Follow: -1, Ignore: 0, Distrust: 0 },
     why: {
       Follow: "By the time the echo arrives, the move is mostly over. Following means buying in late.",
@@ -34,7 +34,7 @@ const players: (Player & {
     name: "The ring",
     tell: "A group of accounts that keep posting about the same thing at the same time. Their hype is a warning, not a tip.",
     move: "Distrust",
-    tone: "text-accent border-accent/40 bg-accent/10",
+    tone: "text-accent border-accent/40 bg-accent-wash/10",
     payoffs: { Follow: -1, Ignore: 0, Distrust: 1 },
     why: {
       Follow: "The excitement is staged. Following it means falling for it.",
@@ -49,7 +49,7 @@ export function TheGame() {
     <section
       id="game"
       aria-labelledby="game-title"
-      className="border-t border-white/8 py-20 md:py-28"
+      className="border-t border-ink/8 py-20 md:py-28"
     >
       <div className="mx-auto max-w-6xl px-5 sm:px-6">
         <SectionHeading
@@ -68,7 +68,7 @@ export function TheGame() {
             {players.map((player) => (
               <article
                 key={player.name}
-                className="rounded-3xl border border-white/8 bg-surface p-6"
+                className="rounded-3xl border border-ink/8 bg-surface p-6"
               >
                 <div className="flex items-center justify-between gap-4">
                   <h3 className="font-[family-name:var(--font-heading)] text-xl font-bold">
@@ -87,7 +87,7 @@ export function TheGame() {
             ))}
           </div>
 
-          <div className="rounded-3xl border border-white/8 bg-surface p-5 sm:p-6">
+          <div className="rounded-3xl border border-ink/8 bg-surface p-5 sm:p-6">
             <PayoffGrid players={players} />
             <p className="mt-5 text-base leading-relaxed text-foreground">
               We don&apos;t take part in, or encourage, hyping stocks. We study

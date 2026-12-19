@@ -313,7 +313,7 @@ export function CaseStudy({ standalone = false }: { standalone?: boolean }) {
       ref={sectionRef}
       id="case"
       aria-labelledby="smoke-title"
-      className={standalone ? "pt-28 md:pt-36" : "border-t border-white/8 pt-20 md:pt-28"}
+      className={standalone ? "pt-28 md:pt-36" : "border-t border-ink/8 pt-20 md:pt-28"}
     >
       <div className="mx-auto max-w-6xl px-5 sm:px-6">
         {standalone && (
@@ -325,7 +325,7 @@ export function CaseStudy({ standalone = false }: { standalone?: boolean }) {
             <span>Drop warning</span>
           </nav>
         )}
-        <div className="relative overflow-hidden rounded-3xl border border-white/8 bg-surface p-7 pb-44 md:p-12 md:pr-64">
+        <div className="relative overflow-hidden rounded-3xl border border-ink/8 bg-surface p-7 pb-44 md:p-12 md:pr-64">
           <MiniCampfire />
           <p className="relative text-sm font-semibold uppercase tracking-wider text-cyan">The drop warning</p>
           <Title
@@ -333,7 +333,7 @@ export function CaseStudy({ standalone = false }: { standalone?: boolean }) {
             className="relative mt-3 max-w-3xl text-balance font-[family-name:var(--font-heading)] text-[clamp(2rem,6vw,3.75rem)] font-bold leading-[1.1] tracking-tight"
           >
             Where there&apos;s smoke,{" "}
-            <span className="bg-gradient-to-t from-orange-600 via-orange-500 to-amber-300 bg-clip-text text-transparent">there&apos;s fire.</span>
+            <span className="bg-gradient-to-t from-orange-600 via-flare-fill to-flame-tip bg-clip-text text-transparent">there&apos;s fire.</span>
           </Title>
           <p className="relative mt-5 max-w-2xl text-pretty text-lg leading-relaxed text-muted md:text-xl">
             Everyone watches the fire. We watch the smoke. When a crowd gets more excited than the facts can support,
@@ -369,7 +369,7 @@ export function CaseStudy({ standalone = false }: { standalone?: boolean }) {
           <div className="sticky top-16 z-0 -mx-5 h-[calc(100svh-4rem)] sm:-mx-6 lg:top-[max(6rem,calc(50vh-19rem))] lg:mx-0 lg:h-[min(calc(100vh-8rem),38rem)]">
             <div
               aria-hidden="true"
-              className="relative flex h-full flex-col overflow-hidden border-y border-white/8 px-3 py-4 sm:px-6 lg:rounded-3xl lg:border lg:p-6"
+              className="relative flex h-full flex-col overflow-hidden border-y border-ink/8 px-3 py-4 sm:px-6 lg:rounded-3xl lg:border lg:p-6"
               style={{ background: `radial-gradient(ellipse at 50% 45%, #fafaf9 0%, ${PAPER} 55%, #e7e5e4 100%)` }}
             >
               <div className="relative flex items-center justify-between px-2 lg:px-0">
@@ -584,8 +584,8 @@ export function CaseStudy({ standalone = false }: { standalone?: boolean }) {
                     cardRefs.current[i] = el;
                   }}
                   data-step={i}
-                  className={`rounded-3xl border p-6 shadow-[0_20px_60px_rgba(0,0,0,0.55)] transition-colors duration-500 md:p-7 lg:shadow-none ${
-                    i === active ? "border-accent/40 bg-surface/95" : "border-white/8 bg-surface/90 lg:bg-surface/60"
+                  className={`rounded-3xl border p-6 shadow-[0_20px_60px_var(--shadow-strong)] transition-colors duration-500 md:p-7 lg:shadow-none ${
+                    i === active ? "border-accent/40 bg-surface/95" : "border-ink/8 bg-surface/90 lg:bg-surface/60"
                   }`}
                 >
                   <p className="font-mono text-sm text-accent">{String(i + 1).padStart(2, "0")} · {step.label}</p>
