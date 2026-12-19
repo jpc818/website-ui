@@ -2,7 +2,15 @@
 
 import { useId, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { track } from "@/components/analytics";
-import { BRIEFING_FIRM_MAX, BRIEFING_NAME_MAX, briefingRoles, type BriefingRole } from "@/components/alpha/briefing";
+import {
+  BRIEFING_FIRM_MAX,
+  BRIEFING_HEARD_FROM_OTHER_MAX,
+  BRIEFING_NAME_MAX,
+  briefingHeardFrom,
+  briefingRoles,
+  type BriefingHeardFrom,
+  type BriefingRole,
+} from "@/components/alpha/briefing";
 
 type Status = "idle" | "sending" | "sent" | "error";
 
@@ -13,6 +21,7 @@ export function BriefingRequest({ className, children }: { className: string; ch
   const dialogRef = useRef<HTMLDialogElement>(null);
   const id = useId();
   const [role, setRole] = useState<BriefingRole | null>(null);
+  const [heardFrom, setHeardFrom] = useState<BriefingHeardFrom | "">("");
   const [status, setStatus] = useState<Status>("idle");
   const [error, setError] = useState("");
   const waitlist = role === "individual";
@@ -33,6 +42,8 @@ export function BriefingRequest({ className, children }: { className: string; ch
           name: form.get("name"),
           email: form.get("email"),
           firm: form.get("firm") ?? "",
+          heardFrom: form.get("heardFrom") ?? "",
+          heardFromOther: form.get("heardFromOther") ?? "",
           website: form.get("website"),
         }),
       });
@@ -169,6 +180,39 @@ export function BriefingRequest({ className, children }: { className: string; ch
                     type="text"
                     maxLength={BRIEFING_FIRM_MAX}
                     autoComplete="organization"
+                    className={`mt-1.5 ${inputClass}`}
+                  />
+                </div>
+              )}
+              <div>
+                <label htmlFor={`${id}-heard-from`} className="text-sm font-semibold">
+                  How did you hear about us? <span className="font-normal text-muted">(optional)</span>
+                </label>
+                <select
+                  id={`${id}-heard-from`}
+                  name="heardFrom"
+                  value={heardFrom}
+                  onChange={(event) => setHeardFrom(event.target.value as BriefingHeardFrom | "")}
+                  className={`mt-1.5 ${inputClass}`}
+                >
+                  <option value="">Select one</option>
+                  {briefingHeardFrom.map((option) => (
+                    <option key={option.id} value={option.id}>
+                      {option.label}
+                    </option>
+                  ))}
+                </select>
+              </div>
+              {heardFrom === "other" && (
+                <div>
+                  <label htmlFor={`${id}-heard-from-other`} className="text-sm font-semibold">
+                    Please tell us where <span className="font-normal text-muted">(optional)</span>
+                  </label>
+                  <input
+                    id={`${id}-heard-from-other`}
+                    name="heardFromOther"
+                    type="text"
+                    maxLength={BRIEFING_HEARD_FROM_OTHER_MAX}
                     className={`mt-1.5 ${inputClass}`}
                   />
                 </div>

@@ -11,8 +11,8 @@ export const metadata: Metadata = pageMetadata({ title, description, path: "/pri
 export default function Privacy() {
   return (
     <>
-    <JsonLd data={pageJsonLd({ path: "/privacy", name: title, description, dateModified: "2026-11-12" })} />
-    <LegalPage title={title} updated="November 12, 2026">
+    <JsonLd data={pageJsonLd({ path: "/privacy", name: title, description, dateModified: "2026-12-19" })} />
+    <LegalPage title={title} updated="December 19, 2026">
       <p>
         This page explains what we collect when you visit jarg.ai or email us, and what we do with it. It is written to
         be read, not to hide anything.
@@ -33,8 +33,9 @@ export default function Privacy() {
           to our research notes. Country is estimated from your connection by our hosting provider.
         </li>
         <li>
-          <strong className="text-foreground">Your name, email address, role, firm (if you give one), country and
-          request time</strong>, if you request the research briefing or join the beta waitlist.
+          <strong className="text-foreground">Your name, email address, role, firm (if you give one), how you heard
+          about us (if you tell us), country and request time</strong>, if you request the research briefing or join
+          the beta waitlist.
         </li>
         <li>
           <strong className="text-foreground">Email addresses from our earlier early-access list</strong>. That list is
