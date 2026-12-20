@@ -55,12 +55,12 @@ export function TheGame() {
         <SectionHeading
           id="game-title"
           eyebrow="The game"
-          title="Three kinds of people. Three different moves."
+          title="Who is posting matters as much as what they post."
         >
-          In a crowd, winning isn&apos;t about being right. It&apos;s about
-          guessing what everyone else will do next. So the question isn&apos;t
-          just &ldquo;what are they doing?&rdquo; It&apos;s &ldquo;who is
-          doing it?&rdquo;
+          In a crowd, winning depends less on being right than on guessing
+          what everyone else will do next. That makes it worth knowing who is
+          acting as well as what they&apos;re doing, and the three kinds of
+          people below each call for a different response.
         </SectionHeading>
 
         <div className="mt-12 grid gap-5 lg:grid-cols-2">

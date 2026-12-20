@@ -22,6 +22,7 @@ export function AlphaFooter() {
             { href: "/case-studies", label: "Case studies" },
             { href: "/about", label: "About" },
             { href: "/lab", label: "Lab" },
+            { href: "/changelog", label: "Update log" },
           ].map((link) => (
             <a key={link.href} href={link.href} className={footerLink}>
               {link.label}

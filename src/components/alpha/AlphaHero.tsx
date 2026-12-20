@@ -3,8 +3,6 @@ import { betaLabel, betaPath } from "@/app/site";
 import { forwardLog } from "@/components/alpha/forwardLogCounts";
 import { Murmuration } from "@/components/alpha/Murmuration";
 
-const notThis = ["Not just company finances", "Not just mood", "What people actually do"];
-
 export function AlphaHero() {
   return (
     <section
@@ -48,8 +46,8 @@ export function AlphaHero() {
             <p className="text-sm font-semibold uppercase tracking-wider text-cyan">Public research</p>
             <p className="mt-2 flex-1 text-sm leading-relaxed text-muted md:text-base">
               The results, how we got them, and a live diary of predictions written down before we knew the
-              answer. It&apos;s only a few weeks old, with {forwardLog.bigDrops} hard drops so far, so it&apos;s
-              too early to grade.{" "}
+              answer. The diary started on {forwardLog.started} and had {forwardLog.bigDrops} hard drops as of{" "}
+              {forwardLog.asOf}, which is too few to grade.{" "}
               <Link
                 href="/research#forward"
                 className="font-medium text-foreground underline decoration-ink/30 underline-offset-4 hover:decoration-foreground"
@@ -78,24 +76,6 @@ export function AlphaHero() {
             </Link>
           </article>
         </div>
-
-        <ul className="mt-8 flex flex-wrap gap-2 sm:gap-3">
-          {notThis.map((item, i) => {
-            const last = i === notThis.length - 1;
-            return (
-              <li
-                key={item}
-                className={`rounded-full border px-4 py-1.5 text-sm font-medium ${
-                  last
-                    ? "border-cyan/50 bg-cyan-wash/10 text-cyan"
-                    : "border-ink/15 bg-surface/80 text-muted line-through decoration-ink/40"
-                }`}
-              >
-                {item}
-              </li>
-            );
-          })}
-        </ul>
       </div>
 
       <p className="hero-veil relative mx-auto mt-8 w-full max-w-6xl px-5 text-sm leading-relaxed text-muted sm:px-6 xl:pointer-events-none xl:absolute xl:right-8 xl:bottom-6 xl:mt-0 xl:w-auto xl:max-w-xs xl:px-0 xl:text-right">

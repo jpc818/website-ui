@@ -1,11 +1,13 @@
 import Link from "next/link";
 import { AlphaFooter } from "@/components/alpha/AlphaFooter";
 import { AlphaHeader } from "@/components/alpha/AlphaHeader";
+import { Byline } from "@/components/alpha/Byline";
 import { CaseEvidence } from "@/components/alpha/CaseEvidence";
+import { CaseFacts } from "@/components/alpha/cases/CaseFacts";
 import { CaseNav } from "@/components/alpha/cases/CaseNav";
 import { CasePosters } from "@/components/alpha/cases/CasePosters";
 import { StoryScroller, type StoryTheme } from "@/components/alpha/cases/StoryScroller";
-import { caseIndex, stories } from "@/components/alpha/cases/stories";
+import { caseDates, caseIndex, stories } from "@/components/alpha/cases/stories";
 
 export const themes: Record<keyof typeof stories, StoryTheme & { heroGlow: string }> = {
   call: {
@@ -52,24 +54,33 @@ export function CaseStoryPage({ id }: { id: keyof typeof stories }) {
               <span>{meta.kind}</span>
             </nav>
             <p className="mt-6 text-sm font-semibold uppercase tracking-wider" style={{ color: theme.tone }}>
-              Case study {meta.n} of 4 · {meta.kind} · {meta.theme}
+              Case study {meta.n} of 4 · {meta.kind}
             </p>
             <h1
               id="case-title"
-              className="mt-3 max-w-3xl text-balance font-[family-name:var(--font-heading)] text-[clamp(2.25rem,6vw,4rem)] font-extrabold leading-[1.05] tracking-tight"
+              className="mt-3 max-w-4xl text-balance font-[family-name:var(--font-heading)] text-[clamp(1.875rem,4.6vw,3.25rem)] font-extrabold leading-[1.1] tracking-tight"
             >
-              {meta.title}
+              {meta.headline}
             </h1>
-            <p className="mt-5 max-w-2xl text-pretty text-lg leading-relaxed text-foreground md:text-xl">{meta.rate}</p>
-            <p className="mt-4 max-w-2xl text-pretty text-lg leading-relaxed text-muted md:text-xl">{story.intro}</p>
-            <p className="mt-4 max-w-2xl text-pretty text-base leading-relaxed text-foreground">
-              This really happened, during dates the model never saw while learning. We name the stock and the month.
-              We describe the people posting by type, never by account name. One story can&apos;t prove anything, so the
-              line above tells you how often this kind of prediction works overall. We didn&apos;t trade on this. Our
-              live diary only started in October 2026.
+            <Byline published={caseDates.published.label} updated={caseDates.updated.label} />
+            <CaseFacts id={id} accent={theme.tone} />
+            <p className="mt-6 max-w-2xl text-pretty text-base leading-relaxed text-foreground">
+              This happened during dates the model never saw while learning. We name the stock and the month, and we
+              describe the people posting by type, never by account name. One case can&apos;t prove anything, which is
+              why the last row above says how often this kind of prediction works overall. We didn&apos;t trade on
+              this, and our live diary only started in October 2026.
             </p>
             <CasePosters id={id} accent={theme.tone} />
 
+            <div className="mt-16 max-w-2xl md:mt-20">
+              <p className="text-sm font-semibold uppercase tracking-wider" style={{ color: theme.tone }}>
+                The same days, told as a story
+              </p>
+              <h2 className="mt-3 text-balance font-[family-name:var(--font-heading)] text-[clamp(1.75rem,4vw,2.75rem)] font-bold leading-[1.1] tracking-tight">
+                {meta.title}
+              </h2>
+              <p className="mt-4 text-pretty text-lg leading-relaxed text-muted md:text-xl">{story.intro}</p>
+            </div>
             <StoryScroller id={id} theme={theme} />
           </div>
         </section>
@@ -92,7 +103,7 @@ export function CaseStoryPage({ id }: { id: keyof typeof stories }) {
               id="numbers-title"
               className="mt-3 max-w-3xl text-balance font-[family-name:var(--font-heading)] text-[clamp(1.75rem,4vw,2.75rem)] font-bold leading-[1.1] tracking-tight"
             >
-              The same story, told with the actual numbers.
+              The numbers behind this case, and how this kind of call does overall.
             </h2>
             <div className="mt-8">
               <CaseEvidence id={id} />

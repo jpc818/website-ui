@@ -45,12 +45,13 @@ export function HeadlineResult() {
           The main result
         </p>
         <h2 className="mt-3 max-w-3xl text-balance font-[family-name:var(--font-heading)] text-2xl font-bold leading-tight md:text-3xl">
-          On dates it never saw, the model is right 80% of the time. A coin flip is right 50%.
+          On dates it never saw, the model ranked the stock that dropped hard above the one that didn&apos;t 80% of
+          the time.
         </h2>
         <p className="mt-4 max-w-3xl text-base leading-relaxed text-muted">
-          The test: take one stock that dropped hard and one that didn&apos;t. Did the model give the dropper a higher
-          warning score? That&apos;s the &ldquo;score&rdquo; below. 0.80 means it picked correctly 80% of the time.
-          Researchers call this AUC.
+          The test takes one stock that dropped hard and one that didn&apos;t, and asks whether the model gave the
+          dropper the higher warning score. That&apos;s the &ldquo;score&rdquo; below: 0.80 means it did so 80% of the
+          time, and 0.50 is what a coin flip would get. Researchers call this AUC.
         </p>
 
         <div className="mt-8 rounded-3xl border border-ink/8 bg-surface p-6 md:p-8">
@@ -155,8 +156,8 @@ export function HeadlineResult() {
                 insider trades and online chatter barely moves the score.
               </li>
               <li>
-                Why is price so strong? Mostly because it spots stocks that already swing wildly. When we account for
-                that (the second group of rows), every version drops to about 0.65–0.67.
+                Price is strong mostly because it spots stocks that already swing wildly. When we account for that
+                (the second group of rows), every version drops to about 0.65–0.67.
               </li>
               <li>The &ldquo;likely range&rdquo; is how much the score could wobble by chance.</li>
               <li>

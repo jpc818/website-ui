@@ -1,5 +1,7 @@
 import type { MetadataRoute } from "next";
 import { siteUrl } from "@/app/site";
+import { caseDates } from "@/components/alpha/cases/stories";
+import { changelog } from "@/components/alpha/changelog";
 import { researchNotes } from "@/components/alpha/researchNoteList";
 
 export const dynamic = "force-static";
@@ -13,17 +15,19 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${siteUrl}/research`, changeFrequency: "weekly", priority: 0.8 },
     ...researchNotes.map((note) => ({
       url: `${siteUrl}${note.path}`,
-      lastModified: note.isoDate,
+      lastModified: note.isoUpdated ?? note.isoDate,
       changeFrequency: "monthly" as const,
       priority: 0.6,
     })),
     { url: `${siteUrl}/scoreboard`, changeFrequency: "daily", priority: 0.7 },
-    { url: `${siteUrl}/case-studies`, changeFrequency: "monthly", priority: 0.7 },
+    { url: `${siteUrl}/case-studies`, lastModified: caseDates.updated.iso, changeFrequency: "monthly", priority: 0.7 },
     ...["put", "call", "exotic", "failed"].map((id) => ({
       url: `${siteUrl}/case-studies/${id}`,
+      lastModified: caseDates.updated.iso,
       changeFrequency: "monthly" as const,
       priority: 0.6,
     })),
+    { url: `${siteUrl}/changelog`, lastModified: changelog[0].isoDate, changeFrequency: "weekly", priority: 0.5 },
     { url: `${siteUrl}/about`, changeFrequency: "monthly", priority: 0.5 },
     { url: `${siteUrl}/lab`, changeFrequency: "weekly", priority: 0.5 },
     { url: `${siteUrl}/beta`, changeFrequency: "monthly", priority: 0.4 },

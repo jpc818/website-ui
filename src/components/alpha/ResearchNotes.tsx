@@ -34,7 +34,10 @@ export function ResearchNotes() {
                 </span>
                 <span className="mt-2 text-base leading-relaxed text-muted">{note.summary}</span>
                 <span className="mt-auto pt-5 text-sm text-muted">
-                  <span className="font-mono">Published {note.published}</span>
+                  <span className="font-mono">
+                    Published {note.published}
+                    {note.updated ? `, updated ${note.updated}` : ""}
+                  </span>
                   <span className="ml-3 font-semibold text-accent group-hover:underline">Read →</span>
                 </span>
               </Link>

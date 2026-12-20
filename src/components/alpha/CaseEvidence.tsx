@@ -202,7 +202,7 @@ function GroupStats({ item }: { item: MoreCase }) {
         <span className="font-semibold">How we picked it:</span> {item.rule}
       </p>
       <p className="mt-3 text-base leading-relaxed text-muted">
-        Does any of this make money? We tested that with practice portfolios over the same period. Buying the
+        We tested whether any of this makes money with practice portfolios over the same period. Buying the
         model&apos;s favorites didn&apos;t clearly beat owning the market, even before trading costs.{" "}
         <a
           href="/research#tool"

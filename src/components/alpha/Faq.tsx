@@ -5,7 +5,7 @@ export const faqs: { question: string; answer: string }[] = [
   {
     question: "What is jargAI?",
     answer:
-      "A small research company that tries to predict what crowds will do next. We don't guess what a company is worth or how people feel. We look at what people have actually done, and what usually comes after.",
+      "A small research company that tries to predict what crowds will do next, starting with the crowds that gather around US stocks online. The model works from what people have actually done and what usually came after. It was founded by Jaron Clinton, and it's his own project.",
   },
   {
     question: "What does jargAI make predictions about?",
@@ -20,12 +20,12 @@ export const faqs: { question: string; answer: string }[] = [
   {
     question: "Isn't this just reading the mood of the internet?",
     answer:
-      "No. Mood is how people feel. We look at what they do: who shows up, when, whether they've been right before, and whether they seem to be working together. We actually tested mood, and it didn't help at all.",
+      "No. We look at who shows up, when, whether they've been right before, and whether they seem to be working together. We did test mood, by taking the tone of posts and headlines out of the model and re-running four tests. In three of them the score moved by about 0.001 or less, and in the fourth the model did slightly better without it.",
   },
   {
     question: "Why not just look at the company's finances?",
     answer:
-      "Finances tell you what a company is worth, but everyone else can see them too. We ask a different question: what will the crowd do next, and who will move first?",
+      "Finances tell you what a company is worth, but everyone else can see them too. Our question is narrower and shorter-term: what the crowd around a stock does over the next few trading days, and who in it moves first.",
   },
   {
     question: "Where does the data come from?",
@@ -50,7 +50,7 @@ export const faqs: { question: string; answer: string }[] = [
   {
     question: "How do you know it isn't just luck?",
     answer:
-      "We only test the model on dates it never saw while learning. Every new kind of data has to beat a simpler version of the model. And we publish what didn't work. For example, the mood of posts didn't help at all. Online chatter helped a little over price alone, but almost nothing once news and insider trades were added. The research page has the details.",
+      "We only test the model on dates it never saw while learning, every new kind of data has to beat a simpler version of the model, and we publish what didn't work. The mood of posts didn't help at all. Online chatter lifted the score by 0.007 to 0.011 over price alone, on a scale where a coin flip is 0.50 and the model is 0.80, and by 0.003 or less once news and insider trades were added. Four more ways of measuring the crowd added nothing. The research page has the details.",
   },
   {
     question: "What does game theory have to do with it?",

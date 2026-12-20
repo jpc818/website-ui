@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { AlphaFooter } from "@/components/alpha/AlphaFooter";
 import { AlphaHeader } from "@/components/alpha/AlphaHeader";
+import { Byline } from "@/components/alpha/Byline";
 import { Contact } from "@/components/alpha/Contact";
 import { CrowdFlag } from "@/components/alpha/CrowdFlag";
 import { ForwardLog } from "@/components/alpha/ForwardLog";
@@ -22,7 +23,7 @@ const contents = [
   { href: "#headline-result-title", label: "The main result" },
   { href: "#flag", label: "Squeeze tags" },
   { href: "#forward", label: "Live diary" },
-  { href: "#tool", label: "Does it make money?" },
+  { href: "#tool", label: "Practice portfolios" },
   { href: "#rigor", label: "What we can't claim" },
   { href: "#notes", label: "Research notes" },
   { href: "#method", label: "Method" },
@@ -47,6 +48,7 @@ export default function Research() {
               First, how often the model spots a stock about to drop. Then a simple pattern in forum posts, our live
               diary of predictions, and a test of whether any of it makes money. Nothing here is advice.
             </p>
+            <Byline bio />
             <nav aria-label="On this page" className="mt-8 flex flex-wrap gap-2 sm:gap-3">
               {contents.map((item) => (
                 <a
@@ -66,8 +68,8 @@ export default function Research() {
         <InvestmentTool />
         <section aria-label="Lead-lag web" className="border-t border-ink/8 py-10 md:py-12">
           <p className="mx-auto max-w-6xl px-5 text-lg leading-relaxed text-muted sm:px-6">
-            Want to see how posts, price jumps and news can ripple into the next day? There&apos;s an interactive
-            picture of it (an illustration, not evidence) in the{" "}
+            There&apos;s an interactive picture of how posts, price jumps and news can ripple into the next day (an
+            illustration, not evidence) in the{" "}
             <Link
               href="/lab#web"
               className="font-semibold text-accent underline decoration-accent/40 underline-offset-4 hover:decoration-accent"

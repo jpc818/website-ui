@@ -1,5 +1,6 @@
 // Story scripts for the case-study pages. Each step is one real session (or run of sessions) from the held-out
 // replay described in moreCaseData.ts; the metaphor is told over the numbers, never instead of them.
+// Each page opens with caseFacts (the same numbers with no metaphor) and only then tells the story.
 // Ranks are percentiles of that session's score among all 8,333 held-out stock-days ("top 0.5%" = 99.5th).
 // "Next 3" is the stock's return minus the S&P 500 over the three sessions after that session's open.
 //
@@ -26,9 +27,10 @@ export type CaseMeta = {
   id: CaseId;
   n: number;
   kind: string;
-  theme: string;
+  // The page heading: the stock, the month and what happened.
+  headline: string;
+  // The name of the illustrated story further down the page.
   title: string;
-  tagline: string;
   href: string;
   // What happened, in one line, so the card shows the outcome without a click.
   result: string;
@@ -46,9 +48,8 @@ export const caseIndex: CaseMeta[] = [
     id: "put",
     n: 1,
     kind: "Drop warning",
-    theme: "Wildfire",
+    headline: "Opendoor, July 2025: the drop warning fired on day 2, and the stock turned on day 6.",
     title: "The campfire that became a wildfire.",
-    tagline: "A downside warning that fired on the smoke, days before the crowd ran for the exits.",
     href: "/case-studies/put",
     result: "Warned when 18 people were posting. The stock later lost more than a quarter of its value.",
     rate: "When the model was most worried, the stock dropped hard 63% of the time. Normally it's 17%.",
@@ -60,9 +61,8 @@ export const caseIndex: CaseMeta[] = [
     id: "call",
     n: 2,
     kind: "Rise signal",
-    theme: "Gold rush",
+    headline: "BigBear.ai, February 2025: a rise flag that worked, three days after a bigger rise the model passed on.",
     title: "Color in the pan.",
-    tagline: "One prospector finds a fleck. Four stake claims on the same creek. The assay comes back.",
     href: "/case-studies/call",
     result: "Flagged when just 4 people were posting. It beat the market by 17% in three days.",
     rate: "When the model was most hopeful, the stock jumped 26% of the time. Most of the time (63%) it lagged the market.",
@@ -74,9 +74,8 @@ export const caseIndex: CaseMeta[] = [
     id: "exotic",
     n: 3,
     kind: "Big move",
-    theme: "Storm front",
+    headline: "Nuburu, October 2025: the drop and rise scores both hit the top 1% on one day, and the stock fell 30% behind the market.",
     title: "The barometer doesn't point.",
-    tagline: "Pressure says a storm is coming. It can't say which way the wind will blow. Sometimes that's enough.",
     href: "/case-studies/exotic",
     result: "The model expected a big move either way. It fell 30% behind the market in three days.",
     rate: "When the model expected a big move but couldn't tell which way, 83% made one. Only 53 cases, so treat it as a hint.",
@@ -88,9 +87,8 @@ export const caseIndex: CaseMeta[] = [
     id: "failed",
     n: 4,
     kind: "Wrong, then right",
-    theme: "Cried wolf",
+    headline: "Beyond Meat, October 2025: the drop warning was wrong three days in a row before it was right.",
     title: "The boy who cried wolf was right.",
-    tagline: "Three alarms, three empty fields, three wiped-out believers. The wolf came on the fourth.",
     href: "/case-studies/failed",
     result: "The warning was wrong three times in a row while the stock soared. Then it fell 65%.",
     rate: "Even when the model was most worried, 37% of stocks didn't drop. About 1 in 5 jumped instead.",
@@ -99,6 +97,89 @@ export const caseIndex: CaseMeta[] = [
     period: "2025-10",
   },
 ];
+
+// Shown in each case study's byline and in its structured data.
+export const caseDates = {
+  published: { iso: "2026-11-03", label: "3 November 2026" },
+  updated: { iso: "2026-12-19", label: "19 December 2026" },
+};
+
+export type CaseFact = { label: string; body: string };
+
+// The plain account that opens each case page. Every number is one already shown in the story steps,
+// caseSteps.ts, moreCaseData.ts or posterProfiles.ts.
+export const caseFacts: Record<CaseId, CaseFact[]> = {
+  put: [
+    { label: "Stock and dates", body: "Opendoor Technologies (OPEN), July 2025. The case follows twelve trading days." },
+    {
+      label: "The signal",
+      body: "On day 1, one person posted in one community. On day 2, 18 different people across three communities were talking about the stock, and nothing about the accounts looked coordinated.",
+    },
+    {
+      label: "What the model said",
+      body: "On day 2 the drop warning went higher than 97% of everything else the model scored. It stayed there through day 5.",
+    },
+    {
+      label: "What happened",
+      body: "On days 6 and 7 the run gave back more than a quarter of its value. The warning cooled on its own over days 8 to 12 as the crowd thinned.",
+    },
+    {
+      label: "What went wrong",
+      body: "The warning came four trading days before the turn. In between, chatter peaked at 51 people in one day while the run more than doubled, so anyone who acted on day 2 had to sit through a stretch of looking wrong. We also chose this case by hand, knowing how it ended.",
+    },
+  ],
+  call: [
+    { label: "Stock and dates", body: "BigBear.ai (BBAI), February 2025. The case follows nine trading days." },
+    {
+      label: "The signal",
+      body: "On day 6, four different people in two communities posted about the stock, after two days with no posts at all.",
+    },
+    {
+      label: "What the model said",
+      body: "The rise score went higher than 99.5% of everything else the model scored, which is above its flag line.",
+    },
+    { label: "What happened", body: "Over the next three trading days the stock beat the S&P 500 by 17%." },
+    {
+      label: "What went wrong",
+      body: "Three days earlier, a single post had put the rise score higher than 93% of everything else, which is below the flag line, so the model passed. The stock then beat the market by 84% in three days. The rise the model flagged was about a fifth the size of the one it let go.",
+    },
+  ],
+  exotic: [
+    { label: "Stock and dates", body: "Nuburu (BURU), October 2025. The case follows nine trading days." },
+    {
+      label: "The signal",
+      body: "After two days with nobody posting, the crowd went to 8 people, then 12, then 1, then 7 people in two communities on day 6.",
+    },
+    {
+      label: "What the model said",
+      body: "On day 6 the drop score was in its top 0.9% and the rise score in its top 0.4%. We call both being in the top 3% a two-sided flag: the model expects a big move and gives no direction.",
+    },
+    { label: "What happened", body: "Over the next three trading days the stock fell 30% behind the S&P 500." },
+    {
+      label: "What went wrong",
+      body: "On each of the three days before the flag, the drop score on its own was already in its top 3%, and the stock beat the market by 65%, 144% and 41% over the three days that followed each one. We also wrote the two-sided rule after looking at this data, there are only 53 cases of it, and it measures how far the stock moved, not whether a trade would have made money.",
+    },
+  ],
+  failed: [
+    { label: "Stock and dates", body: "Beyond Meat (BYND), October 2025. The case follows six trading days in a row." },
+    {
+      label: "The signal",
+      body: "The crowd went from 2 people to 20, then 11, then 36 people in three communities on day 4, then 17 and 20.",
+    },
+    {
+      label: "What the model said",
+      body: "The drop warning was in its top 2% on days 1 and 2 and in its top 1% on days 3 and 4.",
+    },
+    {
+      label: "What happened",
+      body: "After the first three warnings the stock beat the market by 494%, 251% and 23% over the three days that followed each one. After the fourth it fell 65% behind the market, then 41% and 42% after the next two.",
+    },
+    {
+      label: "What went wrong",
+      body: "The first three warnings were wrong, by the amounts above. Someone who bet against the stock at every warning and held for three days would have lost far more on the first three bets than the last three made. The three-day windows overlap, so these aren't six separate predictions, and we chose this case by hand.",
+    },
+  ],
+};
 
 export const stories: Record<Exclude<CaseId, "put">, { intro: string; steps: StoryStep[]; moral: string }> = {
   call: {
@@ -150,7 +231,7 @@ export const stories: Record<Exclude<CaseId, "put">, { intro: string; steps: Sto
       {
         label: "Every claim",
         title: "Mostly fool's gold.",
-        body: "Here's the honest part. We looked at the 250 times the rise score was highest. In 64, about one in four, the stock beat the market by 10% or more. Normally that happens 11% of the time, so it's better than twice as good as chance. But 158 of the 250 still did worse than the market. This is our weakest signal, and we'd rather say so than sell you the nugget.",
+        body: "We looked at the 250 times the rise score was highest. In 64, about one in four, the stock beat the market by 10% or more. Normally that happens 11% of the time, so it's better than twice as good as chance. But 158 of the 250 still did worse than the market. This is our weakest signal, and we'd rather say so than sell you the nugget.",
         caption: "64 of 250 struck gold",
         people: 4,
         scores: [],
@@ -209,7 +290,7 @@ export const stories: Record<Exclude<CaseId, "put">, { intro: string; steps: Sto
       {
         label: "Day 6",
         title: "Both walls at once.",
-        body: "Seven people came back, and both scores hit the top 1% on the same day. The model wasn't confused. It was saying a big move was coming, without picking a side. That's the two-sided flag.",
+        body: "Seven people came back, and both scores hit the top 1% on the same day. The model was saying a big move was coming, without picking a side. That's the two-sided flag.",
         caption: "7 people · two-sided flag",
         people: 7,
         scores: [
