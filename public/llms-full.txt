@@ -14,7 +14,7 @@ Where the evidence stands: on years of data the models never trained on, they ra
 
 ## About
 
-Jaron Clinton, founder, and the named author of the research notes and case studies. He went to business school and spent much of it in the finance club, then joined a startup that went well, then Discount Tire, the world's largest independent tire dealer. Years in retail showed him how predictable a large enough group of people can be. Public posts about stocks are a much harder problem. jargAI is his own project, built on his own time with his own equipment and public data, to find out how much of that predictability survives in markets, and what could be built on whatever does.
+Jaron Clinton, founder, and the named author of the research notes and case studies. He went to business school and spent much of it in the finance club, then joined a startup that went well, then Discount Tire, the world's largest independent tire dealer. Years in retail showed him how predictable a large enough group of people can be. Public posts about stocks are a much harder problem. jargAI is his own project, built on his own time with his own equipment and public data, to find out how much of that predictability survives in markets, and what could be built on whatever does. AI agents help him build the site and draft its copy, including the rewrite of 19 December 2026; nothing goes live until he approves it, and the update log (https://jarg.ai/changelog) records what changed.
 
 ## Research (https://jarg.ai/research)
 
@@ -80,7 +80,7 @@ Who was posting, by case. Engagement compares a poster's own earlier posts (each
 
 A dated log of changes to the research and to the site. Dates before the log was added on 19 December 2026 come from the site's revision history and from the dates on the research itself.
 
-- 19 December 2026: Copy rewritten across the site: each case study opens with the plain facts ahead of the illustrated story, and case studies and research notes carry a byline; no result, number or caveat changed. The publication-test page, which still said the test had not started, was corrected. The update log was added. The research briefing form now asks, optionally, how a visitor heard about jargAI. Readability fixes. Site colours follow the visitor's time of day.
+- 19 December 2026: Copy rewritten across the site: each case study opens with the plain facts ahead of the illustrated story, and case studies and research notes carry a byline; no result, number or caveat changed. An AI agent drafted the rewrite at the founder's request, and the About page now says that AI agents help build the site and draft its copy. The publication-test page, which still said the test had not started, was corrected. The update log was added. The research briefing form now asks, optionally, how a visitor heard about jargAI. Readability fixes. Site colours follow the visitor's time of day.
 - 1 December 2026: The first call from the publication test appeared on the public scoreboard.
 - 30 November 2026: The publication test started.
 - 24 November 2026: The publication-test plan was published with a SHA-256 fingerprint. The note on four crowd measures that added nothing was published. The public scoreboard was added. The site was rewritten in plain language to lead with the main ranking result.

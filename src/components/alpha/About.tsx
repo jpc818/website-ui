@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { founder } from "@/app/site";
 import { SectionHeading } from "@/components/alpha/SectionHeading";
 
@@ -116,6 +117,17 @@ export function About() {
               By trade I&apos;m a cloud architect. I design and run the systems that let AI agents do real work
               reliably, and jargAI is built with the same discipline, starting with scoring the model only on data it
               never saw.
+            </p>
+            <p>
+              AI agents also help me build this site and draft its copy, including the rewrite of 19 December 2026.
+              Nothing goes live until I approve it, and the{" "}
+              <Link
+                href="/changelog"
+                className="font-semibold text-accent underline decoration-accent/40 underline-offset-4 hover:decoration-accent"
+              >
+                update log
+              </Link>{" "}
+              records what changed.
             </p>
             <p>
               These days I work for a large multinational company. Home is my wife and our three boys, who are far

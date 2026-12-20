@@ -21,6 +21,12 @@ export const changelog: ChangeEntry[] = [
         linkLabel: "Case studies",
       },
       {
+        kind: "Site",
+        text: "An AI agent drafted this rewrite at the founder's request, and the About page now says that AI agents help build the site and draft its copy.",
+        href: "/about",
+        linkLabel: "About",
+      },
+      {
         kind: "Research",
         text: "Corrected the publication-test page, which still said the test had not started. It has been running since 30 November.",
         href: "/research/publication-test",
